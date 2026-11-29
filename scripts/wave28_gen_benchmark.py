@@ -101,10 +101,17 @@ def load_region(region: str) -> dict:
 
     out = {}
     for split, key in (("train", "train_start_indices"),
+                       ("validation", "validation_start_indices"),
                        ("test", "test_start_indices")):
         for name, series in (("res", res), ("tot", tot), ("tide", tid)):
             h, t = windows(wi[key], series)
             out[f"{split}_{name}_h"], out[f"{split}_{name}_t"] = h, t
+        # actual window-start row indices in the merged timeline. These are
+        # NOT the ordinal positions 0..n-1 within the arrays above; callers
+        # must use them (not np.arange) for any timestamp lookup
+        # (Science-Upgrade P0.2: ordinal != timeline index)
+        out[f"{split}_start_indices"] = np.asarray(wi[key], dtype=np.int64)
+    out["timestamps_utc"] = merged["timestamp_utc"].to_numpy()
     return out
 
 

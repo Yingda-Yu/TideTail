@@ -21,18 +21,17 @@ P0 is BLOCKING — no new training until integrity defects are corrected.
 | Task | Result | Artifact |
 |---|---|---|
 | SU-P0-01 freeze | 918 artifacts fully SHA256-hashed (586 s): paper PDF, 6 dataset/split manifests, all result JSON/CSV, all checkpoints, all 5.1 GB prediction arrays; runner state recorded | `docs/audits/SCIENCE_UPGRADE_BASELINE_MANIFEST.json`, `scripts/make_science_upgrade_manifest.py` |
+| SU-P0-02 P2 timestamp reconciliation | Defect CONFIRMED and fixed. `build_strata` was fed `np.arange(n_test)` (test-array ordinals) so every 2024 test window was assigned a 2015 timestamp (constant +78,904 h offset; Thames drifts to +1,632 h across 9 index gaps). Season labels wrong for 138/171 selected Thames windows (81%) and 1–3 per other region; 1 same-storm extreme pair (SE-Aus, ordinals 3621/3671, <168 h apart) entered all_extreme via per-season declustering; documented 72 h background separation was never enforced (160/season positional linspace). Split verified: P2 used the ORIGINAL 2024-only window_index_v1 protocol, NOT the expanded 2022–2024 protocol. Original replica reproduces committed `wave30_generator_fidelity.json` strata_sizes exactly (5/5). Loader fixed (actual indices + timestamps + separation in real hours + cross-season extreme declustering + enforced background separation); 12 regression tests; full suite 350 passed | `docs/audits/P2_TIMESTAMP_RECONCILIATION.csv`, `docs/audits/P2_TIMESTAMP_RECONCILIATION_SUMMARY.json`, `scripts/audit_p2_timestamp_reconciliation.py` |
 
 ## In progress
 
-- **SU-P0-02** P2 timestamp-index defect: `wave28_gen_bench_revised_eval.py`
-  passes `np.arange(n_test)` (test-array ordinals) to `build_strata` while
-  `wave28_gen_benchmark.py::load_region()` builds windows from
-  `wi["test_start_indices"]` — ordinal ≠ timeline index. Must reconcile the
-  timestamp merge, determine the actual split used (2024-only vs expanded
-  2022–2024), record per-window UTC metadata + real elapsed-hour separation +
-  cross-season event dedup, regression tests, recompute sample inventory.
-  Deliverable: `docs/audits/P2_TIMESTAMP_RECONCILIATION.csv` +
-  `docs/audits/SCIENCE_UPGRADE_INTEGRITY_AUDIT.md`.
+- **SU-P0-03** fidelity metric implementation audit (`eval_stratum` +
+  `tidetail.quality.evaluate`): 10 listed issues incl. peak-duration
+  flattening (already visible in `eval_stratum`'s `_dur`, which flattens
+  windows before counting excursions), ensemble-mean vs trajectory
+  metrics, `_has_full_metrics` (currently checks only
+  `FULL_METRIC_KEYS[0]` — confirmed by inspection), Diffusion-TS target
+  semantics, INCONCLUSIVE/REJECTED/NOT_EVALUATED semantics.
 
 ## P0 open questions to resolve before any retraining
 

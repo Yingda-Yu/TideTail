@@ -72,13 +72,20 @@ def local_season_label(region: str, cal_label: str) -> str:
 
 
 def load_test_timestamps(region: str, test_starts: np.ndarray) -> pd.DatetimeIndex:
+    """Timestamps of the given window-start ROW indices in the merged
+    target×tide timeline. ``test_starts`` must be actual timeline row
+    indices (wi["test_start_indices"]), not test-array ordinals."""
     base = bench.DATA_ROOT / region
     target = pd.read_csv(base / "target_timeline_v1.csv")
     tide = pd.read_csv(base / "tide_timeline_v1.csv")
     merged = target[["timestamp_utc", "water_level_m"]].merge(
         tide[["timestamp_utc", "tide_level_m"]], on="timestamp_utc", how="inner")
     ts = pd.to_datetime(merged["timestamp_utc"])
-    return pd.DatetimeIndex(ts[test_starts])
+    idx = np.asarray(test_starts, dtype=np.int64)
+    if idx.min() < 0 or idx.max() >= len(ts):
+        raise IndexError(f"test start indices out of range for {region}: "
+                         f"{idx.min()}..{idx.max()} vs {len(ts)} rows")
+    return pd.DatetimeIndex(ts.iloc[idx])
 
 
 def _enforce_separation(order: np.ndarray, starts_h: np.ndarray,
@@ -100,9 +107,52 @@ def _enforce_separation(order: np.ndarray, starts_h: np.ndarray,
     return chosen
 
 
+def _select_background(pool: np.ndarray, start_h: np.ndarray,
+                       n_target: int, sep_h: int) -> list[int]:
+    """Pick up to ``n_target`` background windows from ``pool``.
+
+    Spread is computed over ACTUAL elapsed hours (start_h), not array
+    positions: divide the pool's real time span into n_target equal bins,
+    then pick, per bin left-to-right, the below-median window nearest the
+    bin centre that keeps a two-sided >=sep_h separation from every
+    already-kept window (next-nearest fallback within the bin, skip the
+    bin when all its candidates conflict). Deterministic. A season of
+    finite duration bounds the achievable count at ~span/sep_h + 1
+    windows; the corrected inventory reports the achievable maximum.
+    """
+    if len(pool) == 0:
+        return []
+    t = start_h[pool]
+    edges = np.linspace(t.min(), t.max() + 1e-6, n_target + 1)
+    kept: list[int] = []
+    kept_t: list[float] = []
+    for b in range(n_target):
+        m = (t >= edges[b]) & (t < edges[b + 1])
+        cand = pool[m]
+        if len(cand) == 0:
+            continue
+        centre = 0.5 * (edges[b] + edges[b + 1])
+        for ci in np.argsort(np.abs(start_h[cand] - centre)):
+            c = int(cand[ci])
+            if all(abs(start_h[c] - kt) >= sep_h for kt in kept_t):
+                kept.append(c)
+                kept_t.append(float(start_h[c]))
+                break
+    return sorted(kept)
+
+
 def build_strata(region: str, test_starts: np.ndarray,
                  test_t: np.ndarray) -> dict:
-    """Return {stratum_name: [window positions within test arrays]}."""
+    """Return {stratum_name: [window positions within test arrays]}.
+
+    ``test_starts`` MUST be the actual window-start ROW indices in the
+    merged region timeline (``wi["test_start_indices"]``), not the ordinal
+    positions 0..n_test-1 of the test arrays. The Wave 3.0 P2 benchmark
+    originally passed ``np.arange(n_test)`` here, which silently mapped
+    every 2024 test window onto a 2015 timestamp (a constant 78,904-hour
+    offset for contiguous splits; a drifting offset for gapped splits such
+    as Thames), corrupting season assignment. Science-Upgrade P0.2 fix.
+    """
     ts = load_test_timestamps(region, test_starts)
     months = np.asarray(ts.month)
     start_h = np.asarray((ts - ts[0]).total_seconds() / 3600.0)
@@ -111,28 +161,40 @@ def build_strata(region: str, test_starts: np.ndarray,
     med = float(np.percentile(peaks, 50))
 
     strata: dict[str, list[int]] = {}
+    # background: below-median peak, spread across season using ACTUAL
+    # elapsed time, with >=BACKGROUND_SEP_H two-sided separation enforced
+    # (the previous implementation spread windows by array position via
+    # linspace and never enforced the documented 72 h rule)
     for sname, months_ in SEASONS.items():
         in_s = np.where(np.isin(months, months_))[0]
         if len(in_s) == 0:
             continue
         lname = local_season_label(region, sname)
-        # background: below-median peak, spread across season
         bg_pool = in_s[peaks[in_s] < med]
-        if len(bg_pool) > N_PER_SEASON:
-            sel = np.linspace(0, len(bg_pool) - 1, N_PER_SEASON).astype(int)
-            bg_pool = bg_pool[sel]
-        strata[f"{lname}_background"] = [int(i) for i in bg_pool]
-        # extreme: q95 peak, >=168h independent (POT declustering scale)
-        ex_pool = in_s[peaks[in_s] >= q95]
-        order = ex_pool[np.argsort(-peaks[ex_pool])]
-        chosen = _enforce_separation(order, start_h, EXTREME_SEP_H)
-        strata[f"{lname}_extreme"] = chosen[:MAX_EXTREME_PER_SEASON]
+        strata[f"{lname}_background"] = _select_background(
+            bg_pool, start_h, N_PER_SEASON, BACKGROUND_SEP_H)
+    # extreme: q95 peak, >=168h independent (POT declustering scale).
+    # Separation is enforced ACROSS ALL SEASONS jointly so two windows of
+    # the same storm straddling a season boundary can never both enter
+    # all_extreme (Science-Upgrade P0.2 fix; the previous implementation
+    # declustered within each season separately).
+    ex_mask = peaks >= q95
+    order = np.where(ex_mask)[0][np.argsort(-peaks[ex_mask])]
+    ex_chosen = _enforce_separation(order, start_h, EXTREME_SEP_H)[
+        :MAX_EXTREME_PER_SEASON * len(SEASONS)]
+    for sname, months_ in SEASONS.items():
+        in_s = np.where(np.isin(months, months_))[0]
+        if len(in_s) == 0:
+            continue
+        lname = local_season_label(region, sname)
+        in_set = set(in_s.tolist())
+        strata[f"{lname}_extreme"] = [int(i) for i in ex_chosen
+                                      if i in in_set]
     # pooled extreme + pooled background for aggregate gates
     season_names = sorted({local_season_label(region, s) for s in SEASONS})
-    strata["all_extreme"] = sorted(
-        sum((strata.get(f"{s}_extreme", []) for s in season_names), []))
+    strata["all_extreme"] = sorted(ex_chosen)
     strata["all_background"] = sorted(
-        sum((strata.get(f"{s}_background", []) for s in season_names), []))
+        [i for s in season_names for i in strata.get(f"{s}_background", [])])
     # moderate tail: q90 peak, >=120h separation — statistical power
     # supplement for regions where independent q95 events are very few
     q90 = float(np.percentile(peaks, 90))
@@ -291,12 +353,19 @@ def main() -> None:
                         "hemisphere (northern: winter/spring/summer/autumn "
                         "= DJF/MAM/JJA/SON; southern regions e.g. "
                         "southeast_australia: DJF=summer etc.); background "
-                        "= below-median target peak (40/season, spread); "
-                        "extreme = q95 target peak with >=168h "
-                        "declustering (POT scale)",
+                        "= below-median target peak (up to 40/season, "
+                        "time-binned spread with >=72h actual-elapsed "
+                        "separation); extreme = q95 target peak with "
+                        ">=168h declustering (POT scale) enforced across "
+                        "ALL seasons jointly",
             "all_moderate_tail": "q90 target peak with >=120h "
                                  "declustering (power supplement; "
                                  "independent-q95 events are few per year)",
+            "p02_note": "window starts use actual timeline row indices "
+                        "(wi['test_start_indices']); temporal separation "
+                        "uses actual elapsed hours; the pre-P0.2 run "
+                        "passed np.arange(n_test) and silently mapped "
+                        "2024 windows onto 2015 timestamps",
         },
         "southern_hemisphere_regions": sorted(SOUTHERN_HEMISPHERE),
         "regions": {},
@@ -307,7 +376,11 @@ def main() -> None:
         t_reg = time.time()
         data = bench.load_region(region)
         n_test = len(data["test_res_t"])
-        strata = build_strata(region, np.arange(n_test), data["test_res_t"])
+        # P0.2 fix: strata must be built from the ACTUAL window-start row
+        # indices in the merged timeline, not from np.arange(n_test) (which
+        # silently mapped 2024 test windows onto 2015 timestamps)
+        strata = build_strata(region, data["test_start_indices"],
+                              data["test_res_t"])
         # generate ONLY the stratified windows (~200), not all 8,601
         sel = np.array(sorted({i for idx in strata.values() for i in idx}),
                        dtype=np.int64)
