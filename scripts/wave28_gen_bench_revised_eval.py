@@ -214,6 +214,20 @@ def eval_stratum(report, real: np.ndarray, gen: np.ndarray,
     peak timing, peak duration, sample diversity, duplicate/mode-collapse
     diagnostics. All come from the shared quality.evaluate report plus two
     local additions (mean_bias, peak duration ratio).
+
+    P0.3 semantics notes (recorded in every stratum dict):
+    * ``draws_pooled``: metrics from ``bench.evaluate`` pool all
+      generator draws (draws x windows) as if independent samples.
+      Draws conditioned on the same history are NOT independent events;
+      KS p-values and Wasserstein treat the marginal distribution only.
+      Non-significant KS must never be read as evidence of equivalence.
+    * peak-duration excursions are computed independently WITHIN each
+      window (pre-P0.3 code flattened windows first, merging excursions
+      across window boundaries); the gen-side ratio averages over
+      individual draw trajectories, and the ensemble-mean trace duration
+      is reported separately.
+    * exceedance thresholds are TEST-peak quantiles (retrospective
+      stratification), not train-derived operational thresholds.
     """
     if len(idx) < 2:
         # wasserstein needs >=2 samples; record honest empty/thin stratum
@@ -224,15 +238,37 @@ def eval_stratum(report, real: np.ndarray, gen: np.ndarray,
     rep = bench.evaluate(sub_real, sub_gen,
                          train_ref=report["train_res_t"])
     # mean bias: mean(gen) - mean(real) on matched horizon positions
+    # (ensemble mean over draws)
     mean_bias = float(sub_gen.mean(axis=0).mean() - sub_real.mean())
-    # peak duration ratio: mean contiguous q95-threshold excursion length
-    # of the mean generated trace vs real trace (per window, hours)
+    # peak-duration ratio: mean contiguous excursion length above the
+    # test-quantile threshold, computed independently within each window
+    # (real: per window; gen: per draw trajectory). The pre-P0.3 version
+    # flattened (windows x horizon) first, silently merging excursions
+    # across window boundaries.
     thr_r = np.quantile(sub_real, 0.95)
 
-    def _dur(arr: np.ndarray) -> float:
-        m = arr > thr_r
+    def _dur_rows(mat: np.ndarray) -> float:
+        lens = []
+        for row in mat.reshape(-1, mat.shape[-1]):
+            m = row > thr_r
+            run = 0
+            for v in m:
+                if v:
+                    run += 1
+                elif run:
+                    lens.append(run); run = 0
+            if run:
+                lens.append(run)
+        return float(np.mean(lens)) if lens else 0.0
+
+    dur_r = _dur_rows(sub_real)
+    dur_g = _dur_rows(gen[:, idx, :])
+    dur_ratio = (dur_g / dur_r) if dur_r > 0 else float("nan")
+    # ensemble-mean trace duration (separate semantics: smooths across
+    # draws and windows; kept for continuity with the pre-P0.3 artifact)
+    def _dur_flat_trace(arr: np.ndarray) -> float:
         lens, run = [], 0
-        for v in m.ravel():
+        for v in (arr > thr_r).ravel():
             if v:
                 run += 1
             elif run:
@@ -241,10 +277,9 @@ def eval_stratum(report, real: np.ndarray, gen: np.ndarray,
             lens.append(run)
         return float(np.mean(lens)) if lens else 0.0
 
-    gen_mean_trace = gen[:, idx, :].mean(axis=0)
-    dur_r = _dur(sub_real)
-    dur_g = _dur(gen_mean_trace)
-    dur_ratio = (dur_g / dur_r) if dur_r > 0 else float("nan")
+    dur_g_mean_trace = _dur_flat_trace(gen[:, idx, :].mean(axis=0))
+    dur_ratio_mean_trace = (dur_g_mean_trace / dur_r) if dur_r > 0 \
+        else float("nan")
     return {"status": rep.status,
             "scale_ratio": float(rep.scale_ratio),
             "range_ratio": float(rep.range_ratio),
@@ -260,10 +295,12 @@ def eval_stratum(report, real: np.ndarray, gen: np.ndarray,
             "peak_duration_ratio": dur_ratio,
             "peak_duration_gen_h": dur_g,
             "peak_duration_real_h": dur_r,
+            "peak_duration_ensemble_mean_ratio": dur_ratio_mean_trace,
             "sample_diversity_1mnn": float(1.0 - rep.near_dup_ratio_0995),
             "exact_dup_ratio": float(rep.exact_dup_ratio),
             "near_dup_ratio_0995": float(rep.near_dup_ratio_0995),
             "nn_distance_to_train": float(rep.nn_distance_to_train),
+            "draws_pooled": True,
             "failures": list(rep.failures), "warnings": list(rep.warnings),
             "n_windows": len(idx)}
 
@@ -274,9 +311,14 @@ FULL_METRIC_KEYS = ("mean_bias", "autocorr_rmse", "psd_deviation",
 
 
 def _has_full_metrics(cell: dict) -> bool:
-    """True when every evaluated stratum carries the full metric set."""
+    """True when every evaluated stratum carries the full metric set.
+
+    P0.3 fix: the pre-P0.3 implementation checked only
+    ``FULL_METRIC_KEYS[0]`` (mean_bias), so strata missing any of the
+    other required fields were silently treated as complete."""
     strata = cell.get("strata", {})
-    return all(FULL_METRIC_KEYS[0] in st for st in strata.values()
+    return all(all(k in st for k in FULL_METRIC_KEYS)
+               for st in strata.values()
                if st.get("status") != "NOT_EVALUATED")
 
 

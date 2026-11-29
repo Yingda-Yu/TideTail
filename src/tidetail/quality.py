@@ -151,11 +151,14 @@ def peak_magnitude_ks(real: np.ndarray, gen: np.ndarray,
 
 def peak_timing_mae(real: np.ndarray, gen: np.ndarray,
                     horizon_axis: int = -1) -> float:
-    """MAE of peak-time distributions (mean |t_peak_real - t_peak_gen|).
+    """Difference of mean peak positions: |mean(t_peak_real) -
+    mean(t_peak_gen)|, in horizon steps.
 
-    Computes peak indices for both populations, then returns the
-    absolute difference of their *means*. Works with different batch
-    sizes — this is a distribution-level metric, not pairwise.
+    NOT a pairwise MAE: samples are not paired (real windows vs
+    generated draws may differ in count, and draws conditioned on the
+    same history are dependent). This is a distribution-level metric —
+    the absolute difference of the two mean peak indices. Works with
+    different batch sizes.
     """
     r_idx = np.argmax(real, axis=horizon_axis).ravel()
     g_idx = np.argmax(gen, axis=horizon_axis).ravel()
