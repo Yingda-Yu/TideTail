@@ -1,9 +1,9 @@
 {
   "manifest_version": "science_upgrade_baseline_v1",
   "purpose": "P0.1 freeze of Wave 3.2.1 as immutable reference (owner mandate: Scientific Strengthening & AI for Science Submission Upgrade)",
-  "created_utc": "2026-11-29T20:22:29Z",
-  "git_head": "86b2b92945c7bd3b03589cb7f5511e080ee3953f",
-  "git_dirty": "M scripts/make_science_upgrade_manifest.py",
+  "created_utc": "2026-11-29T20:11:24Z",
+  "git_head": "1df343af5ee2a27cb5092210c3a8afcfe0d0afb5",
+  "git_dirty": "?? scripts/make_science_upgrade_manifest.py",
   "paper_pdf": {
     "path": "paper/main.pdf",
     "sha256": "0326f162545d2b1642bcaa73c74c55652b1f451160f31accfb637dcf22a1349d",
@@ -4613,12 +4613,12 @@
     "python": "3.10.12",
     "cpu_count": 96,
     "loadavg": [
-      68.27978515625,
-      83.85009765625,
-      96.1806640625
+      105.84521484375,
+      125.5166015625,
+      110.6494140625
     ],
     "gpu0_prohibited": true,
     "torch": "2.13.0+cu130"
   },
-  "elapsed_s": 348.3
+  "elapsed_s": 586.3
 }
