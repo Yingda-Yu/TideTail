@@ -56,9 +56,10 @@ def main() -> None:
     t0 = time.time()
     git_sha = subprocess.run(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
-        text=True).stdout.strip()
+        text=True, check=True).stdout.strip()
     git_dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
-                               capture_output=True, text=True).stdout.strip()
+                               capture_output=True, text=True,
+                               check=True).stdout.strip()
 
     pdf = ROOT / "paper" / "main.pdf"
     manifest = {
@@ -95,8 +96,8 @@ def main() -> None:
     try:
         import torch  # runner torch version for reproducibility
         manifest["runner_state"]["torch"] = torch.__version__
-    except Exception:
-        pass
+    except ImportError:
+        manifest["runner_state"]["torch"] = None
     manifest["elapsed_s"] = round(time.time() - t0, 1)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(manifest, indent=2))
