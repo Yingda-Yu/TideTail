@@ -19,7 +19,7 @@ harms), downstream GRU only (declared a priori), frozen calendar protocol
 | 3 | quantile-calibrated FM | post-hoc per-position ECDF mapping onto train targets (NEW) |
 | 4 | fidelity-selected FM | 6 draws/window, keep first draw inside a train-derived plausibility band (window std within train [q05,q95]; mean within 3 MAD) (NEW) |
 | 5 | real-event oversampling | duplicate train windows with peak ≥ train q95 (real targets) |
-| 6 | history-noise control | real targets, history + N(0, 0.1·per-window std) (σ pre-registered, not tuned) |
+| 6 | history-noise control | real targets, history + N(0, 0.1·per-window std) (σ pre-specified, not tuned) |
 
 **Stage A (validation-only, frozen):** candidate fidelity evaluated on 2021
 validation windows; a candidate is adopted iff
@@ -28,7 +28,7 @@ disk before any test evaluation. Outcome: **fidelity-selected FM adopted in
 SE-Aus seed 99 only; quantile-calibrated FM adopted in Thames seed 99
 only** — i.e. validation-fidelity improvements were marginal and
 seed-inconsistent. Both arms were nevertheless evaluated for both seeds
-(pre-registered), and every per-seed result is reported.
+(pre-specified), and every per-seed result is reported.
 
 **Multiplicity:** 2 regions × 6 arms = 12 GRU paired comparisons;
 exploratory; Bonferroni α = 0.05/12 = 0.0042 reported alongside raw p.
@@ -79,10 +79,14 @@ exploratory; Bonferroni α = 0.05/12 = 0.0042 reported alongside raw p.
    and marginally harmful in SE-Aus (+0.60 %, both seeds significant)** —
    crude non-generative augmentation does not reproduce the FM benefit in
    the beneficial region.
-5. **Fidelity-versus-utility gap confirmed prospectively:** validation
+5. **Fidelity-versus-utility gap confirmed under a validation-frozen
+   retrospective design:** validation
    fidelity ranking did not predict downstream ranking in Thames
    (calibrated variants scored best on validation composite yet remained
-   most harmful), replicating the main paper's central gap under a
+   harmful downstream — marginally LESS harmful than standard FM,
+   +3.05/+3.13 % vs +3.24/+3.25 %, inside a tight +2.8–3.4 % band, so
+   fidelity ordering carried no utility information in the harmful region),
+   replicating the main paper's central gap under a
    frozen-selection design.
 
 ## 4. Scope and stop

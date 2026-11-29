@@ -5,7 +5,15 @@
 \label{sec:results-census}
 
 An independent event unit is either a POT cluster (q95 threshold, 168\,h
-declustering, Coles 2001) or a canonical tropical cyclone, counted once. Cluster
+declustering, Coles 2001) or a canonical tropical cyclone, counted once. The
+q95 threshold is computed per calendar year over that year's own residuals
+--- including test years --- so the cohort is a \emph{retrospective evaluation
+definition}, not a train-derived operational threshold (train-only q95/q99
+are used only for tail metrics and oversampling weights,
+Section~\ref{sec:exp}). Two distinct 168-hour rules are in force and are kept
+nominally separate: the declustering gap (a raw-time exceedance gap that
+defines cohorts) and the split embargo (a full-support window-support
+disjointness rule between partitions). Cluster
 identifiers restart each January, so a year-unique label
 $-(1000\,\cdot\,\text{year} + c + 1)$ is required; the naive
 ``event\_id $< -999$ means background'' convention used in an earlier wave
@@ -96,6 +104,10 @@ unambiguous within its own target and because it motivates the repair study
 below. Samples are scored by a single
 gate (scale ratio $\in[0.5, 2.0]$, Wasserstein-1 $\le 0.25$, autocorrelation RMSE
 $\le 0.15$, q95 exceedance ratio $\in[0.5, 2.5]$, peak KS $p \ge 0.01$).
+The KS comparison pools generated draws with real windows as if
+independent, so its $p$-value is a distribution-level screen only: a
+non-significant KS must never be read as evidence of equivalence, and no
+gate status licenses an equivalence claim.
 
 \begin{table}[htbp]
 \centering
@@ -631,7 +643,9 @@ architecture difference is statistically insignificant and mixed in sign.}
 \caption{Five-region expanded evaluation (Wave 3.0). Extreme-event MAE
 delta vs.\ real-only A0 (\%), seed-averaged over generator seeds $\{42,
 99\}$, with sign-flip permutation $p$ on seed-averaged per-event-unit
-paired deltas. Units = independent POT event units in 2022--2024. All
+paired deltas, read as conditional on the cluster-robust storm-group
+sensitivity audit of Section~\ref{subsec:families} (which leaves the 12/20
+headline unchanged). Units = independent POT event units in 2022--2024. All
 generators are fidelity-INCONCLUSIVE. Positive $\Delta$ = harm;
 Bonferroni $\alpha = 0.0025$ over 20 comparisons.}
 \label{tab:five-region}
@@ -706,7 +720,14 @@ Table~\ref{tab:five-region}. Nothing in these probes feeds model selection.
 across regions is rejected for every augmentation arm: $Q = 51.9$
 ($p = 1.4\times10^{-10}$, standard-GRU), $78.3$ ($4.0\times10^{-16}$,
 standard-TCN), $53.4$ ($7.2\times10^{-11}$, tail-GRU), $76.2$
-($1.1\times10^{-15}$, tail-TCN). Holm-corrected pairwise contrasts survive
+($1.1\times10^{-15}$, tail-TCN). These nominal magnitudes treat i.i.d.\
+bootstrap standard errors as known and overstate the evidence under
+same-storm clustering: a cluster-block bootstrap re-analysis (storm groups
+at the 168\,h declustering gap) still rejects homogeneity for every arm,
+at cluster-robust $p \approx 5\times10^{-4}$
+(Section~\ref{subsec:families}). The supported statement is significant
+regional heterogeneity at cluster-robust $p \approx 5\times10^{-4}$, not
+the nominal chi-square magnitudes. Holm-corrected pairwise contrasts survive
 in 6--8 of 10 pairs per arm, localising the differences to the
 beneficial-region versus harmful-region contrast. The per-region mean
 per-unit effect (standard-GRU) spans $-1.28\%$ (Southeast Australia, CI
@@ -825,7 +846,7 @@ Section~\ref{sec:results-physics}.
 \subsection{Bounded tail-calibration extension}
 \label{sec:results-tail-calibration}
 
-The severity analysis above motivates one bounded, pre-registered question:
+The severity analysis above motivates one bounded, pre-specified question:
 can a tail-targeted calibration improve validation fidelity without
 destabilising the overall distribution, and if so, does the improvement
 survive the frozen five-region downstream protocol? The study compares six
@@ -878,6 +899,11 @@ Australia (+0.60\%) --- crude non-generative augmentation neither
 reproduces the FM benefit nor explains it away. The fidelity-versus-utility
 gap is thus confirmed under a validation-frozen retrospective design:
 the variants that scored best on
-validation fidelity in Thames remained the most harmful downstream. The
+validation fidelity in Thames (the calibrated arms) remained harmful
+downstream, and validation-fidelity ranking did not predict the downstream
+ranking --- the calibrated arms were marginally \emph{less} harmful than
+standard FM ($+3.05$/$+3.13\%$ vs.\ $+3.24$/$+3.25\%$) inside a tight
+$+2.8$--$3.4\%$ band, so the honest statement is that fidelity ordering
+carried no utility information in the harmful region. The
 negative Thames result is preserved without further generator re-tuning;
 no claim in this paper rests on the calibrated variants.

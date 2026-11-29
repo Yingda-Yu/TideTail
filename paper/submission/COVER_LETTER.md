@@ -20,7 +20,8 @@ with one frozen protocol: five contrasting coastal regions, two downstream
 architectures (GRU and TCN), seven generator families under one fidelity
 gate and one matched compute budget, a six-arm physical-prior ablation, and
 sign-flip inference keyed to independent event units rather than overlapping
-windows.
+windows (read as conditional on a cluster-level storm-group sensitivity
+re-analysis that leaves every headline count unchanged).
 
 The central finding is deliberately two-sided. Under Bonferroni-corrected
 event-level testing, 12 of 20 primary augmentation comparisons survive: six

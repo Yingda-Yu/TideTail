@@ -99,9 +99,11 @@ work.
     correction in only 4 of 10 comparisons, all in beneficial regions. The
     popular ``TCN responds more'' pattern is therefore descriptive, not a
     universal architecture effect (Section~\ref{sec:results-expanded}).
-    \item \textbf{Tested regional heterogeneity and severity dependence.} A
-    Cochran--Q test rejects effect homogeneity across regions for every
-    augmentation arm ($p \le 1.4\times10^{-10}$), pairwise Holm tests
+    \item \textbf{Tested regional heterogeneity and severity dependence.} Effect
+    homogeneity across regions is rejected for every augmentation arm
+    (cluster-robust $p \approx 5\times10^{-4}$; the nominal Cochran--Q
+    construction treats events as independent and overstates its precision),
+    pairwise Holm tests
     localise the differences, and per-event severity analysis shows effects
     attenuating at high severity: benefits concentrate in low-to-moderate
     events, and harmful regions are most harmful there too

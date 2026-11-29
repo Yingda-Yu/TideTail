@@ -26,8 +26,8 @@ claims use the first.
 
 \paragraph{Operative: frozen calendar split (Section 3.4).} All five-region
 expanded evaluations, the architecture-interaction analysis, the
-mechanism probes and the six-arm physics ablation use the pre-registered
-calendar protocol: 2015--2020 for fitting, 2021 for epoch selection,
+mechanism probes and the six-arm physics ablation use the pre-specified
+(frozen) calendar protocol: 2015--2020 for fitting, 2021 for epoch selection,
 2022--2024 touched once. Splits are event-grouped with a 168\,h embargo at
 both boundaries, scalers and tail thresholds are fitted on training rows
 only, and the 2022--2024 test period is disclosed as retrospective
@@ -87,6 +87,19 @@ All threshold denominators are explicit (zero-denominator returns NaN, never an
 implicit zero). The FPR definition follows standard clinical-statistics usage:
 FP / (FP + TN), not FP / (TP + FP) (the latter is FAR).
 
+\paragraph{Primary augmentation endpoint.} The endpoint reported as
+\emph{extreme-event MAE} is event-conditioned forecast error over the
+exceedance span: every test window whose forecast origin lies inside a POT
+cluster's exceedance span is assigned to that unit, window errors are
+averaged per unit first and then across units. Because POT clusters chain
+exceedances separated by less than the declustering gap, a unit's exceedance
+span can last many days and most of its windows lie after the peak has
+passed (the 72\,h target interval contains the cluster peak for only
+6--29\% of event windows, region-dependent). The endpoint is therefore a
+\emph{per-event-span mean forecast error}, not a peak-forecasting error;
+peak-magnitude and peak-timing errors (Table~\ref{tab:metrics}) are reported
+separately and are not part of the primary family.
+
 \subsection{Comparison groups}
 The primary analysis compares, per region and per forecast architecture, a
 real-only baseline and two conditional-generator augmentation arms, each
@@ -133,6 +146,26 @@ floor $(b+1)/(n_{\text{boot}}+1)$):
     \item \textbf{Severity dependence}: 20 Spearman correlations
     (5 regions $\times$ 4 arms), Holm-corrected.
 \end{enumerate}
+
+\paragraph{Inference robustness under storm clustering.} The per-unit
+sign-flip null assumes joint exchangeability of the delta vector, which
+same-storm clustering violates: inter-cluster gaps below the 168\,h
+declustering gap occur in three of five regions, so distinct POT units can
+share one synoptic storm. A cluster-level sign-flip re-analysis --- storm
+groups merged at gaps $\le$168\,h (the pipeline's own declustering gap),
+signs flipped for whole groups --- leaves every headline count unchanged
+(12/20 primary, 4/10 interaction, 3/20 physics-primary, 0/24 secondary);
+per-unit $p$-values in this paper are read as conditional on that audit. At
+a coarser 336\,h sensitivity grouping the Thames/North Sea effects weaken
+(8/20 primary) and the marginal physics survival of the ERA5-conditioned
+GRU arm disappears; confirmatory scope is accordingly the pre-specified
+168\,h rule, with 336\,h reported as sensitivity only. The mechanism probes
+of Section~\ref{sec:results-heterogeneity} resample events i.i.d.; a
+cluster-block bootstrap re-analysis keeps regional heterogeneity
+significant for all four arms (cluster-robust $p \approx 5\times10^{-4}$)
+and confirms the severity gradient in exactly the three regions reported,
+so the qualitative mechanism findings stand while the committed
+Cochran--Q $p$-magnitudes overstate the precision under the i.i.d.\ resampling.
 
 \subsection{Reproducibility metadata}
 Every run records exact git commit SHA, data file hashes, split manifest hash,

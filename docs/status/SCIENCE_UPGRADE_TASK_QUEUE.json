@@ -43,8 +43,8 @@
   {
    "task_id": "SU-P0-06",
    "name": "Remaining manuscript inconsistencies (P0.6 list incl. fidelity-ranking interpretation in P3 Thames, frozen-vs-preregistered distinction)",
-   "status": "PENDING",
-   "artifact": "docs/audits/SCIENCE_UPGRADE_INTEGRITY_AUDIT.md"
+   "status": "COMPLETE",
+   "artifact": "docs/audits/SCIENCE_UPGRADE_INTEGRITY_AUDIT.md (P0.6 section: sign-flip conditional labelling, cluster-robust heterogeneity wording, EP-0 event-span endpoint, retrospective q95 + two 168h rules, KS screen caveat, P3 Thames fidelity-ranking fix, frozen-vs-preregistered distinction; paper main.tex/sections/COVER_LETTER/CLAIMS_LEDGER synchronised)"
   },
   {
    "task_id": "SU-P1-01",

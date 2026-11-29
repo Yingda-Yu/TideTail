@@ -206,3 +206,73 @@ Full report: `docs/audits/STATISTICAL_ROBUSTNESS_AUDIT.md`
 rule** (numerically unchanged, statistically re-labelled); committed
 mechanism-light p-values = **affected** (evidence magnitude overstated);
 manuscript wording = **affected** (SU-P0-06).
+
+## P0.6 — Manuscript wording reconciliation (COMPLETE)
+
+Scope: every wording item deferred to SU-P0-06 by P0.2–P0.5, applied to
+`paper/sections/*.tex`, `paper/main.tex`, `paper/submission/COVER_LETTER.md`,
+`paper/CLAIMS_LEDGER.md`, `paper/sections/a-audit.tex`,
+`docs/experiments/WAVE32_TAIL_CALIBRATION.md`. No numbers changed; no
+committed result artifact overwritten.
+
+1. **Sign-flip p-values labelled conditional (P0.5 S1).** §5
+   (`subsec:families`) gains an *Inference robustness under storm
+   clustering* paragraph: per-unit sign-flip null assumes joint
+   exchangeability, violated by same-storm clustering; cluster-level
+   re-analysis (168 h storm groups) leaves every headline count unchanged
+   (12/20, 4/10, 3/20, 0/24); confirmatory scope is the pre-specified
+   168 h rule with 336 h as sensitivity (8/20; thames most fragile);
+   `C1_conditioning_gru`'s marginal 168 h survival is NOT promoted. The
+   five-region table caption and cover letter carry the same conditional
+   reading.
+2. **Mechanism-light precision downgraded (P0.5 S2/S3).** Nominal
+   Cochran–Q p-magnitudes (1.4e-10…1.1e-15) replaced everywhere they were
+   quoted as evidence (abstract, intro, discussion, conclusion) by the
+   cluster-robust statement p ≈ 5e-4; the results section keeps the
+   committed Q values but states explicitly that i.i.d. bootstrap SEs
+   overstate precision by ~10–12 orders and that the supported statement
+   is the cluster-robust figure. Severity claim unchanged (robust exactly
+   in the three reported regions).
+3. **EP-0 endpoint named honestly (P0.4).** §5 gains a *Primary
+   augmentation endpoint* paragraph: extreme-event MAE is event-conditioned
+   forecast error over the exceedance span (per-unit averaging), the 72 h
+   target contains the cluster peak in only 6–29% of event windows, so it
+   is an event-span error, not peak forecasting; peak-magnitude/timing
+   metrics are reported separately.
+4. **Threshold provenance and the two 168 h rules (P0.4).** Census
+   paragraph states the q95 cohort threshold is retrospective
+   per-calendar-year (incl. test years), distinct from train-only tail
+   metrics/oversampling thresholds; declustering gap and split embargo
+   named as two distinct 168-hour rules.
+5. **KS screen caveat (P0.3 item 3).** Gate description now states the
+   KS comparison pools draws as if independent, so a non-significant KS
+   is never evidence of equivalence and no gate status licenses an
+   equivalence claim.
+6. **P3 Thames fidelity-ranking wording corrected (P0.6 list item).**
+   The calibrated arms were marginally LESS harmful than standard FM
+   (+3.05/+3.13% vs +3.24/+3.25%, band +2.8–3.4%); the paper and
+   WAVE32_TAIL_CALIBRATION.md now say fidelity ranking carried no utility
+   information (previously "remained the most harmful", factually wrong),
+   and "confirmed prospectively" became "confirmed under a
+   validation-frozen retrospective design".
+7. **Frozen vs pre-registered (P0.6 list item).** "pre-registered" →
+   "pre-specified (frozen)" for the calendar protocol and the tail-
+   calibration question; the programme was internally frozen, not
+   externally registered.
+
+**Impact**: manuscript wording = **affected → reconciled**; committed
+result artifacts = **unaffected** (no numeric change); headline claims =
+**unaffected** at the 168 h rule (P0.5). P0.6 completes the P0 wording
+pass; no remaining known manuscript inconsistencies.
+
+## P0 impact matrix (summary)
+
+| Item | Status |
+|---|---|
+| P2 stratified fidelity strata (Thames background/season composition) | affected — P1.1 recomputes before reuse |
+| Fidelity metric semantics (peak duration, `_has_full_metrics`, KS) | affected — P1.1 recomputes before reuse |
+| EP-0 event endpoint values | unaffected (numbers correct); wording affected → reconciled |
+| Headline counts 12/20, 4/10, 3/20, 0/24, 10/12 | unaffected at 168 h rule |
+| Mechanism-light p-magnitudes | affected → downgraded to cluster-robust statements |
+| EP-1…EP-5 additional endpoints | unknown — not yet computed (P1.2) |
+| Manuscript wording | affected → reconciled (P0.6) |
