@@ -139,3 +139,70 @@ Reviewed `eval_stratum` (wave28_gen_bench_revised_eval.py) and
 **Impact**: committed fidelity artifacts = **affected** (peak-duration
 and gate semantics change; strata already affected via P0.2). P1.1
 recomputes before reuse.
+
+## P0.4 — Event definition / endpoint audit (COMPLETE)
+
+Full report: `docs/audits/EVENT_ENDPOINT_AUDIT.md`
+(+ `data/results/event_endpoint_audit.json`,
+`scripts/audit_event_endpoints.py`, 6 regression tests in
+`tests/test_p04_event_endpoints.py`).
+
+Key confirmations: 168 h full-support embargo in `build_expanded_splits`
+matches claims; pot_units origin-in-cluster year-unique labelling drops
+no cross-year units; `event_level_mae` groups per unit.
+
+Confirmed limitations: q95 thresholds are retrospective per-calendar-year
+(incl. test years), not train-derived; the 168 h declustering gap is a
+raw-exceedance rule, distinct from the split embargo; 72 h event-window
+targets contain the cluster peak in only 6–29% of units — EP-0 is an
+EVENT-SPAN error, not peak forecasting. EP-0 retained as the historical
+primary endpoint; EP-1 (pre-event), EP-2 (peak-oriented), EP-3
+(all-window), EP-4 (lead-time), EP-5 (exceedance FAR, train-derived
+threshold) are defined and frozen for P1.2. `event_level_mae` zero-unit
+NaN guard added.
+
+**Impact**: committed extreme-event claims = **affected (wording)**;
+endpoints and errors are correctly computed, but manuscript language
+must name the endpoint honestly (P0.6/SU-P0-06).
+
+## P0.5 — Statistical robustness audit (COMPLETE)
+
+Full report: `docs/audits/STATISTICAL_ROBUSTNESS_AUDIT.md`
+(+ `data/results/p05_statistical_robustness.json`,
+`scripts/audit_p05_statistical_robustness.py`, 7 regression tests in
+`tests/test_p05_statistical_robustness.py`; seed 20261130; MC B = 1e6).
+
+1. **Sign-flip exchangeability — CONFIRMED DEFECT (wording), FIXED.**
+   `paired_event_stats` claimed subset sign flips are valid without
+   independence; marginal symmetry is insufficient under same-storm
+   correlation. Docstring corrected; per-unit p-values are retained but
+   read conditional on the cluster-robust audit. Regression test
+   demonstrates the per-unit flip test is liberal under a correlated
+   true null while cluster-level flips are valid.
+2. **Cluster-robust recomputation — headline counts ROBUST at the
+   pre-specified 168 h rule**: five-region 12/20, arch interaction 4/10
+   (incl. SE-Aus tail_aware, exact cluster p = 0.0007), physics primary
+   3/20, secondary 0/24, tail calibration 10/12 (exploratory). Under
+   the 336 h synoptic-persistence sensitivity grouping several claims
+   weaken (8/20, 6/10, 0/20, 6/12) — thames_north_sea effects are the
+   most fragile; confirmatory language must scope to the 168 h rule
+   (P0.6/SU-P0-06).
+3. **Multiple-correction rules — no further double correction.** All
+   seven surveyed families use correct rules (Wave 3.2.1 v3 rule
+   retained in arch interaction; Holm in mechanism-light; raw p < alpha/n
+   elsewhere).
+4. **MC standard errors — VERIFIED.** mc_se = sqrt(p(1-p)/(B+1)); at
+   p ~ 1e-4, B = 1e4 the SE is ~1e-4 (Wave 3.2.1 wording fix confirmed;
+   regression-tested at the floor). No zero p-values possible.
+5. **Mechanism-light — i.i.d.-event inference flagged; robustness run.**
+   Regional heterogeneity is real (cluster-robust p ≈ 5e-4) but the
+   committed chi-square p-values (1e-10…1e-16) overstate the evidence by
+   ~10–12 orders of magnitude (i.i.d. bootstrap SEs treated as known).
+   Severity dependence is robust exactly where previously reported
+   (Charleston / SE-Aus / Thames); ny_bight and us_gulf_coast nulls are
+   confirmed.
+
+**Impact**: committed headline counts = **unaffected at the 168 h
+rule** (numerically unchanged, statistically re-labelled); committed
+mechanism-light p-values = **affected** (evidence magnitude overstated);
+manuscript wording = **affected** (SU-P0-06).

@@ -16,7 +16,7 @@ import pytest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import wave30_validate_checkpoints as V  # noqa: E402
+import wave30_validate_checkpoints as V
 
 
 def _tiny_arch(group_prefixes: dict[str, tuple], with_buffer: bool = False):
