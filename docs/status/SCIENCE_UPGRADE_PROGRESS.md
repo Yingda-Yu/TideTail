@@ -30,8 +30,13 @@ P0 is BLOCKING — no new training until integrity defects are corrected.
 
 ## In progress
 
-- **SU-P0-final** P0 closing commit: verify full suite + ruff, PDF page
-  inspection, integrity-audit matrix completeness, push.
+- **None. P0 (SU-P0-01…06 + final closing) is COMPLETE.** Full suite
+  368 passed, ruff clean, PDF recompiled (41 pp, 0 undefined
+  refs/citations), impact matrix recorded in
+  `docs/audits/SCIENCE_UPGRADE_INTEGRITY_AUDIT.md`. Next phase: P1
+  (P1.1 fidelity recomputation from frozen checkpoints; P1.2 EP-1..EP-5
+  endpoints; P1.3 fidelity-utility matrix) — serial, CPU-first, PR #23
+  stays OPEN and DRAFT.
 
 ## P0 open questions — RESOLVED (P0.2–P0.5)
 
@@ -45,6 +50,9 @@ P0 is BLOCKING — no new training until integrity defects are corrected.
 
 ## Gate
 
-Per owner mandate: **do not proceed with affected experiments until their
-protocol is corrected** (P0 deliverables + impact matrix:
-unaffected / affected / invalid / unknown).
+P0 BLOCKING gate **cleared**: all integrity defects investigated and
+corrected or labelled (impact matrix complete:
+unaffected / affected / invalid / unknown — see integrity audit P0
+summary). Affected artifacts (P2 strata, fidelity semantics) are
+quarantined for P1.1 recomputation before any reuse. No committed result
+artifact was modified in the P0 series.

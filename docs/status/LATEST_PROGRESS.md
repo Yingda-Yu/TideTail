@@ -1,13 +1,30 @@
-# LATEST PROGRESS — TideTail Wave 3.0 (Five-Region + Corrected Inference)
+# LATEST PROGRESS — TideTail Science Upgrade (P0 integrity audit COMPLETE)
 
-**Last updated**: 2026-11-28 (Wave 3.2.1 integrity patch — arch interaction v3 4/10; MC-SE corrected; wording fixes)
-**HEAD SHA**: `c32a44e` (pushed; Wave 3.2 manuscript batch)nce run at d0b577a: 320 passed (full-suite rerun deferred to post-P2 per owner)
+**Last updated**: 2026-11-30 (Science-Upgrade P0.1–P0.6 + final closing commit)
+**HEAD SHA**: `3d2425e` (pushed; P0.6 manuscript wording reconciliation; P0 series commits: 86b2b92, 4ed0ba7, 6ee964f, 0c80216, 28fa377, d7d2131, eccb939, 755f299, 3d2425e)
 **Branch**: `trae/global-data-generative-research-20261031`
 **PR**: #23 (Draft — DO NOT MERGE main)
 
 ---
 
-## Wave 3.0 state (updated 2026-11-27 22:20)
+## Science Upgrade P0 state (2026-11-30)
+
+| Task | Status | Evidence |
+|---|---|---|
+| SU-P0-01 freeze | DONE | `docs/audits/SCIENCE_UPGRADE_BASELINE_MANIFEST.json` (918 artifacts SHA256) |
+| SU-P0-02 P2 timestamp defect | DONE | `docs/audits/P2_TIMESTAMP_RECONCILIATION.{csv,_SUMMARY.json}`; loader fixed, 12 tests |
+| SU-P0-03 fidelity metric audit | DONE | integrity audit P0.3; peak-duration + `_has_full_metrics` fixed, 5 tests |
+| SU-P0-04 event/endpoint audit | DONE | `docs/audits/EVENT_ENDPOINT_AUDIT.md`; EP-0 = event-span error; EP-1..EP-5 frozen; 6 tests |
+| SU-P0-05 statistical robustness | DONE | `docs/audits/STATISTICAL_ROBUSTNESS_AUDIT.md`; sign-flip exchangeability defect confirmed; headline counts robust at 168h rule (12/20, 4/10, 3/20, 0/24, 10/12); 336h sensitivity weakens thames; heterogeneity cluster-robust p≈5e-4; 7 tests |
+| SU-P0-06 manuscript wording | DONE | integrity audit P0.6 section; sign-flip conditional labelling, cluster-robust heterogeneity wording, EP-0 event-span naming, retrospective q95 + two 168h rules, KS caveat, P3 Thames fidelity-ranking fix, pre-specified (frozen) wording; E33/E40 ledger rows; PDF 41pp recompiled |
+| Suite / gates | PASS | 368 pytest passed, ruff clean, 0 undefined refs/citations |
+
+**Impact matrix**: see `docs/audits/SCIENCE_UPGRADE_INTEGRITY_AUDIT.md` (P0 summary).
+**Next**: P1 (fidelity recomputation from frozen checkpoints, EP-1..EP-5 endpoints, fidelity-utility matrix) — serial, after P0 acceptance.
+
+---
+
+## Historical: Wave 3.0 state (updated 2026-11-27 22:20)
 
 | Priority | Status | Evidence |
 |---|---|---|
