@@ -1,0 +1,220 @@
+{
+  "audit": "science_upgrade_p04",
+  "regions": {
+    "south_atlantic_charleston": {
+      "region": "south_atlantic_charleston",
+      "threshold_provenance": "per-calendar-year q95 of that year's own residual data (including test years) \u2014 retrospective, NOT train-derived",
+      "declustering_rule": "168 h raw-time gap between successive threshold exceedances (exceedance-gap declustering; clusters may span >168 h)",
+      "protocols": {
+        "expanded_2022_2024": {
+          "protocol": "expanded_2022_2024",
+          "n_test_windows": 26137,
+          "n_event_windows": 8062,
+          "n_event_units": 40,
+          "windows_per_unit_min": 1,
+          "windows_per_unit_median": 82.0,
+          "windows_per_unit_max": 1678,
+          "frac_origin_before_peak": 0.609898288265939,
+          "frac_target_contains_peak": 0.17315802530389482,
+          "frac_origin_post_peak_window": 0.20230711982138427,
+          "n_units_all_windows_post_peak": 1631,
+          "n_origins_inside_cluster_but_unassigned": 0,
+          "origin_sep_within_unit_min_h": 1.0,
+          "origin_sep_within_unit_median_h": 1.0,
+          "support_overlap_pairs_lt168h_within_unit": 8022,
+          "split_boundary_ok": true,
+          "nan_windows_excluded_test": 0
+        },
+        "primary_2024": {
+          "protocol": "primary_2024",
+          "n_test_windows": 8601,
+          "n_event_windows": 2187,
+          "n_event_units": 13,
+          "windows_per_unit_min": 2,
+          "windows_per_unit_median": 75.0,
+          "windows_per_unit_max": 933,
+          "frac_origin_before_peak": 0.6017375400091449,
+          "frac_target_contains_peak": 0.18198445358939186,
+          "frac_origin_post_peak_window": 0.16323731138545952,
+          "n_units_all_windows_post_peak": 357,
+          "n_origins_inside_cluster_but_unassigned": 0,
+          "origin_sep_within_unit_min_h": 1.0,
+          "origin_sep_within_unit_median_h": 1.0,
+          "support_overlap_pairs_lt168h_within_unit": 2174
+        }
+      }
+    },
+    "ny_bight": {
+      "region": "ny_bight",
+      "threshold_provenance": "per-calendar-year q95 of that year's own residual data (including test years) \u2014 retrospective, NOT train-derived",
+      "declustering_rule": "168 h raw-time gap between successive threshold exceedances (exceedance-gap declustering; clusters may span >168 h)",
+      "protocols": {
+        "expanded_2022_2024": {
+          "protocol": "expanded_2022_2024",
+          "n_test_windows": 26137,
+          "n_event_windows": 7517,
+          "n_event_units": 51,
+          "windows_per_unit_min": 1,
+          "windows_per_unit_median": 64.0,
+          "windows_per_unit_max": 677,
+          "frac_origin_before_peak": 0.4782493015830784,
+          "frac_target_contains_peak": 0.2270852733803379,
+          "frac_origin_post_peak_window": 0.31076227218305175,
+          "n_units_all_windows_post_peak": 2336,
+          "n_origins_inside_cluster_but_unassigned": 0,
+          "origin_sep_within_unit_min_h": 1.0,
+          "origin_sep_within_unit_median_h": 1.0,
+          "support_overlap_pairs_lt168h_within_unit": 7466,
+          "split_boundary_ok": true,
+          "nan_windows_excluded_test": 0
+        },
+        "primary_2024": {
+          "protocol": "primary_2024",
+          "n_test_windows": 8601,
+          "n_event_windows": 2291,
+          "n_event_units": 15,
+          "windows_per_unit_min": 1,
+          "windows_per_unit_median": 53.0,
+          "windows_per_unit_max": 588,
+          "frac_origin_before_peak": 0.3347883020515059,
+          "frac_target_contains_peak": 0.21169794849410736,
+          "frac_origin_post_peak_window": 0.4443474465298996,
+          "n_units_all_windows_post_peak": 1018,
+          "n_origins_inside_cluster_but_unassigned": 0,
+          "origin_sep_within_unit_min_h": 1.0,
+          "origin_sep_within_unit_median_h": 1.0,
+          "support_overlap_pairs_lt168h_within_unit": 2276
+        }
+      }
+    },
+    "us_gulf_coast": {
+      "region": "us_gulf_coast",
+      "threshold_provenance": "per-calendar-year q95 of that year's own residual data (including test years) \u2014 retrospective, NOT train-derived",
+      "declustering_rule": "168 h raw-time gap between successive threshold exceedances (exceedance-gap declustering; clusters may span >168 h)",
+      "protocols": {
+        "expanded_2022_2024": {
+          "protocol": "expanded_2022_2024",
+          "n_test_windows": 26137,
+          "n_event_windows": 4854,
+          "n_event_units": 37,
+          "windows_per_unit_min": 1,
+          "windows_per_unit_median": 88.0,
+          "windows_per_unit_max": 940,
+          "frac_origin_before_peak": 0.5397610218376596,
+          "frac_target_contains_peak": 0.2875978574371652,
+          "frac_origin_post_peak_window": 0.19818706221672847,
+          "n_units_all_windows_post_peak": 962,
+          "n_origins_inside_cluster_but_unassigned": 0,
+          "origin_sep_within_unit_min_h": 1.0,
+          "origin_sep_within_unit_median_h": 1.0,
+          "support_overlap_pairs_lt168h_within_unit": 4817,
+          "split_boundary_ok": true,
+          "nan_windows_excluded_test": 0
+        },
+        "primary_2024": {
+          "protocol": "primary_2024",
+          "n_test_windows": 8601,
+          "n_event_windows": 1540,
+          "n_event_units": 11,
+          "windows_per_unit_min": 1,
+          "windows_per_unit_median": 104.0,
+          "windows_per_unit_max": 487,
+          "frac_origin_before_peak": 0.5694805194805195,
+          "frac_target_contains_peak": 0.3038961038961039,
+          "frac_origin_post_peak_window": 0.1538961038961039,
+          "n_units_all_windows_post_peak": 237,
+          "n_origins_inside_cluster_but_unassigned": 0,
+          "origin_sep_within_unit_min_h": 1.0,
+          "origin_sep_within_unit_median_h": 1.0,
+          "support_overlap_pairs_lt168h_within_unit": 1529
+        }
+      }
+    },
+    "southeast_australia": {
+      "region": "southeast_australia",
+      "threshold_provenance": "per-calendar-year q95 of that year's own residual data (including test years) \u2014 retrospective, NOT train-derived",
+      "declustering_rule": "168 h raw-time gap between successive threshold exceedances (exceedance-gap declustering; clusters may span >168 h)",
+      "protocols": {
+        "expanded_2022_2024": {
+          "protocol": "expanded_2022_2024",
+          "n_test_windows": 25939,
+          "n_event_windows": 2360,
+          "n_event_units": 20,
+          "windows_per_unit_min": 1,
+          "windows_per_unit_median": 77.0,
+          "windows_per_unit_max": 424,
+          "frac_origin_before_peak": 0.4216101694915254,
+          "frac_target_contains_peak": 0.2809322033898305,
+          "frac_origin_post_peak_window": 0.26101694915254237,
+          "n_units_all_windows_post_peak": 616,
+          "n_origins_inside_cluster_but_unassigned": 0,
+          "origin_sep_within_unit_min_h": 1.0,
+          "origin_sep_within_unit_median_h": 1.0,
+          "support_overlap_pairs_lt168h_within_unit": 2340,
+          "split_boundary_ok": true,
+          "nan_windows_excluded_test": 198
+        },
+        "primary_2024": {
+          "protocol": "primary_2024",
+          "n_test_windows": 8601,
+          "n_event_windows": 798,
+          "n_event_units": 6,
+          "windows_per_unit_min": 3,
+          "windows_per_unit_median": 91.5,
+          "windows_per_unit_max": 424,
+          "frac_origin_before_peak": 0.3483709273182957,
+          "frac_target_contains_peak": 0.24686716791979949,
+          "frac_origin_post_peak_window": 0.2506265664160401,
+          "n_units_all_windows_post_peak": 200,
+          "n_origins_inside_cluster_but_unassigned": 0,
+          "origin_sep_within_unit_min_h": 1.0,
+          "origin_sep_within_unit_median_h": 1.0,
+          "support_overlap_pairs_lt168h_within_unit": 792
+        }
+      }
+    },
+    "thames_north_sea": {
+      "region": "thames_north_sea",
+      "threshold_provenance": "per-calendar-year q95 of that year's own residual data (including test years) \u2014 retrospective, NOT train-derived",
+      "declustering_rule": "168 h raw-time gap between successive threshold exceedances (exceedance-gap declustering; clusters may span >168 h)",
+      "protocols": {
+        "expanded_2022_2024": {
+          "protocol": "expanded_2022_2024",
+          "n_test_windows": 19863,
+          "n_event_windows": 11823,
+          "n_event_units": 32,
+          "windows_per_unit_min": 1,
+          "windows_per_unit_median": 100.0,
+          "windows_per_unit_max": 1573,
+          "frac_origin_before_peak": 0.3548168823479658,
+          "frac_target_contains_peak": 0.05852998392962869,
+          "frac_origin_post_peak_window": 0.5897826270828047,
+          "n_units_all_windows_post_peak": 6973,
+          "n_origins_inside_cluster_but_unassigned": 0,
+          "origin_sep_within_unit_min_h": 1.0,
+          "origin_sep_within_unit_median_h": 1.0,
+          "support_overlap_pairs_lt168h_within_unit": 11777,
+          "split_boundary_ok": true,
+          "nan_windows_excluded_test": 6274
+        },
+        "primary_2024": {
+          "protocol": "primary_2024",
+          "n_test_windows": 6968,
+          "n_event_windows": 4422,
+          "n_event_units": 8,
+          "windows_per_unit_min": 1,
+          "windows_per_unit_median": 390.5,
+          "windows_per_unit_max": 1573,
+          "frac_origin_before_peak": 0.4369063772048847,
+          "frac_target_contains_peak": 0.04748982360922659,
+          "frac_origin_post_peak_window": 0.5183175033921302,
+          "n_units_all_windows_post_peak": 2292,
+          "n_origins_inside_cluster_but_unassigned": 0,
+          "origin_sep_within_unit_min_h": 1.0,
+          "origin_sep_within_unit_median_h": 1.0,
+          "support_overlap_pairs_lt168h_within_unit": 4411
+        }
+      }
+    }
+  }
+}

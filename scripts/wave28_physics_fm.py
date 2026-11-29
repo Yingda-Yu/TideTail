@@ -504,6 +504,13 @@ def event_level_mae(pred: np.ndarray, truth: np.ndarray,
     err = np.abs(pred - truth[None]).mean(axis=(0, 2))    # (N,)
     units = np.unique(event_ids)
     extreme = units[units != -999]
+    if len(extreme) == 0:
+        # no event units: honest zero-count result instead of a NaN mean
+        # (Science-Upgrade P0.4 robustness guard)
+        return {"n_extreme_units": 0,
+                "extreme_unit_mae": 0.0,
+                "all_window_mae": float(err.mean()),
+                "per_unit_mae": []}
     per_unit = np.array([err[event_ids == u].mean() for u in extreme])
     return {"n_extreme_units": int(len(extreme)),
             "extreme_unit_mae": float(per_unit.mean()),
