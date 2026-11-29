@@ -1,0 +1,38 @@
+{
+  "queue_version": "science_upgrade_v1",
+  "baseline_commit": "1df343af5ee2a27cb5092210c3a8afcfe0d0afb5",
+  "created": "2026-11-30",
+  "owner_mandate": "Scientific Strengthening & AI for Science Submission Upgrade (supersedes experiment closure ONLY for the bounded tasks herein)",
+  "rules": [
+    "GPU0 prohibited; heavy experiments serial; preserve all historical results",
+    "No unrestricted model search; no indefinite hyperparameter tuning",
+    "P0 is BLOCKING: no new training until confirmed integrity defects are investigated and corrected",
+    "PR #23 stays OPEN and DRAFT; never merge main; no automatic submission"
+  ],
+  "tasks": [
+    {"task_id": "SU-P0-01", "name": "Freeze research version (manifest, task queue, progress doc)", "status": "COMPLETE", "artifact": "docs/audits/SCIENCE_UPGRADE_BASELINE_MANIFEST.json"},
+    {"task_id": "SU-P0-02", "name": "Investigate P2 timestamp-index defect (ordinal vs timeline index, seasons, separation); regression tests; fix loader; recompute inventory; verify which split P2 actually used", "status": "RUNNING", "artifact": "docs/audits/P2_TIMESTAMP_RECONCILIATION.csv"},
+    {"task_id": "SU-P0-03", "name": "Audit fidelity metric implementation (eval_stratum + tidetail.quality.evaluate; 10 listed issues incl. peak-duration flattening, _has_full_metrics, Diffusion-TS target semantics, INCONCLUSIVE/REJECTED semantics)", "status": "PENDING", "artifact": "docs/audits/SCIENCE_UPGRADE_INTEGRITY_AUDIT.md"},
+    {"task_id": "SU-P0-04", "name": "Audit main prediction task and event definitions (build_expanded_splits, pot_units, event_level_mae); define separate pre-event and peak-oriented endpoints; keep historical primary endpoint", "status": "PENDING", "artifact": "docs/audits/EVENT_ENDPOINT_AUDIT.md"},
+    {"task_id": "SU-P0-05", "name": "Statistical validity (sign-flip exchangeability, block/cluster sensitivity; recompute 20+10+physics+P3 families; P3 12-test seed-averaged family vs 24 seed-specific; chunked MC draw increase; report absolute/relative effects + CIs; conditional vs training-seed inference; Q-test assumptions)", "status": "PENDING", "artifact": "docs/audits/STATISTICAL_ROBUSTNESS_AUDIT.md"},
+    {"task_id": "SU-P0-06", "name": "Remaining manuscript inconsistencies (P0.6 list incl. fidelity-ranking interpretation in P3 Thames, frozen-vs-preregistered distinction)", "status": "PENDING", "artifact": "docs/audits/SCIENCE_UPGRADE_INTEGRITY_AUDIT.md"},
+    {"task_id": "SU-P1-01", "name": "P1.1 corrected generator fidelity evaluation (existing checkpoints, SHA-verified; no 2022-as-unseen; separate A historical benchmark vs B expanded-split FM models)", "status": "PENDING"},
+    {"task_id": "SU-P1-02", "name": "P1.2 scientifically meaningful forecasting endpoints (lead-time 6/12/24/48/72h, peak magnitude/timing, exceedance FAR; event-level denominators)", "status": "PENDING"},
+    {"task_id": "SU-P1-03", "name": "P1.3 fidelity-utility evidence matrix (matched analysis, no unmatched pooling)", "status": "PENDING"},
+    {"task_id": "SU-P2-01", "name": "P2.1 stronger baselines (persistence, linear, one modern lightweight architecture in 2 contrasting regions; validation-only budget calibration)", "status": "PENDING"},
+    {"task_id": "SU-P2-02", "name": "P2.2 matched augmentation controls (A1 uniform random duplication vs oversampling; 25% ratio preserved)", "status": "PENDING"},
+    {"task_id": "SU-P2-03", "name": "P2.3 utility-aware augmentation selection (S0-S3 strategies, 2021-only frozen selection, oracle regret diagnostic)", "status": "PENDING"},
+    {"task_id": "SU-P3-01", "name": "P3 seed/mechanism robustness (std FM, 2 contrasting regions, generator seeds 2->5, max 6 new trainings)", "status": "PENDING"},
+    {"task_id": "SU-P4-01", "name": "P4 independent future-period validation feasibility report (2025/2026; NO automatic data download; Owner authorization gate)", "status": "PENDING"},
+    {"task_id": "SU-P5-01", "name": "P5 rebuild manuscript for AI for Science (working title 'Beyond Generative Fidelity...'; 7-9 main figures; historical material to supplementary)", "status": "PENDING"},
+    {"task_id": "SU-P6-01", "name": "P6 five independent simulated reviews incl. undertrained-models counterargument", "status": "PENDING"},
+    {"task_id": "SU-P7-01", "name": "P7 final acceptance (A engineering / B scientific integrity / C methodological / D submission readiness) + stop", "status": "PENDING"}
+  ],
+  "incidents": [
+    {
+      "date": "2026-11-30",
+      "type": "working_tree_reversion_detected_and_reverted",
+      "detail": "At P0.1 start, the working tree at HEAD 1df343a contained unauthorized reversions of the Wave 3.2.1 integrity patch (paper 4/10->3/10, 'seven configurations'->'seven families', 11 files, 43+/62-). Working tree restored to HEAD via git checkout before freezing; baseline manifest therefore hashes the true 1df343a state. Cause not identified (IDE undo or external edit)."
+    }
+  ]
+}
