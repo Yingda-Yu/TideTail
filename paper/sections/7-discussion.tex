@@ -109,8 +109,9 @@ hypotheses rather than findings.
 
 The five-region result is not a scatter around zero; it is structured, and
 the structure is statistically confirmed. Effect homogeneity across regions
-is rejected for every augmentation arm (cluster-robust $p \approx
-5\times10^{-4}$ under storm-group block bootstrap; Holm-corrected pairwise
+is rejected for every augmentation arm (zero exceedances in $10^5$
+cluster-block bootstrap null draws under storm-group resampling;
+Holm-corrected pairwise
 contrasts localise the
 differences), so region identity is a tested moderator of the augmentation
 effect, not a descriptive pattern
@@ -187,10 +188,11 @@ strata. Yet the downstream five-region result was produced by Flow Matching
 arms whose own fidelity status is \textsc{inconclusive} (peak-tail
 agreement not established at the benchmark's sample sizes), while the
 pilot's fidelity-\textsc{rejected} generators produced the only surviving
-downstream effects --- all of them harms. Generation quality is neither
-necessary nor sufficient for forecasting utility: a generator can be
-distributionally excellent and operationally useless (Thames), and
-distributionally mediocre and regionally useful (Southeast Australia). What
+downstream effects --- all of them harms. Across our experiments, the
+evaluated fidelity metrics did not reliably establish whether augmentation
+would improve downstream forecasting: a generator can be
+distributionally strong yet operationally useless (Thames), and
+distributionally inconclusive yet regionally useful (Southeast Australia). What
 matters downstream is what the synthetic windows teach the forecaster about
 the regimes it errs on --- which our severity analysis locates in the
 low-to-moderate range, not the tail.

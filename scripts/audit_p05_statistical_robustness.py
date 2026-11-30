@@ -178,7 +178,7 @@ def unit_flip_p(delta: np.ndarray, b: int = MC_B, seed: int = RNG_SEED) -> dict:
     p = (hits + 1) / (total + 1)
     return {"p": float(p), "method": "monte_carlo",
             "mc_se": float(np.sqrt(p * (1 - p) / (total + 1))),
-            "hits": hits, "b": total}
+            **mc_report(hits, total)}
 
 
 def cluster_flip_p(delta: np.ndarray, groups: np.ndarray,
@@ -227,7 +227,7 @@ def cluster_flip_p(delta: np.ndarray, groups: np.ndarray,
         p = (hits + 1) / (total + 1)
         res.update({"p": float(p), "method": "monte_carlo",
                     "mc_se": float(np.sqrt(p * (1 - p) / (total + 1))),
-                    "hits": hits, "b": total})
+                    **mc_report(hits, total)})
     return res
 
 
@@ -241,16 +241,49 @@ def _bool_chunks(j: int, cap: int = 200_000):
         yield bits
 
 
-def cluster_bootstrap_ci(delta: np.ndarray, groups: np.ndarray,
-                         b: int = BOOT_B, seed: int = RNG_SEED) -> list[float]:
-    """Cluster-block bootstrap CI for the unit-weighted mean."""
+def mc_report(hits: int, total: int) -> dict:
+    """Plug-in MC uncertainty fields for a p estimated as
+    (hits+1)/(total+1): exceedance count, resolution and, for
+    zero-exceedance runs, an exact one-sided 95% upper bound
+    (binomial: (1-p)^total = 0.05)."""
+    rep = {"hits": int(hits), "b": int(total),
+           "resolution": float(1.0 / (total + 1))}
+    if hits == 0:
+        rep["p_upper95_zero_hit"] = float(1.0 - 0.05 ** (1.0 / total))
+    return rep
+
+
+def cluster_boot_stats(delta: np.ndarray, groups: np.ndarray,
+                       b: int, rng: np.random.Generator) -> np.ndarray:
+    """Cluster-block bootstrap replicates of the unit-weighted mean.
+
+    Each replicate resamples clusters (whole groups) with replacement;
+    the weighted mean divides by the RESAMPLED total unit count, since
+    unequal cluster sizes make the original total a wrong denominator
+    under resampling. Equivalent to resampling complete event groups and
+    averaging all their events. Raises ValueError on empty groups or
+    non-finite deltas.
+    """
     gids = np.unique(groups)
+    if len(gids) == 0:
+        raise ValueError("cluster_boot_stats: no groups in input")
+    if not np.isfinite(delta).all():
+        raise ValueError("cluster_boot_stats: non-finite delta values")
     cstats = np.array([delta[groups == g].mean() for g in gids])
     sizes = np.array([float(np.sum(groups == g)) for g in gids])
-    n = sizes.sum()
-    rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(gids), size=(b, len(gids)))
-    stats = (sizes[idx] * cstats[idx]).sum(axis=1) / n
+    return (
+        (sizes[idx] * cstats[idx]).sum(axis=1)
+        / sizes[idx].sum(axis=1)
+    )
+
+
+def cluster_bootstrap_ci(delta: np.ndarray, groups: np.ndarray,
+                         b: int = BOOT_B, seed: int = RNG_SEED) -> list[float]:
+    """Cluster-block bootstrap CI for the unit-weighted mean (resampled
+    denominator; see cluster_boot_stats)."""
+    rng = np.random.default_rng(seed)
+    stats = cluster_boot_stats(delta, groups, b, rng)
     return [float(np.percentile(stats, 2.5)),
             float(np.percentile(stats, 97.5))]
 
@@ -491,21 +524,19 @@ def mechanism_sensitivity() -> dict:
 
     def cluster_block_boot(ev: np.ndarray, grp: np.ndarray,
                            b: int, rng) -> np.ndarray:
-        gids = np.unique(grp)
-        cstats = np.array([ev[grp == g].mean() for g in gids])
-        sizes = np.array([float(np.sum(grp == g)) for g in gids])
-        idx = rng.integers(0, len(gids), size=(b, len(gids)))
-        return (sizes[idx] * cstats[idx]).sum(axis=1) / sizes.sum()
+        # module-level helper: resampled-denominator cluster bootstrap
+        return cluster_boot_stats(ev, grp, b, rng)
 
     rng = np.random.default_rng(RNG_SEED)
-    B = 2000
+    B_SE = 20_000     # cluster-block bootstrap replicates (SEs + null pool)
+    B_Q = 100_000     # null draws for the heterogeneity p (floor 1/(B_Q+1))
     hetero = {}
     for arm in ARMS:
         regs = sorted(rows[arm])
         pts, ses, boot_means = {}, {}, {}
         for r in regs:
             ev, grp = region_events(arm, r)
-            boot = cluster_block_boot(ev, grp, B, rng)
+            boot = cluster_block_boot(ev, grp, B_SE, rng)
             pts[r] = float(ev.mean())
             ses[r] = float(boot.std(ddof=1))
             boot_means[r] = boot
@@ -518,22 +549,62 @@ def mechanism_sensitivity() -> dict:
         # bootstrap p: independent region draws from the cluster-block
         # bootstrap distributions, RECENTERED to the common weighted
         # effect (the null is homogeneity; without recentering the
-        # observed heterogeneity would be baked into the null)
+        # observed heterogeneity would be baked into the null).
+        # ASSUMPTION: regional resampling distributions are independent
+        # across regions; shared-storm dependence across (US) regions is
+        # assessed separately (cross_region_storm_overlap below) and
+        # would violate this assumption to the extent it exists.
         dbar_w = float((w * arr_p).sum() / w.sum())
-        q_star = np.empty(B)
-        for i in range(B):
-            means = np.array([boot_means[r][rng.integers(0, B)]
+        q_star = np.empty(B_Q)
+        for i in range(B_Q):
+            means = np.array([boot_means[r][rng.integers(0, B_SE)]
                               - pts[r] + dbar_w for r in regs])
             db = (w * means).sum() / w.sum()
             q_star[i] = (w * (means - db) ** 2).sum()
-        p_boot = float((np.sum(q_star >= q_iv - 1e-12) + 1) / (B + 1))
+        hits = int(np.sum(q_star >= q_iv - 1e-12))
+        p_boot = float((hits + 1) / (B_Q + 1))
+        p_rec = {"p_bootstrap_cluster": p_boot,
+                 "b_null": B_Q,
+                 "b_boot_replicates": B_SE,
+                 **mc_report(hits, B_Q),
+                 "at_simulation_floor": bool(hits == 0),
+                 "independence_assumption":
+                     "regional resampling distributions drawn independently "
+                     "across regions under the homogeneity null"}
         hetero[arm] = {
             "regions": {r: {"mean_delta_pct": pts[r], "cluster_boot_se": ses[r]}
                         for r in regs},
             "q_inverse_var": q_iv,
-            "p_bootstrap_cluster": p_boot,
+            **p_rec,
             "n_regions": len(regs),
         }
+
+    # shared-storm provenance across regions: POT clusters of different
+    # regions whose exceedance windows overlap or lie within 48 h of each
+    # other are plausibly the same synoptic storm; this bounds how much
+    # the across-region independence assumption above can be violated.
+    overlap = {}
+    win = {r: region_cluster_windows(r) for r in REGIONS}
+    for i, ra in enumerate(REGIONS):
+        for rb in REGIONS[i + 1:]:
+            n_overlap = 0
+            for sa, ea, _ in win[ra]:
+                for sb, eb, _ in win[rb]:
+                    gap_h = max((sa - eb).total_seconds(),
+                                (sb - ea).total_seconds()) / 3600.0
+                    if gap_h <= 48.0:
+                        n_overlap += 1
+                        break
+            overlap[f"{ra}|{rb}"] = n_overlap
+    cross = {"gap_hours": 48.0,
+             "overlapping_cluster_pairs": overlap,
+             "us_coastal_regions": ["ny_bight", "us_gulf_coast",
+                                    "south_atlantic_charleston"],
+             "note": "descriptive provenance assessment; nonzero overlaps "
+                     "mean regional deltas can share a storm's error "
+                     "realisation, weakening the across-region "
+                     "independence assumption used by the heterogeneity "
+                     "null (Q p-values are then anti-conservative)"}
 
     # severity dependence: cluster-block bootstrap CI for Spearman rho
     from scipy.stats import spearmanr
@@ -545,6 +616,7 @@ def mechanism_sensitivity() -> dict:
                 float(c["peak_residual_m"])
             for y, cl in dec_r.items() for c in cl}
     severity = {}
+    B_SEV = 2_000   # Spearman CI replicates (percentile endpoints)
     for arm in ARMS:
         severity[arm] = {}
         for r in sorted(rows[arm]):
@@ -554,8 +626,8 @@ def mechanism_sensitivity() -> dict:
             rho, p_naive = spearmanr(ev, peaks)
             gids = np.unique(grp)
             idx_by_group = [np.where(grp == g)[0] for g in gids]
-            rhos = np.empty(B)
-            for i in range(B):
+            rhos = np.empty(B_SEV)
+            for i in range(B_SEV):
                 sel = np.concatenate(
                     [idx_by_group[k]
                      for k in rng.integers(0, len(gids), len(gids))])
@@ -570,8 +642,9 @@ def mechanism_sensitivity() -> dict:
                 "n_events": len(ev),
                 "n_groups": len(gids),
             }
-    return {"cluster_gap_hours": 168.0, "b_boot": B,
+    return {"cluster_gap_hours": 168.0, "b_boot": B_SEV,
             "regional_heterogeneity": hetero,
+            "cross_region_storm_overlap": cross,
             "severity_dependence": severity}
 
 
@@ -580,7 +653,8 @@ def mechanism_sensitivity() -> dict:
 def main() -> None:
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", choices=["all", "mechanism"], default="all")
+    ap.add_argument("--part", choices=["all", "mechanism", "ci"],
+                    default="all")
     args = ap.parse_args()
 
     if args.part == "mechanism":
@@ -589,6 +663,52 @@ def main() -> None:
             | {"mechanism_light_sensitivity": mechanism_sensitivity()},
             indent=1))
         print(f"updated {OUT_JSON} (mechanism part)")
+        return
+
+    if args.part == "ci":
+        # regenerate ONLY the cluster-bootstrap CIs (P0-residual 1.1
+        # denominator fix): re-extract the per-unit deltas (fast, no MC)
+        # and refresh ci95_cluster_boot in place. Sign-flip p-values are
+        # untouched and remain traceable to the committed artifacts.
+        payload = json.loads(OUT_JSON.read_text())
+        fams = {"A_five_region": family_five_region_and_interaction()[0],
+                "B_arch_interaction": family_five_region_and_interaction()[1],
+                "C_physics_primary": [e for e in family_physics()
+                                      if e["family"] == "C_physics_primary"],
+                "C_physics_secondary": [e for e in family_physics()
+                                        if e["family"] == "C_physics_secondary"],
+                "D_tail_calibration": family_tail_calibration()}
+        updated = 0
+        for name, fam in fams.items():
+            for e in fam:
+                key = {"region": e["region"], "variant": e.get("variant"),
+                       "contrast": e.get("contrast"),
+                       "architecture": e.get("architecture")}
+                rec = next(c for c in payload["families"][name]["comparisons"]
+                           if all(c.get(k) == v for k, v in key.items()))
+                for gap in GAPS:
+                    u2g = (e.get("map_fn") or storm_group_map)(region=e["region"],
+                                                               gap_hours=gap)
+                    groups = unit_to_groups(e["delta"], e["eids"], u2g)
+                    rec[f"cluster_flip_gap{int(gap)}h"]["ci95_cluster_boot"] \
+                        = cluster_bootstrap_ci(e["delta"], groups)
+                    updated += 1
+                # enrich stored p dicts with MC-resolution fields derived
+                # from the ALREADY-STORED hits/b (no MC rerun): exceedance
+                # count, resolution and a zero-hit 95% upper bound.
+                for pk in ("unit_flip_B1e6", "cluster_flip_gap168h",
+                           "cluster_flip_gap336h"):
+                    pd = rec.get(pk)
+                    if pd and pd.get("hits") is not None \
+                            and pd.get("b") is not None:
+                        pd.update(mc_report(pd["hits"], pd["b"]))
+        payload["audit_version"] = "p05_statistical_robustness_v2_ci_denominator"
+        payload["ci_note"] = (
+            "ci95_cluster_boot regenerated with the RESAMPLED-total "
+            "denominator (P0 residual correction 1.1); sign-flip p-values "
+            "unchanged (v1 values, still traceable).")
+        OUT_JSON.write_text(json.dumps(payload, indent=1))
+        print(f"updated {updated} cluster-bootstrap CIs in {OUT_JSON}")
         return
 
     print("extracting families ...")

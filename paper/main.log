@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.6.15)  30 NOV 2026 06:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.6.15)  30 NOV 2026 16:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -569,7 +569,7 @@ Match-ing vari-ants, CVAE,
  []
 
 
-Overfull \hbox (3.39552pt too wide) in paragraph at lines 112--119
+Overfull \hbox (3.39552pt too wide) in paragraph at lines 113--120
 []\OT1/cmr/bx/n/10.95 A six-arm physical-prior ab-la-tion with an ex-plic-itly 
 bounded in-ter-pre-ta-tion. \OT1/cmr/m/n/10.95 ERA5-
  []
@@ -581,7 +581,7 @@ is peaks-over-threshold mod-elling of ex-ceedances
  []
 
 [4] [5]) (./sections/3-protocol.tex [6] [7]) (./sections/4-method.tex
-<figures/W27_schematic.pdf, id=471, 384.11504pt x 155.42818pt>
+<figures/W27_schematic.pdf, id=469, 384.11504pt x 155.42818pt>
 File: figures/W27_schematic.pdf Graphic file (type pdf)
 <use figures/W27_schematic.pdf>
 Package pdftex.def Info: figures/W27_schematic.pdf  used on input line 15.
@@ -589,94 +589,95 @@ Package pdftex.def Info: figures/W27_schematic.pdf  used on input line 15.
  [8 <./figures/W27_schematic.pdf>] [9] [10] [11]) (./sections/5-experiments.tex
  [12]
 [13] [14]) (./sections/6-results.tex [15]
-<figures/W27_event_census.pdf, id=656, 447.19142pt x 220.75682pt>
+<figures/W27_event_census.pdf, id=654, 447.19142pt x 220.75682pt>
 File: figures/W27_event_census.pdf Graphic file (type pdf)
 <use figures/W27_event_census.pdf>
-Package pdftex.def Info: figures/W27_event_census.pdf  used on input line 83.
+Package pdftex.def Info: figures/W27_event_census.pdf  used on input line 87.
 (pdftex.def)             Requested size: 469.75502pt x 231.8958pt.
-
-Overfull \hbox (22.43565pt too wide) in paragraph at lines 116--127
+ [16]
+Overfull \hbox (22.43565pt too wide) in paragraph at lines 120--131
  [][] 
  []
 
-<figures/W27_fidelity_gate.pdf, id=659, 456.83511pt x 188.56097pt>
+<figures/W27_fidelity_gate.pdf, id=664, 456.83511pt x 188.56097pt>
 File: figures/W27_fidelity_gate.pdf Graphic file (type pdf)
 <use figures/W27_fidelity_gate.pdf>
-Package pdftex.def Info: figures/W27_fidelity_gate.pdf  used on input line 139.
+Package pdftex.def Info: figures/W27_fidelity_gate.pdf  used on input line 143.
 
 (pdftex.def)             Requested size: 385.20255pt x 159.00009pt.
-[16] [17 <./figures/W27_event_census.pdf> <./figures/W27_fidelity_gate.pdf>]
-<figures/W32_fidelity_stratified.pdf, id=781, 1032.13106pt x 268.85757pt>
+[17 <./figures/W27_event_census.pdf>]
+<figures/W32_fidelity_stratified.pdf, id=730, 1032.13106pt x 268.85757pt>
 File: figures/W32_fidelity_stratified.pdf Graphic file (type pdf)
 <use figures/W32_fidelity_stratified.pdf>
 Package pdftex.def Info: figures/W32_fidelity_stratified.pdf  used on input lin
-e 191.
+e 195.
 (pdftex.def)             Requested size: 469.75502pt x 122.36319pt.
-
-[18]
-<figures/W27_recovery.pdf, id=792, 386.36221pt x 199.26997pt>
+ [18 <./figures/W27_fidelity_gate.pdf>]
+[19 <./figures/W32_fidelity_stratified.pdf>]
+<figures/W27_recovery.pdf, id=871, 386.36221pt x 199.26997pt>
 File: figures/W27_recovery.pdf Graphic file (type pdf)
 <use figures/W27_recovery.pdf>
-Package pdftex.def Info: figures/W27_recovery.pdf  used on input line 251.
+Package pdftex.def Info: figures/W27_recovery.pdf  used on input line 255.
 (pdftex.def)             Requested size: 366.40834pt x 188.98611pt.
- [19 <./figures/W32_fidelity_stratified.pdf>] [20 <./figures/W27_recovery.pdf>]
+ [20 <./figures/W27_recovery.pdf>]
 <figures/W27_architecture_region.pdf, id=934, 433.37846pt x 218.64859pt>
 File: figures/W27_architecture_region.pdf Graphic file (type pdf)
 <use figures/W27_architecture_region.pdf>
 Package pdftex.def Info: figures/W27_architecture_region.pdf  used on input lin
-e 369.
+e 373.
 (pdftex.def)             Requested size: 446.26582pt x 225.15051pt.
 <figures/W27_baseline_seed.pdf, id=935, 413.46564pt x 201.20142pt>
 File: figures/W27_baseline_seed.pdf Graphic file (type pdf)
 <use figures/W27_baseline_seed.pdf>
-Package pdftex.def Info: figures/W27_baseline_seed.pdf  used on input line 379.
+Package pdftex.def Info: figures/W27_baseline_seed.pdf  used on input line 383.
 
 (pdftex.def)             Requested size: 422.77664pt x 205.74463pt.
- [21] [22 <./figures/W27_architecture_region.pdf> <./figures/W27_baseline_seed.
-pdf>]
-<figures/W32_representative_extremes.pdf, id=1079, 965.69536pt x 368.00046pt>
+
+[21] [22 <./figures/W27_architecture_region.pdf> <./figures/W27_baseline_seed.p
+df>]
+<figures/W32_representative_extremes.pdf, id=1075, 965.69536pt x 368.00046pt>
 File: figures/W32_representative_extremes.pdf Graphic file (type pdf)
 <use figures/W32_representative_extremes.pdf>
 Package pdftex.def Info: figures/W32_representative_extremes.pdf  used on input
- line 417.
+ line 421.
 (pdftex.def)             Requested size: 446.26582pt x 170.05716pt.
  [23 <./figures/W32_representative_extremes.pdf>] [24] [25]
-<figures/W32_arch_interaction.pdf, id=1171, 418.69731pt x 259.58318pt>
+<figures/W32_arch_interaction.pdf, id=1170, 418.69731pt x 259.58318pt>
 File: figures/W32_arch_interaction.pdf Graphic file (type pdf)
 <use figures/W32_arch_interaction.pdf>
 Package pdftex.def Info: figures/W32_arch_interaction.pdf  used on input line 6
-28.
+32.
 (pdftex.def)             Requested size: 422.77664pt x 262.11751pt.
- [26 <./figures/W32_arch_interaction.pdf>]
-<figures/W32_five_region_effects.pdf, id=1243, 460.96968pt x 224.50146pt>
+ [26]
+<figures/W32_five_region_effects.pdf, id=1187, 460.96968pt x 224.50146pt>
 File: figures/W32_five_region_effects.pdf Graphic file (type pdf)
 <use figures/W32_five_region_effects.pdf>
 Package pdftex.def Info: figures/W32_five_region_effects.pdf  used on input lin
-e 697.
+e 701.
 (pdftex.def)             Requested size: 469.75502pt x 228.7932pt.
- [27]
-<figures/W32_heterogeneity_severity.pdf, id=1260, 727.66232pt x 211.80328pt>
+ [27 <./figures/W32_arch_interaction.pdf>]
+<figures/W32_heterogeneity_severity.pdf, id=1255, 727.66232pt x 211.80328pt>
 File: figures/W32_heterogeneity_severity.pdf Graphic file (type pdf)
 <use figures/W32_heterogeneity_severity.pdf>
 Package pdftex.def Info: figures/W32_heterogeneity_severity.pdf  used on input 
-line 752.
+line 763.
 (pdftex.def)             Requested size: 432.17375pt x 125.79344pt.
- [28 <./figures/W32_five_region_effects.pdf>]
-Overfull \hbox (198.34352pt too wide) in paragraph at lines 805--824
+ [28]
+Overfull \hbox (198.34352pt too wide) in paragraph at lines 816--835
  [][] 
  []
 
-[29 <./figures/W32_heterogeneity_severity.pdf>]
-<figures/W32_tail_calibration.pdf, id=1436, 756.6801pt x 243.56306pt>
+[29 <./figures/W32_five_region_effects.pdf>]
+<figures/W32_tail_calibration.pdf, id=1353, 756.6801pt x 243.56306pt>
 File: figures/W32_tail_calibration.pdf Graphic file (type pdf)
 <use figures/W32_tail_calibration.pdf>
 Package pdftex.def Info: figures/W32_tail_calibration.pdf  used on input line 8
-70.
+81.
 (pdftex.def)             Requested size: 469.75502pt x 151.20822pt.
 ) (./sections/7-discussion.tex
-[30] [31 <./figures/W32_tail_calibration.pdf>] [32] [33] [34])
-(./sections/8-conclusion.tex [35]) (./main.bbl [36] [37] [38])
-(./sections/a-audit.tex [39]
+[30 <./figures/W32_heterogeneity_severity.pdf>] [31] [32 <./figures/W32_tail_ca
+libration.pdf>] [33] [34] [35]) (./sections/8-conclusion.tex) [36] (./main.bbl
+[37] [38] [39]) (./sections/a-audit.tex [40]
 Overfull \hbox (20.76556pt too wide) in paragraph at lines 50--57
 []\OT1/cmr/bx/n/10.95 Stratified 70-cell bench-mark and check-point in-tegrity.
  \OT1/cmtt/l/it/10.95 wave30[]-gen-er-a-tor[]-fi-delity.json
@@ -689,7 +690,7 @@ cmtt/l/it/10.95 -event[]-met-rics.csv\OT1/cmr/m/n/10.95 ), \OT1/cmtt/l/it/10.95
  wave30[]-ar-chi-tec-ture[]-in-ter-ac-tion.json
  []
 
-[40]) [41] (./main.aux)
+[41]) [42] (./main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -697,13 +698,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 347057A4FC5D980BC7EC3A6B3DBACC83;13324.
  ) 
 Here is how much of TeX's memory you used:
- 11136 strings out of 479654
- 173997 string characters out of 5883416
+ 11137 strings out of 479654
+ 174004 string characters out of 5883416
  475995 words of memory out of 5000000
  28800 multiletter control sequences out of 15000+600000
  484075 words of font info for 85 fonts, out of 8000000 for 9000
  309 hyphenation exceptions out of 8191
- 60i,13n,63p,737b,498s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,13n,63p,737b,510s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dis
@@ -730,10 +731,10 @@ xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb></usr/share/texlive/t
 exmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/font
 s/type1/public/cm-super/sfrm1095.pfb></usr/share/texmf/fonts/type1/public/cm-su
 per/sfti1200.pfb>
-Output written on main.pdf (41 pages, 701115 bytes).
+Output written on main.pdf (42 pages, 702696 bytes).
 PDF statistics:
- 1741 PDF objects out of 2073 (max. 8388607)
- 935 compressed objects within 10 object streams
- 244 named destinations out of 1000 (max. 500000)
+ 1746 PDF objects out of 2073 (max. 8388607)
+ 939 compressed objects within 10 object streams
+ 245 named destinations out of 1000 (max. 500000)
  581 words of extra memory for PDF output out of 10000 (max. 10000000)
 

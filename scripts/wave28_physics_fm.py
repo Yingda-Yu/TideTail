@@ -500,19 +500,32 @@ def train_downstream(kind: str, data: dict, aug: dict | None,
 
 def event_level_mae(pred: np.ndarray, truth: np.ndarray,
                     event_ids: np.ndarray) -> dict:
-    """pred: (n_seeds, N, H); returns per-unit MAE averaged over seeds."""
+    """pred: (n_seeds, N, H); returns per-unit MAE averaged over seeds.
+
+    Zero-eligible-units rule (P0 residual correction 1.3): a region with
+    no event units is NOT_EVALUATED — status "NOT_EVALUATED" with
+    extreme_unit_mae = None (null), never MAE = 0.0, so a missing event
+    result can never masquerade as a perfect forecast downstream.
+    Consumers must treat NOT_EVALUATED as missing data: arithmetic on
+    the null MAE fails loudly, and empty per-unit arrays yield an
+    explicitly invalid paired_event_stats result that cannot enter a
+    significance test.
+    """
     err = np.abs(pred - truth[None]).mean(axis=(0, 2))    # (N,)
     units = np.unique(event_ids)
     extreme = units[units != -999]
     if len(extreme) == 0:
-        # no event units: honest zero-count result instead of a NaN mean
-        # (Science-Upgrade P0.4 robustness guard)
+        # no event units: explicit NOT_EVALUATED, null MAE (P0.4 guard,
+        # hardened by P0-residual 1.3 — was 0.0, which could be read as
+        # a zero-error forecast)
         return {"n_extreme_units": 0,
-                "extreme_unit_mae": 0.0,
+                "status": "NOT_EVALUATED",
+                "extreme_unit_mae": None,
                 "all_window_mae": float(err.mean()),
                 "per_unit_mae": []}
     per_unit = np.array([err[event_ids == u].mean() for u in extreme])
     return {"n_extreme_units": int(len(extreme)),
+            "status": "EVALUATED",
             "extreme_unit_mae": float(per_unit.mean()),
             "all_window_mae": float(err.mean()),
             "per_unit_mae": per_unit.tolist()}

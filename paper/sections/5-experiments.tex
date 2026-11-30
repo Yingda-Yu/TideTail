@@ -153,19 +153,28 @@ same-storm clustering violates: inter-cluster gaps below the 168\,h
 declustering gap occur in three of five regions, so distinct POT units can
 share one synoptic storm. A cluster-level sign-flip re-analysis --- storm
 groups merged at gaps $\le$168\,h (the pipeline's own declustering gap),
-signs flipped for whole groups --- leaves every headline count unchanged
-(12/20 primary, 4/10 interaction, 3/20 physics-primary, 0/24 secondary);
-per-unit $p$-values in this paper are read as conditional on that audit. At
-a coarser 336\,h sensitivity grouping the Thames/North Sea effects weaken
-(8/20 primary) and the marginal physics survival of the ERA5-conditioned
-GRU arm disappears; confirmatory scope is accordingly the pre-specified
-168\,h rule, with 336\,h reported as sensitivity only. The mechanism probes
+signs flipped for whole groups --- reproduces the five-region (12/20),
+interaction (4/10) and secondary (0/24) counts and moves physics-primary
+from 3/20 (per-unit) to 4/20: the additional survivor is the
+ERA5-conditioned GRU contrast, whose marginal crossing ($p=0.00244$ vs
+$\alpha=0.0025$) is sensitive to the clustering granularity (it
+disappears at 336\,h) and is \emph{not promoted} as a robust finding.
+Per-unit $p$-values in this paper are read as conditional on that audit.
+At the coarser 336\,h sensitivity grouping the Thames/North Sea effects
+weaken (8/20 primary) and no physics-primary contrast survives (0/20).
+All 2022--2024 inference remains retrospective and exploratory at every
+granularity --- including the 168\,h rule, which is the pre-specified
+granularity, not untouched confirmatory inference
+(Section~\ref{subsec:primary-protocol}). The mechanism probes
 of Section~\ref{sec:results-heterogeneity} resample events i.i.d.; a
-cluster-block bootstrap re-analysis keeps regional heterogeneity
-significant for all four arms (cluster-robust $p \approx 5\times10^{-4}$)
-and confirms the severity gradient in exactly the three regions reported,
-so the qualitative mechanism findings stand while the committed
-Cochran--Q $p$-magnitudes overstate the precision under the i.i.d.\ resampling.
+cluster-block bootstrap re-analysis (corrected resampled-total
+denominator) rejects homogeneity for all four arms with \emph{zero
+exceedances in $10^5$ null draws} --- a floor-limited result
+(resolution $10^{-5}$, one-sided 95\% upper bound ${\sim}3\times10^{-5}$)
+--- and confirms the severity gradient in exactly the three regions
+reported, so the qualitative mechanism findings stand while the committed
+Cochran--Q $p$-magnitudes (which treat events as independent) are not
+reliable as magnitudes under this dependence.
 
 \subsection{Reproducibility metadata}
 Every run records exact git commit SHA, data file hashes, split manifest hash,

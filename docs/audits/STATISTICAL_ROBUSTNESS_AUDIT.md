@@ -59,10 +59,15 @@ The Wave 3.2.1 correction is confirmed in code and in committed
 artifacts: `paired_event_stats` reports
 `mc_se = sqrt(p*(1-p)/(n_boot+1))`, so at p ~ 1e-4 with B = 1e4 the
 standard error is ~1e-4 (not 1e-5). Regression test
-`test_mc_se_magnitude_at_p_1e4` pins this magnitude. All recomputed
-p-values in `p05_statistical_robustness.json` carry MC SEs at
-B = 1e6 (SE ~ 3e-5 at the floor). No zero p-values are emitted
-(floor 1/(B+1) enforced; test `test_mc_p_never_zero`).
+`test_mc_se_magnitude_at_p_1e4` pins this magnitude. At the highest
+resolution used here (p ~ 1e-6, B = 1e6) the plug-in SE is ~1e-6 —
+the SE always scales as sqrt(p(1-p)/(B+1)) and never exceeds ~
+sqrt(p/(B+1)) at the floor. Every recomputed p-value now records the
+exceedance count (`hits`), the Monte-Carlo resolution `1/(B+1)`, and,
+for zero-exceedance simulations, an exact one-sided 95% upper bound
+`p_upper95_zero_hit = 1 - 0.05^(1/B)` (for B = 1e6 this is ~3.0e-6).
+No zero p-values are emitted (floor 1/(B+1) enforced; test
+`test_mc_p_never_zero`).
 
 ## 3. Multiple-correction rule survey (NO FURTHER DOUBLE CORRECTION)
 
@@ -118,12 +123,16 @@ Reading:
   At 336 h the charleston interactions gain significance (6/10) —
   grouping coarse-grains the flip distribution and can move p in either
   direction; this is reported as sensitivity, not as a new claim.
-* **C.** The 3/20 physics-primary headline reproduces. At 168 h
-  C1_conditioning_gru marginally crosses the threshold (exact
-  p = 0.00244 vs committed exact 0.00769) but collapses at 336 h
-  (p = 0.031, groups of up to 7 units); C1 is fragile and must NOT be
-  counted as a robust survivor. At 336 h no primary physics contrast
-  survives. Secondary (arm vs A0) family is empty under all modes.
+* **C.** The 3/20 physics-primary headline reproduces under the
+  committed per-unit convention. At the 168 h cluster rule the count
+  is **4/20** — one additional survivor (`C1_conditioning_gru`, exact
+  p = 0.00244 vs alpha = 0.0025). This is NOT described as
+  "numerically unchanged": the extra survivor appears only at the
+  168 h granularity, collapses at 336 h (p = 0.031, groups of up to
+  7 units) and was already flagged in the committed audit as a
+  granularity artefact; it is **not promoted** as a robust scientific
+  finding. At 336 h no primary physics contrast survives (0/20).
+  Secondary (arm vs A0) family is empty under all modes.
 * **D.** Exploratory counts 10/12 are unchanged at 168 h; at 336 h all
   thames arms drop out (6/12, SE-Aus only). Consistent with A: the
   thames effects are the most sensitive to storm-group granularity.
@@ -137,16 +146,42 @@ in `p05_statistical_robustness.json`.
 The heterogeneity Q-test and severity/seasonal permutation tests in
 `wave30_mechanism_light.py` resample *events* i.i.d., ignoring storm
 clustering; their SEs and p-values are anti-conservative to the extent
-that deltas cluster within storms.
+that deltas cluster within storms. The recomputation below uses a
+cluster-block bootstrap with the **resampled-total denominator**
+(P0 residual correction 1.1: a unit-weighted mean must divide by the
+resampled cluster sizes, not the original total; regression tests pin
+the constant-effect, equal-size, explicit-resampling and input-validation
+properties).
 
 **Finding S2 (regional heterogeneity).** With cluster-block bootstrap
-SEs (168 h groups, FM-seed rows travelling together) and a homogeneity
-null built from the same cluster-block distributions (B = 2000),
-regional heterogeneity REMAINS significant for all four arms
-(p ≈ 0.0005). The committed chi-square p-values (1.4e-10 … 4.0e-16)
-overstate the evidence by ~10–12 orders of magnitude because they
-treat i.i.d. bootstrap SEs as known; the honest statement is
-"significant regional heterogeneity, cluster-robust p ≈ 5e-4".
+SEs (168 h groups, FM-seed rows travelling together, corrected
+denominator; B_boot = 20,000) and a homogeneity null built from the same
+cluster-block distributions (B_null = 100,000), homogeneity is rejected
+for all four arms with **0 exceedances in 100,000 null draws** — the
+p-value is at the simulation floor (p = 1/100,001; one-sided 95% upper
+bound ~3.0e-5). This is a floor-limited p, not a precisely estimated
+one: the honest statement is "homogeneity rejected; cluster-block null
+p below the 1e-5 simulation resolution", not a point value. The
+committed i.i.d.-event chi-square p-values (1.4e-10 … 4.0e-16) treat
+i.i.d. bootstrap SEs as known and are anti-conservative under storm
+clustering; they are NOT quoted as precise evidence and no claim is
+made that they overstate the true p by any known number of orders of
+magnitude — only that they cannot be trusted as magnitudes under the
+dependence the cluster-block analysis reveals.
+
+**Assumption and its assessment.** The heterogeneity null draws regional
+resampling distributions independently across regions. Event provenance
+shows this assumption is materially strained: POT exceedance windows of
+different regions overlap or fall within 48 h of each other for large
+fractions of clusters (e.g. 94 Charleston–NY Bight, 73 NY Bight–US
+Gulf, 60 Charleston–US Gulf cluster pairs; full table in
+`p05_statistical_robustness.json`,
+`cross_region_storm_overlap`), consistent with shared synoptic storms
+crossing US coastal regions. To the extent regional deltas share a
+storm's error realisation, the across-region null is anti-conservative
+and the floor-limited rejection should be read as "heterogeneity
+robust to within-region storm clustering, with an additional
+across-region dependence not modelled".
 
 **Finding S3 (severity dependence).** Cluster-block bootstrap CIs for
 the Spearman rho (delta vs peak residual) exclude zero for
@@ -154,8 +189,8 @@ south_atlantic_charleston, southeast_australia and thames_north_sea
 but NOT for ny_bight and us_gulf_coast — consistent with the committed
 Holm pattern (which reported exactly those three regions as severity
 survivors and ny/gulf at p_holm = 1). The severity-dependence claim is
-qualitatively robust to storm clustering; the ny/gulf nulls are
-confirmed as null.
+qualitatively robust to storm clustering and to the denominator
+correction; the ny/gulf nulls are confirmed as null.
 
 ## 7. Verdict
 
@@ -164,29 +199,40 @@ confirmed as null.
    committed convention but must be labelled as conditional on the
    cluster-robust sensitivity audit (SU-P0-06 wording pass).
 2. At the pre-specified 168 h storm-grouping rule — the same 168 h gap
-   the pipeline itself uses for declustering — every headline count is
-   unchanged: 12/20, 4/10, 3/20, 0/24. The Wave 3.2 confirmatory
-   conclusions do NOT depend on the exchangeability defect at the
-   pre-specified granularity.
+   the pipeline itself uses for declustering — the headline counts are
+   12/20 (A), 4/10 (B), 4/20 (C primary; the extra C1 survivor is
+   granularity-sensitive and not promoted), 0/24 (C secondary). All
+   such inference is retrospective and exploratory (2022–2024); the
+   168 h rule is the pre-specified granularity, not untouched
+   confirmatory inference.
 3. At the 336 h sensitivity grouping, several claims weaken
    (A: 8/20, C: 0/20, D: 6/12) and the thames_north_sea effects are
-   the most fragile. Manuscript language must scope confirmatory
-   claims to the 168 h rule and present 336 h as a sensitivity
-   analysis, and must NOT present per-unit p-values as exact
-   confirmatory inference.
+   the most fragile. The 2022–2024 evaluation is retrospective and
+   exploratory at EVERY granularity, including the 168 h rule; the
+   pre-specified 168 h rule is the primary granularity, not a licence
+   for untouched confirmatory inference.
 4. C1_conditioning_gru's marginal survival at 168 h (p = 0.00244 vs
-   alpha = 0.0025) is a granularity artefact and is not promoted.
-5. Regional heterogeneity is real (cluster-robust p ≈ 5e-4) but its
-   committed chi-square p-values are overstated by ~10–12 orders of
-   magnitude; severity dependence is robust in exactly the three
-   regions previously reported.
+   alpha = 0.0025) is a granularity artefact and is not promoted; the
+   cluster-168 h physics-primary count is therefore 4/20 (not 3/20)
+   with C1 excluded as robust, and 0/20 at 336 h.
+5. Regional heterogeneity is real: the cluster-block homogeneity null
+   (corrected resampled denominator) produced 0 exceedances in
+   100,000 draws (floor-limited p; 95% upper bound ~3e-5). The
+   committed i.i.d.-event chi-square magnitudes are anti-conservative
+   under storm clustering and are not quoted as precise evidence; no
+   known-magnitude overstatement is claimed. Severity dependence is
+   robust in exactly the three regions previously reported.
 
 ## 8. Test coverage
 
-`tests/test_p05_statistical_robustness.py` (7 tests):
+`tests/test_p05_statistical_robustness.py` (13 tests):
 correlated-delta type-I demonstration; cluster-flip exact-vs-bruteforce;
 single-group conservatism; MC SE magnitude at the resolution floor;
-no-zero-p floor; storm-group gap rule; committed-p traceability.
+no-zero-p floor; storm-group gap rule; committed-p traceability;
+P0-residual 1.1: constant-effect/unequal-size replicate invariance,
+resampled-denominator convex-hull property, equal-size reduction to the
+plain mean, agreement with explicit whole-group resampling, empty and
+nonfinite input rejection, MC zero-hit bound.
 
 ## 9. Actions taken
 
@@ -195,8 +241,15 @@ no-zero-p floor; storm-group gap rule; committed-p traceability.
    but must be read together with the cluster-robust audit).
 2. `scripts/audit_p05_statistical_robustness.py` added (cluster-robust
    recomputation, no retraining; all inputs are frozen artifacts).
-3. `tests/test_p05_statistical_robustness.py` added (7 tests).
-4. `data/results/p05_statistical_robustness.json` generated.
+   P0 residual 1.1: `cluster_boot_stats` uses the resampled-total
+   denominator and validates input; MC entries record hits, resolution
+   and zero-hit upper bounds; heterogeneity null raised to B_null=1e5
+   with explicit floor flagging and across-region independence note;
+   cross-region shared-storm provenance assessment added.
+3. `tests/test_p05_statistical_robustness.py` extended to 13 tests.
+4. `data/results/p05_statistical_robustness.json` regenerated (v2:
+   corrected CIs, corrected heterogeneity, MC-resolution fields;
+   sign-flip p-values untouched and still traceable).
 
 No committed result artifact was overwritten: the recomputation is a
 sensitivity audit recorded alongside the frozen Wave 3.2 numbers.

@@ -92,22 +92,67 @@ endpoint is unchanged.
 
 * **EP-0 (historical primary, retained)**: origin-in-cluster
   event-conditioned MAE, unit-level (`extreme_unit_mae`).
-* **EP-1 pre-event**: windows with origin strictly before the cluster
-  peak timestamp; unit = cluster; unit-level MAE; units without a
-  pre-event window are excluded (count reported).
+* **EP-1A pre-onset**: windows with forecast origin STRICTLY BEFORE the
+  cluster onset (`origin < cluster start`). Eligibility additionally
+  requires the 72 h forecast horizon to INTERSECT the event's
+  exceedance span (`origin + 71 h >= cluster start`) — otherwise a
+  window pre-dates the event entirely and its "error" measures
+  no-event conditions. Where a fixed pre-onset lead-time evaluation is
+  desired (e.g. error at 6/12/24/48/72 h before onset), it is defined
+  as a separate fixed-lead sub-endpoint (EP-1A-LT bins: target horizon
+  hours 6/12/24/48/72), not mixed into EP-1A.
+* **EP-1B pre-peak**: windows with forecast origin before the cluster
+  PEAK timestamp (`origin < peak time`, superset of EP-2 windows).
+  Lead-time bins are defined relative to the peak (origin − peak ∈
+  {≤6 h, ≤12 h, ≤24 h, ≤48 h, ≤72 h} reported separately, bins
+  declared before evaluation).
+* Event coverage: for every endpoint, per-unit window counts, the
+  fraction of the region's units with ≥1 eligible window, and units
+  excluded (with reason) are reported BEFORE any performance number.
 * **EP-2 peak-oriented**: windows whose 72 h target interval contains
   the cluster peak timestamp; unit-level peak-magnitude error and peak
   timing error (hours, signed and absolute).
 * **EP-3 all-window**: MAE/RMSE over every test window (no event
   conditioning).
 * **EP-4 lead-time**: error at target horizons 6/12/24/48/72 h for
-  EP-0/EP-1/EP-2 populations.
+  EP-0/EP-1A/EP-1B/EP-2 populations.
 * **EP-5 exceedance detection**: precision/recall/FAR at a
   **train-derived** threshold (explicitly distinguished from the
   retrospective per-year q95 used only for cohort definition).
+  Exceedance is defined on the POSITIVE storm-surge residual
+  (`water_level_m > threshold`), i.e. direction-aware exceedance
+  counting — NOT on absolute residual magnitude. Metrics computed on
+  |residual| (e.g. tail MAE on |y| ≥ q) are magnitude diagnostics and
+  are reported separately from EP-5 detection scores.
 * Eligibility rule (all endpoints): one unit = one POT cluster;
   overlapping windows are averaged within a unit; per-unit window counts
   and coverage are reported with every result.
+* **Zero-eligible-units rule (P0 residual 1.3)**: an endpoint computed
+  on zero eligible event units returns `status: NOT_EVALUATED` with
+  null MAE (`extreme_unit_mae: None`) — never MAE = 0.0, which could
+  be read as a zero-error forecast. `event_level_mae` now emits
+  `status` ∈ {EVALUATED, NOT_EVALUATED}.
+
+## 4b. Downstream consumer audit (P0 residual 1.3)
+
+Consumers of `event_level_mae` were audited so a missing event result
+cannot become an artificial zero error or enter a significance test:
+
+* `wave28_expanded_eval.py`, `wave32_tail_calibration.py`,
+  `wave28_gen_benchmark.py`, `wave29_physics_resume.py`: all compute
+  `delta_pct` by direct arithmetic on `extreme_unit_mae`. With the
+  null MAE the arithmetic raises TypeError — a loud failure, never a
+  silent zero. The `.get("extreme_unit_mae", all_window_mae)` fallbacks
+  in `wave28_gen_benchmark.py` do NOT trigger on None (key present),
+  so a NOT_EVALUATED event result cannot silently fall back to the
+  all-window MAE either.
+* `paired_event_stats` on an empty per-unit array returns
+  `{valid: False, reason: "empty_input"}` — an explicitly invalid
+  result that no significance test can consume.
+* `wave27_physics_fm.event_level_mae` (historical copy, immutable):
+  zero units produce a NaN mean with a RuntimeWarning — visible, not
+  artificial zero; retained unchanged for historical-artifact
+  reproducibility.
 
 ## 5. Manuscript wording to reconcile (handled in P0.6)
 

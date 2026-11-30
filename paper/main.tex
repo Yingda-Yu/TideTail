@@ -50,8 +50,8 @@ harmed in Charleston, and New York Bight is null-to-mixed. A paired
 TCN-versus-GRU interaction test shows the popular ``TCN responds more''
 pattern is region-dependent: only 4 of 10 comparisons survive correction, all
 in beneficial regions, and a regional-heterogeneity test confirms region
-identity moderates the effect (cluster-robust $p \approx 5\times10^{-4}$
-under storm-group block bootstrap), with
+identity moderates the effect (rejected under a cluster-block bootstrap
+with zero exceedances in $10^5$ null draws), with
 effects attenuating at high event severity. A six-arm physical-prior ablation
 (20 contrasts) yields only three surviving contrasts --- all Charleston GRU
 cells, all indicating \emph{increased} error --- and we explicitly
@@ -59,8 +59,9 @@ distinguish ERA5 meteorological conditioning and physics-inspired statistical
 regularisation from governing-equation constraints, which our method does not
 implement. The results reframe generative augmentation for coastal forecasting
 as a region- and architecture-dependent intervention whose benefits are
-moderated by event severity, and whose global distributional fidelity is
-neither necessary nor sufficient for extreme-event utility.
+moderated by event severity. The evaluated fidelity metrics did not
+reliably establish whether augmentation would improve downstream
+forecasting.
 \end{abstract}
 
 \input{sections/1-introduction}

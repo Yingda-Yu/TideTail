@@ -180,3 +180,102 @@ def test_committed_five_region_p_reproduces():
                      for c in cells], axis=0)
     st = W28.paired_event_stats(delta, n_boot=10000, seed=0)
     assert abs(st["signflip_p"] - target["signflip_p"]) < 1e-12
+
+
+# ---------------------------------------------------------------------------
+# 6. P0-residual 1.1: cluster bootstrap uses the RESAMPLED denominator
+# ---------------------------------------------------------------------------
+
+def test_cluster_boot_constant_effect_unequal_sizes():
+    """With a constant per-unit effect every bootstrap replicate must
+    equal that constant, regardless of unequal cluster sizes."""
+    groups = np.array([0] * 3 + [1] * 10 + [2] * 1 + [3] * 7)
+    delta = np.full(len(groups), 2.5)
+    reps = AUD.cluster_boot_stats(delta, groups, b=5000,
+                                  rng=np.random.default_rng(0))
+    assert reps.shape == (5000,)
+    assert np.allclose(reps, 2.5)
+    ci = AUD.cluster_bootstrap_ci(delta, groups, b=1000, seed=1)
+    assert ci == [2.5, 2.5]
+
+
+def test_cluster_boot_unequal_sizes_resampled_denominator():
+    """Under the WRONG (original-total) denominator, a replicate drawing
+    only the 50-event group would give 50*10/51 = 9.80 instead of the
+    group's mean 10. The corrected denominator must keep every replicate
+    in the convex hull of the group means AND reach the hull endpoints
+    when all drawn groups coincide."""
+    groups = np.array([0] * 1 + [1] * 50)  # extreme size asymmetry
+    delta = np.concatenate([np.zeros(1), np.ones(50) * 10.0])
+    reps = AUD.cluster_boot_stats(delta, groups, b=20000,
+                                  rng=np.random.default_rng(2))
+    # convex hull of the two group means {0, 10}
+    assert reps.min() >= 0.0 - 1e-12
+    assert reps.max() <= 10.0 + 1e-12
+    # both pure-group replicates occur (each with prob 1/4 per draw pair)
+    assert np.any(np.isclose(reps, 10.0))   # draws hitting only the big group
+    assert np.any(np.isclose(reps, 0.0))    # draws hitting only the singleton
+    # interior replicates (both groups drawn) recover the weighted mean
+    interior = reps[(reps > 1e-6) & (reps < 10.0 - 1e-6)]
+    assert np.allclose(interior, 50.0 / 51.0 * 10.0, atol=1e-9)
+
+
+def test_cluster_boot_equal_sizes_matches_plain_mean():
+    """Equal-sized clusters: the resampled total equals the original
+    total, so replicates reduce to the plain mean of resampled group
+    means (the previous behaviour is retained in this special case)."""
+    groups = np.array([0, 0, 0, 1, 1, 1, 2, 2, 2])
+    delta = np.arange(9.0)
+    reps = AUD.cluster_boot_stats(delta, groups, b=4000,
+                                  rng=np.random.default_rng(5))
+    gmeans = np.array([delta[groups == g].mean() for g in range(3)])
+    rng2 = np.random.default_rng(5)
+    idx = rng2.integers(0, 3, size=(4000, 3))
+    plain = gmeans[idx].mean(axis=1)
+    assert np.allclose(reps, plain)
+
+
+def test_cluster_boot_agrees_with_explicit_group_resampling():
+    """Replicates agree with explicitly resampling complete event groups
+    (concatenating all events of the drawn groups and averaging)."""
+    rng0 = np.random.default_rng(21)
+    groups = np.array([0] * 4 + [1] * 2 + [2] * 9 + [3] * 5)
+    delta = rng0.normal(0.4, 1.0, size=len(groups))
+    b = 3000
+    reps = AUD.cluster_boot_stats(delta, groups, b=b,
+                                  rng=np.random.default_rng(7))
+    # explicit implementation: same idx draws, but operate on the actual
+    # event values (no sizes/cstats algebra)
+    events = [delta[groups == g] for g in range(4)]
+    rng1 = np.random.default_rng(7)
+    idx = rng1.integers(0, 4, size=(b, 4))
+    explicit = np.empty(b)
+    for i in range(b):
+        explicit[i] = np.concatenate(
+            [events[j] for j in idx[i]]).mean()
+    assert np.allclose(reps, explicit, atol=1e-10)
+
+
+def test_cluster_boot_empty_and_nonfinite_rejected():
+    import pytest
+    with pytest.raises(ValueError):
+        AUD.cluster_boot_stats(np.array([]), np.array([], dtype=int),
+                               b=10, rng=np.random.default_rng(0))
+    d = np.array([1.0, np.nan, 2.0, 3.0])
+    with pytest.raises(ValueError):
+        AUD.cluster_boot_stats(d, np.array([0, 0, 1, 1]),
+                               b=10, rng=np.random.default_rng(0))
+    d = np.array([1.0, np.inf, 2.0, 3.0])
+    with pytest.raises(ValueError):
+        AUD.cluster_boot_stats(d, np.array([0, 0, 1, 1]),
+                               b=10, rng=np.random.default_rng(0))
+
+
+def test_mc_report_zero_hit_bound():
+    rep = AUD.mc_report(0, 1_000_000)
+    assert rep["resolution"] == 1.0 / 1_000_001
+    # one-sided 95% upper bound for zero hits in 1e6 draws ~ 3e-6 scale
+    assert rep["p_upper95_zero_hit"] < 3.0 / 1_000_000 + 1e-9
+    rep2 = AUD.mc_report(5, 1_000_000)
+    assert "p_upper95_zero_hit" not in rep2
+    assert rep2["hits"] == 5 and rep2["b"] == 1_000_000

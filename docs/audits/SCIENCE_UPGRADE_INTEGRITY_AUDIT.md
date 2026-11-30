@@ -179,33 +179,48 @@ Full report: `docs/audits/STATISTICAL_ROBUSTNESS_AUDIT.md`
    read conditional on the cluster-robust audit. Regression test
    demonstrates the per-unit flip test is liberal under a correlated
    true null while cluster-level flips are valid.
-2. **Cluster-robust recomputation — headline counts ROBUST at the
-   pre-specified 168 h rule**: five-region 12/20, arch interaction 4/10
-   (incl. SE-Aus tail_aware, exact cluster p = 0.0007), physics primary
-   3/20, secondary 0/24, tail calibration 10/12 (exploratory). Under
-   the 336 h synoptic-persistence sensitivity grouping several claims
-   weaken (8/20, 6/10, 0/20, 6/12) — thames_north_sea effects are the
-   most fragile; confirmatory language must scope to the 168 h rule
-   (P0.6/SU-P0-06).
+2. **Cluster-robust recomputation — counts at the pre-specified 168 h
+   rule**: five-region 12/20, arch interaction 4/10 (incl. SE-Aus
+   tail_aware, exact cluster p = 0.0007), physics secondary 0/24, tail
+   calibration 10/12 (exploratory). Physics primary moves 3/20
+   (per-unit) → **4/20** (168 h cluster; the extra `C1_conditioning_gru`
+   survivor is granularity-sensitive — it collapses at 336 h — and is
+   NOT promoted). Under the 336 h synoptic-persistence sensitivity
+   grouping several claims weaken (8/20, 6/10, 0/20, 6/12) —
+   thames_north_sea effects are the most fragile; all 2022–2024
+   inference is retrospective and exploratory at every granularity
+   (P0.6/SU-P0-06; corrected by P0-residual 1.2 — the 168 h count was
+   NOT "numerically unchanged" for family C).
 3. **Multiple-correction rules — no further double correction.** All
    seven surveyed families use correct rules (Wave 3.2.1 v3 rule
    retained in arch interaction; Holm in mechanism-light; raw p < alpha/n
    elsewhere).
 4. **MC standard errors — VERIFIED.** mc_se = sqrt(p(1-p)/(B+1)); at
    p ~ 1e-4, B = 1e4 the SE is ~1e-4 (Wave 3.2.1 wording fix confirmed;
-   regression-tested at the floor). No zero p-values possible.
+   regression-tested at the floor); at p ~ 1e-6, B = 1e6 the plug-in SE
+   is ~1e-6 (corrected by P0-residual 1.2; the earlier "~3e-5 at the
+   floor" statement was wrong). No zero p-values possible; zero-hit MC
+   results record hits, resolution and an exact 95% upper bound.
 5. **Mechanism-light — i.i.d.-event inference flagged; robustness run.**
-   Regional heterogeneity is real (cluster-robust p ≈ 5e-4) but the
-   committed chi-square p-values (1e-10…1e-16) overstate the evidence by
-   ~10–12 orders of magnitude (i.i.d. bootstrap SEs treated as known).
+   Regional heterogeneity is real: the cluster-block homogeneity null
+   (resampled-total denominator, corrected by P0-residual 1.1) produced
+   0 exceedances in 100,000 draws — a floor-limited p (resolution 1e-5,
+   one-sided 95% upper bound ~3e-5), NOT a precisely estimated value.
+   The committed chi-square magnitudes treat i.i.d. bootstrap SEs as
+   known and are anti-conservative; no known-magnitude overstatement is
+   claimed. Across-region independence of the null is assumed and is
+   strained by shared-storm overlap among US coastal regions
+   (cross_region_storm_overlap assessment in the audit JSON).
    Severity dependence is robust exactly where previously reported
    (Charleston / SE-Aus / Thames); ny_bight and us_gulf_coast nulls are
    confirmed.
 
-**Impact**: committed headline counts = **unaffected at the 168 h
-rule** (numerically unchanged, statistically re-labelled); committed
-mechanism-light p-values = **affected** (evidence magnitude overstated);
-manuscript wording = **affected** (SU-P0-06).
+**Impact**: committed headline counts = **unaffected for families A/B/C-
+secondary/D at the 168 h rule**; family C primary = **affected**
+(168 h count 4/20 with C1 granularity-sensitive, not promoted);
+committed mechanism-light p-values = **affected** (anti-conservative
+magnitudes, replaced by a floor-limited cluster-block statement);
+manuscript wording = **affected** (SU-P0-06 + P0-residual 1.2).
 
 ## P0.6 — Manuscript wording reconciliation (COMPLETE)
 
@@ -219,19 +234,23 @@ committed result artifact overwritten.
    (`subsec:families`) gains an *Inference robustness under storm
    clustering* paragraph: per-unit sign-flip null assumes joint
    exchangeability, violated by same-storm clustering; cluster-level
-   re-analysis (168 h storm groups) leaves every headline count unchanged
-   (12/20, 4/10, 3/20, 0/24); confirmatory scope is the pre-specified
-   168 h rule with 336 h as sensitivity (8/20; thames most fragile);
-   `C1_conditioning_gru`'s marginal 168 h survival is NOT promoted. The
+   re-analysis (168 h storm groups) reproduces A/B/C-secondary/D counts
+   and moves physics-primary 3/20 → 4/20 (C1 granularity-sensitive, not
+   promoted); all 2022–2024 inference retrospective/exploratory at every
+   granularity (the pre-specified 168 h rule is the primary granularity,
+   not untouched confirmatory inference), with 336 h as sensitivity
+   (8/20; thames most fragile); the
    five-region table caption and cover letter carry the same conditional
    reading.
-2. **Mechanism-light precision downgraded (P0.5 S2/S3).** Nominal
+2. **Mechanism-light precision downgraded (P0.5 S2/S3; restated by
+   P0-residual 1.2).** Nominal
    Cochran–Q p-magnitudes (1.4e-10…1.1e-15) replaced everywhere they were
-   quoted as evidence (abstract, intro, discussion, conclusion) by the
-   cluster-robust statement p ≈ 5e-4; the results section keeps the
-   committed Q values but states explicitly that i.i.d. bootstrap SEs
-   overstate precision by ~10–12 orders and that the supported statement
-   is the cluster-robust figure. Severity claim unchanged (robust exactly
+   quoted as evidence (abstract, intro, discussion, conclusion) by a
+   floor-limited cluster-block statement (0 exceedances in 1e5 null
+   draws); the results section keeps the
+   committed Q values but states explicitly that i.i.d.-event magnitudes
+   are not reliable under storm clustering (no known-magnitude
+   overstatement claim). Severity claim unchanged (robust exactly
    in the three reported regions).
 3. **EP-0 endpoint named honestly (P0.4).** §5 gains a *Primary
    augmentation endpoint* paragraph: extreme-event MAE is event-conditioned
@@ -272,7 +291,7 @@ pass; no remaining known manuscript inconsistencies.
 | P2 stratified fidelity strata (Thames background/season composition) | affected — P1.1 recomputes before reuse |
 | Fidelity metric semantics (peak duration, `_has_full_metrics`, KS) | affected — P1.1 recomputes before reuse |
 | EP-0 event endpoint values | unaffected (numbers correct); wording affected → reconciled |
-| Headline counts 12/20, 4/10, 3/20, 0/24, 10/12 | unaffected at 168 h rule |
-| Mechanism-light p-magnitudes | affected → downgraded to cluster-robust statements |
-| EP-1…EP-5 additional endpoints | unknown — not yet computed (P1.2) |
+| Headline counts 12/20, 4/10, 4/20 (C1 not promoted), 0/24, 10/12 | unaffected for A/B/C-sec/D at 168 h rule; C primary affected (granularity) |
+| Mechanism-light p-magnitudes | affected → floor-limited cluster-block statement (P0-residual 1.1/1.2) |
+| EP-1…EP-5 additional endpoints | unknown — not yet computed (P1.2); EP-1 split into EP-1A/EP-1B, NOT_EVALUATED rule (P0-residual 1.3) |
 | Manuscript wording | affected → reconciled (P0.6) |

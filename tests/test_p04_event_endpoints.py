@@ -133,4 +133,23 @@ def test_event_level_mae_background_never_counted():
     pred = (truth + 5.0)[None]        # huge error everywhere
     out = w28.event_level_mae(pred, truth, ids)
     assert out["n_extreme_units"] == 0
-    assert out["extreme_unit_mae"] == 0.0
+    # P0-residual 1.3: zero eligible units -> NOT_EVALUATED with null MAE,
+    # never 0.0 (which could be read as a zero-error forecast)
+    assert out["status"] == "NOT_EVALUATED"
+    assert out["extreme_unit_mae"] is None
+    assert out["per_unit_mae"] == []
+    # and arithmetic on the null MAE fails loudly rather than silently
+    try:
+        _ = out["extreme_unit_mae"] - 0.0
+        raise AssertionError("None arithmetic did not raise")
+    except TypeError:
+        pass
+
+
+def test_event_level_mae_evaluated_status_present():
+    truth = np.full((3, 4), 1.0)
+    ids = np.array([-2022001, -2022001, -999])
+    pred = truth[None].copy()
+    out = w28.event_level_mae(pred, truth, ids)
+    assert out["status"] == "EVALUATED"
+    assert out["extreme_unit_mae"] is not None
