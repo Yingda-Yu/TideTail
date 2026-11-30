@@ -75,3 +75,19 @@ artifact was modified in the P0 series.
 Suite 397 passed; ruff clean; no Wave 3.x committed artifact modified
 (only quality.py `nearest_neighbor_distance` performance rewrite —
 mathematically identical, regression-tested). Next: P2 gate assessment.
+
+## P2 — bounded authorized experiments (2026-11-30, COMPLETE)
+
+| task | outcome | artifacts |
+|---|---|---|
+| SU-P2-01 stronger baselines | persistence / multi-output ridge / LightGBM (stacked rows) in the declared contrasting pair (Charleston + Thames), validation-only budget calibration, test scored once per config. **Ridge significantly beats the GRU A0 anchor on Charleston EP-0 (0.0924 vs 0.1151)**; direction reverses in Thames (A0 better); LightGBM never beats ridge | `data/results/p2_stronger_baselines.{json,csv}`, `docs/experiments/SCIENCE_UPGRADE_STRONGER_BASELINES.md` |
+| SU-P2-02 matched augmentation controls | every strategy adds exactly 25% extra windows (budget isolated from criterion, regression-tested): FM best in Charleston (−13%/−18% vs S0), extreme oversampling harmful there; in Thames ALL augmentation neutral-to-harmful with FM worst (+4–5%) — Thames reversal replicated at matched budget | `data/results/p2_utility_selection.{json,csv}`, `data/predictions/p2_selection/*.npz` |
+| SU-P2-03 utility-aware selection | 2021-only frozen selection rule (argmin validation MAE) picks S3fm25 in Charleston (2/2 seeds), S1u25/S0 in Thames; oracle regret 0.0000/0.0000/0.0000/+0.0012 m — **validation-only per-region utility selection is near-oracle; global fidelity metrics are not (P1.3)**; scoped conclusion: select augmentation policy per region by validation utility | `docs/experiments/SCIENCE_UPGRADE_UTILITY_SELECTION.md` |
+
+P2 gate: P1 judged scientifically valid (provenance verified, reconstruction
+faithful, identical-window paired endpoints, matched-only matrix) → bounded
+P2 executed automatically per mandate. 20 GRU trainings on one non-prohibited
+GPU (serial, ~4 min total); no dataset expansion; PR #23 OPEN + DRAFT.
+Remaining Owner-only decisions: P2 budget extension beyond the two declared
+regions; expanded-split array persistence (≈40 GB plan in P1.2 §6); P4
+feasibility report (SU-P4-01) requires explicit authorization.

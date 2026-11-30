@@ -79,17 +79,20 @@
     {
       "task_id": "SU-P2-01",
       "name": "P2.1 stronger baselines (persistence, linear, one modern lightweight architecture in 2 contrasting regions; validation-only budget calibration)",
-      "status": "PENDING"
+      "status": "COMPLETE",
+      "artifact": "data/results/p2_stronger_baselines.{json,csv}; docs/experiments/SCIENCE_UPGRADE_STRONGER_BASELINES.md"
     },
     {
       "task_id": "SU-P2-02",
       "name": "P2.2 matched augmentation controls (A1 uniform random duplication vs oversampling; 25% ratio preserved)",
-      "status": "PENDING"
+      "status": "COMPLETE",
+      "artifact": "data/results/p2_utility_selection.{json,csv} (matched 25% budget; S1u25 vs S1e25 vs S2n25 vs S3fm25)"
     },
     {
       "task_id": "SU-P2-03",
       "name": "P2.3 utility-aware augmentation selection (S0-S3 strategies, 2021-only frozen selection, oracle regret diagnostic)",
-      "status": "PENDING"
+      "status": "COMPLETE",
+      "artifact": "data/results/p2_utility_selection.{json,csv}; docs/experiments/SCIENCE_UPGRADE_UTILITY_SELECTION.md (oracle regret 0/0/0/+0.0012 m)"
     },
     {
       "task_id": "SU-P3-01",
