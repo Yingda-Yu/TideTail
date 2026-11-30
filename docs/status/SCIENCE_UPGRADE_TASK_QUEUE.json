@@ -56,22 +56,25 @@
       "task_id": "SU-P1-00",
       "name": "P1.0 artifact provenance registry: SHA256-verified inventory of all prediction arrays/checkpoints with experiment ID, protocol dates, region, generator config+seed, downstream arch+seed, augmentation ratio, timestamps, truth/target semantics, checkpoint provenance, original-vs-backup status; availability verdicts for categories A-D",
       "status": "COMPLETE",
-      "artifact": "docs/audits/P1_ARTIFACT_PROVENANCE.csv (+ _SUMMARY.json; scripts/make_p1_provenance_registry.py; 902 rows, 0 SHA mismatches; A=AVAILABLE, B=MISSING_ARRAYS_RESULTS_ONLY, C/D=PARTIAL)"
+      "artifact": "docs/audits/P1_ARTIFACT_PROVENANCE{.csv,_SUMMARY.json}"
     },
     {
       "task_id": "SU-P1-01",
       "name": "P1.1 corrected generator fidelity evaluation (existing checkpoints, SHA-verified; no 2022-as-unseen; separate A historical benchmark vs B expanded-split FM models)",
-      "status": "PENDING"
+      "status": "COMPLETE",
+      "artifact": "data/results/p1_generator_fidelity_corrected.{json,csv}; docs/experiments/SCIENCE_UPGRADE_FIDELITY.md"
     },
     {
       "task_id": "SU-P1-02",
       "name": "P1.2 scientifically meaningful forecasting endpoints (lead-time 6/12/24/48/72h, peak magnitude/timing, exceedance FAR; event-level denominators)",
-      "status": "PENDING"
+      "status": "COMPLETE",
+      "artifact": "data/results/p1_forecast_endpoints.{json,csv}; docs/experiments/SCIENCE_UPGRADE_FORECAST_ENDPOINTS.md; figures F13/F14"
     },
     {
       "task_id": "SU-P1-03",
       "name": "P1.3 fidelity-utility evidence matrix (matched analysis, no unmatched pooling)",
-      "status": "PENDING"
+      "status": "COMPLETE",
+      "artifact": "data/results/p1_fidelity_utility_matrix.{json,csv}; docs/experiments/SCIENCE_UPGRADE_FIDELITY_UTILITY.md"
     },
     {
       "task_id": "SU-P2-01",

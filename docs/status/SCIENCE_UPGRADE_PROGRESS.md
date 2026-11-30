@@ -56,3 +56,22 @@ unaffected / affected / invalid / unknown — see integrity audit P0
 summary). Affected artifacts (P2 strata, fidelity semantics) are
 quarantined for P1.1 recomputation before any reuse. No committed result
 artifact was modified in the P0 series.
+
+## P0 residual acceptance round (2026-11-30, commit a6a63ed)
+
+| task | outcome | artifacts |
+|---|---|---|
+| Owner-acceptance corrections 1.1–1.4 | Cluster-bootstrap resampled-total denominator fixed (+6 regression tests; CI v2 JSON); physics-primary 4/20 interpretation, MC SE ~1e-6 at floor, zero-exceedance reporting, heterogeneity floor-limited p + shared-storm assessment; EP-1A/EP-1B split + NOT_EVALUATED rule + downstream consumer audit; abstract/conclusion necessary-sufficient wording removed, embargo clarified | `docs/audits/P0_RESIDUAL_CORRECTIONS.md` |
+
+## P1 — Artifact provenance + corrected fidelity + endpoints + matrix (2026-11-30, COMPLETE)
+
+| task | outcome | artifacts |
+|---|---|---|
+| SU-P1-00 provenance registry | 902 SHA256-verified rows (750 prediction arrays incl. historical backups, 120 checkpoints, 32 sample-draw sets), 0 integrity mismatches. Availability: A (2024-only seven-config benchmark) AVAILABLE; **B (expanded 2022–2024 FM downstream arrays) MISSING — never persisted** (results JSONs only; legacy backups explicitly not a substitute); C physics ablation PARTIAL (2/5 regions); D tail calibration PARTIAL (2/5 regions) | `docs/audits/P1_ARTIFACT_PROVENANCE{.csv,_SUMMARY.json}` |
+| SU-P1-01 corrected fidelity | 70/70 frozen P2 checkpoints reconstructed (strict load, no retraining); 67 COMPATIBLE, 3 diffusion_ts INCOMPATIBLE_NAN_OUTPUT (NaN frozen weights; historical nan-scale cells exactly reproduced); declared forecast-origin season convention (discordance ≤5 windows/region); actual POT event IDs; E2 event-level 2–3 events/region-extreme → all INCONCLUSIVE_SMALL_N; E1 gate statuses preserved per stratum + frozen wave30 verdicts embedded; timegrad/wgan_gp/diffusion_ts historical rejections reproduced; pooled KS descriptive only | `data/results/p1_generator_fidelity_corrected.{json,csv}`, `docs/experiments/SCIENCE_UPGRADE_FIDELITY.md` |
+| SU-P1-02 endpoint evaluation | EP-0/1A/1B/2/3/4/5 on verified primary-2024 arrays; convention divergence found: stored event_ids use window-start-in-span (agreement 1.0) vs declared origin=start+96h (0.11–0.80) — both mappings reported, stored EP-0 reproduces benchmark bootstrap (0.10893 vs 0.10872); eligibility computed once per region; A0 beats persistence+seasonal on EP-0/EP-3 (5/5, mostly significant); FM arms help-leaning in 3–4 regions but consistently harmful in Thames under primary mapping, mixed under stored mapping — **augmentation INCONCLUSIVE at 2024-only budget**; expanded reproduction plan recorded (≈40 GB, queued behind P2) | `data/results/p1_forecast_endpoints.{json,csv}`, `docs/experiments/SCIENCE_UPGRADE_FORECAST_ENDPOINTS.md`, figures F13/F14 |
+| SU-P1-03 fidelity–utility matrix | Only matchable chain used: data/checkpoints/flow_matching (actual A3 generators) → A3_fm downstream arrays; 120 pairs; test + validation fidelity; validation utility UNAVAILABLE (recorded, not substituted); 60 rank associations: 27 sign-inconsistent, 27 small-n inconclusive, 6 sign-consistent but weak (|rho|≤0.18) and directionally contradictory — **evaluated fidelity metrics did not reliably establish downstream-utility direction** (matches P0-1.4 scoped wording) | `data/results/p1_fidelity_utility_matrix.{json,csv}`, `docs/experiments/SCIENCE_UPGRADE_FIDELITY_UTILITY.md` |
+
+Suite 397 passed; ruff clean; no Wave 3.x committed artifact modified
+(only quality.py `nearest_neighbor_distance` performance rewrite —
+mathematically identical, regression-tested). Next: P2 gate assessment.
