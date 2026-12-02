@@ -97,12 +97,14 @@
     {
       "task_id": "SU-P3-01",
       "name": "P3 seed/mechanism robustness (std FM, 2 contrasting regions, generator seeds 2->5, max 6 new trainings)",
-      "status": "PENDING"
+      "status": "COMPLETE",
+      "artifact": "data/results/p3_seed_robustness.{json,csv}; docs/experiments/SCIENCE_UPGRADE_SEED_ROBUSTNESS.md \u2014 Charleston benefit 10/10, Thames harm 6/6 (magnitude gen-seed sensitive ~6x, direction robust); 6 new generator trainings (exact cap)"
     },
     {
       "task_id": "SU-P4-01",
       "name": "P4 independent future-period validation feasibility report (2025/2026; NO automatic data download; Owner authorization gate)",
-      "status": "PENDING"
+      "status": "REPORT_COMPLETE_AWAITING_OWNER_GATE",
+      "artifact": "docs/experiments/P4_FEASIBILITY_REPORT.md \u2014 VERDICT FEASIBLE(conditional); gauges identified; frozen protocol draft; Owner gate before any download"
     },
     {
       "task_id": "SU-P5-01",

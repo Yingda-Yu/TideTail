@@ -1,0 +1,300 @@
+{
+ "evaluation": "P3 targeted seed/mechanism robustness: std FM in the declared contrasting pair; generator seeds 2 -> 5 with three additional PREDETERMINED seeds {2, 3, 5}; max 6 new generator trainings (exact)",
+ "generator_recipe": "train_gen_bench.train_flow_matching, 2 epochs / batch 256 / lr 1e-3 (faithful to the existing A3 checkpoint history)",
+ "downstream": {
+  "model": "GRUForecaster",
+  "protocol": "F1",
+  "target_steps": 8000,
+  "seeds": [
+   42,
+   99
+  ]
+ },
+ "augmentation": "S3fm25 (25% budget, conditioning-aligned)",
+ "interpretation_contract": {
+  "descriptive_only": "n = 2 regions x 5 generator seeds; grouped per-region analysis; no significance tests, no causal mechanism claims from correlations",
+  "variance_decomposition": "generator-seed component = synthetic event sampling; downstream-seed component = model initialization"
+ },
+ "regions_out": {
+  "south_atlantic_charleston": {
+   "generators": {
+    "2": {
+     "checkpoint": "data/checkpoints/p3_new/flow_matching_south_atlantic_charleston_seed2.pt",
+     "epochs": 2,
+     "final_train_loss": 0.9150437816187401
+    },
+    "3": {
+     "checkpoint": "data/checkpoints/p3_new/flow_matching_south_atlantic_charleston_seed3.pt",
+     "epochs": 2,
+     "final_train_loss": 0.9005478363608196
+    },
+    "5": {
+     "checkpoint": "data/checkpoints/p3_new/flow_matching_south_atlantic_charleston_seed5.pt",
+     "epochs": 2,
+     "final_train_loss": 0.9050937888553113
+    }
+   },
+   "cells": {
+    "GS2_ds42": {
+     "gen_seed": 2,
+     "down_seed": 42,
+     "val_all_window_mae_m": 0.10150015354156494,
+     "ep0_unit_mae_m": 0.09739689946866381,
+     "ep0_delta_vs_S0_m": -0.006450049199465848,
+     "ep0_delta_ci": [
+      -0.014158258655384481,
+      0.002267816943758399
+     ],
+     "prediction_array": "data/predictions/p3_robustness/south_atlantic_charleston_GS2_gru_seed42.npz"
+    },
+    "GS2_ds99": {
+     "gen_seed": 2,
+     "down_seed": 99,
+     "val_all_window_mae_m": 0.10269629955291748,
+     "ep0_unit_mae_m": 0.0990406143759,
+     "ep0_delta_vs_S0_m": -0.016948141599876045,
+     "ep0_delta_ci": [
+      -0.027445435779092964,
+      -0.005771933779210289
+     ],
+     "prediction_array": "data/predictions/p3_robustness/south_atlantic_charleston_GS2_gru_seed99.npz"
+    },
+    "GS3_ds42": {
+     "gen_seed": 3,
+     "down_seed": 42,
+     "val_all_window_mae_m": 0.10104182362556458,
+     "ep0_unit_mae_m": 0.09725777386388527,
+     "ep0_delta_vs_S0_m": -0.00658917480424439,
+     "ep0_delta_ci": [
+      -0.018093570926351745,
+      0.004495275192298488
+     ],
+     "prediction_array": "data/predictions/p3_robustness/south_atlantic_charleston_GS3_gru_seed42.npz"
+    },
+    "GS3_ds99": {
+     "gen_seed": 3,
+     "down_seed": 99,
+     "val_all_window_mae_m": 0.10254057496786118,
+     "ep0_unit_mae_m": 0.0991128332775224,
+     "ep0_delta_vs_S0_m": -0.01687592269825366,
+     "ep0_delta_ci": [
+      -0.02972537004184123,
+      -0.003786766204754912
+     ],
+     "prediction_array": "data/predictions/p3_robustness/south_atlantic_charleston_GS3_gru_seed99.npz"
+    },
+    "GS5_ds42": {
+     "gen_seed": 5,
+     "down_seed": 42,
+     "val_all_window_mae_m": 0.10337138175964355,
+     "ep0_unit_mae_m": 0.09980186613067338,
+     "ep0_delta_vs_S0_m": -0.004045082537456278,
+     "ep0_delta_ci": [
+      -0.011311118813152441,
+      0.0034026470484364445
+     ],
+     "prediction_array": "data/predictions/p3_robustness/south_atlantic_charleston_GS5_gru_seed42.npz"
+    },
+    "GS5_ds99": {
+     "gen_seed": 5,
+     "down_seed": 99,
+     "val_all_window_mae_m": 0.10400145500898361,
+     "ep0_unit_mae_m": 0.10172700061904116,
+     "ep0_delta_vs_S0_m": -0.014261755356734882,
+     "ep0_delta_ci": [
+      -0.025409849635905975,
+      -0.0030022000873156135
+     ],
+     "prediction_array": "data/predictions/p3_robustness/south_atlantic_charleston_GS5_gru_seed99.npz"
+    }
+   },
+   "mechanism_features": {
+    "2": {
+     "train_q95_pos": 0.5087975859642029,
+     "train_peak_mean_m": 0.46280449628829956,
+     "history_volatility_m": 0.15156877040863037,
+     "val_difficulty_mae_m": 0.24471209943294525,
+     "test_obs_difficulty_mae_m": 0.22326505184173584,
+     "missing_data_fraction_train": 0.0,
+     "generator_dispersion_ratio": 0.9980795979499817,
+     "conditional_sample_diversity_m": 0.2732967734336853
+    },
+    "3": {
+     "train_q95_pos": 0.5087975859642029,
+     "train_peak_mean_m": 0.46280449628829956,
+     "history_volatility_m": 0.15156877040863037,
+     "val_difficulty_mae_m": 0.24471209943294525,
+     "test_obs_difficulty_mae_m": 0.22326505184173584,
+     "missing_data_fraction_train": 0.0,
+     "generator_dispersion_ratio": 1.0608434677124023,
+     "conditional_sample_diversity_m": 0.19480574131011963
+    },
+    "5": {
+     "train_q95_pos": 0.5087975859642029,
+     "train_peak_mean_m": 0.46280449628829956,
+     "history_volatility_m": 0.15156877040863037,
+     "val_difficulty_mae_m": 0.24471209943294525,
+     "test_obs_difficulty_mae_m": 0.22326505184173584,
+     "missing_data_fraction_train": 0.0,
+     "generator_dispersion_ratio": 0.901286780834198,
+     "conditional_sample_diversity_m": 0.22570812702178955
+    }
+   },
+   "direction_consistency": {
+    "all_negative_delta_vs_S0": true,
+    "all_same_sign": true,
+    "gen_seed_mean_deltas": {
+     "2": -0.011699095399670945,
+     "3": -0.011732548751249025,
+     "5": -0.009153418947095579
+    },
+    "down_seed_mean_deltas": {
+     "42": -0.005694768847055505,
+     "99": -0.016028606551621527
+    },
+    "gen_seed_var": 1.4592775860667891e-06,
+    "down_seed_var": 2.669705042607759e-05
+   }
+  },
+  "thames_north_sea": {
+   "generators": {
+    "2": {
+     "checkpoint": "data/checkpoints/p3_new/flow_matching_thames_north_sea_seed2.pt",
+     "epochs": 2,
+     "final_train_loss": 0.7248269871854605
+    },
+    "3": {
+     "checkpoint": "data/checkpoints/p3_new/flow_matching_thames_north_sea_seed3.pt",
+     "epochs": 2,
+     "final_train_loss": 0.7136645816075678
+    },
+    "5": {
+     "checkpoint": "data/checkpoints/p3_new/flow_matching_thames_north_sea_seed5.pt",
+     "epochs": 2,
+     "final_train_loss": 0.7145039772914568
+    }
+   },
+   "cells": {
+    "GS2_ds42": {
+     "gen_seed": 2,
+     "down_seed": 42,
+     "val_all_window_mae_m": 0.2568459212779999,
+     "ep0_unit_mae_m": 0.2644554061849075,
+     "ep0_delta_vs_S0_m": 0.0668539585424172,
+     "ep0_delta_ci": [
+      0.05739473305125302,
+      0.07683780041665822
+     ],
+     "prediction_array": "data/predictions/p3_robustness/thames_north_sea_GS2_gru_seed42.npz"
+    },
+    "GS2_ds99": {
+     "gen_seed": 2,
+     "down_seed": 99,
+     "val_all_window_mae_m": 0.2500298023223877,
+     "ep0_unit_mae_m": 0.25540409042064793,
+     "ep0_delta_vs_S0_m": 0.0577302487707837,
+     "ep0_delta_ci": [
+      0.04729794178469924,
+      0.0674937129749814
+     ],
+     "prediction_array": "data/predictions/p3_robustness/thames_north_sea_GS2_gru_seed99.npz"
+    },
+    "GS3_ds42": {
+     "gen_seed": 3,
+     "down_seed": 42,
+     "val_all_window_mae_m": 0.25073131918907166,
+     "ep0_unit_mae_m": 0.2562770809447834,
+     "ep0_delta_vs_S0_m": 0.05867563330229314,
+     "ep0_delta_ci": [
+      0.04756152810474249,
+      0.06906245578606525
+     ],
+     "prediction_array": "data/predictions/p3_robustness/thames_north_sea_GS3_gru_seed42.npz"
+    },
+    "GS3_ds99": {
+     "gen_seed": 3,
+     "down_seed": 99,
+     "val_all_window_mae_m": 0.25266528129577637,
+     "ep0_unit_mae_m": 0.2598027021774219,
+     "ep0_delta_vs_S0_m": 0.062128860527557686,
+     "ep0_delta_ci": [
+      0.05153327273055191,
+      0.07151355680737657
+     ],
+     "prediction_array": "data/predictions/p3_robustness/thames_north_sea_GS3_gru_seed99.npz"
+    },
+    "GS5_ds42": {
+     "gen_seed": 5,
+     "down_seed": 42,
+     "val_all_window_mae_m": 0.24954108893871307,
+     "ep0_unit_mae_m": 0.256620169768725,
+     "ep0_delta_vs_S0_m": 0.05901872212623473,
+     "ep0_delta_ci": [
+      0.0452584246025831,
+      0.07164110097689706
+     ],
+     "prediction_array": "data/predictions/p3_robustness/thames_north_sea_GS5_gru_seed42.npz"
+    },
+    "GS5_ds99": {
+     "gen_seed": 5,
+     "down_seed": 99,
+     "val_all_window_mae_m": 0.24832281470298767,
+     "ep0_unit_mae_m": 0.25627848510372925,
+     "ep0_delta_vs_S0_m": 0.05860464345386503,
+     "ep0_delta_ci": [
+      0.04740671964621199,
+      0.06932112626092747
+     ],
+     "prediction_array": "data/predictions/p3_robustness/thames_north_sea_GS5_gru_seed99.npz"
+    }
+   },
+   "mechanism_features": {
+    "2": {
+     "train_q95_pos": 3.914747476577759,
+     "train_peak_mean_m": 4.051631450653076,
+     "history_volatility_m": 0.5353184342384338,
+     "val_difficulty_mae_m": 3.1565232276916504,
+     "test_obs_difficulty_mae_m": 3.183145046234131,
+     "missing_data_fraction_train": 0.0,
+     "generator_dispersion_ratio": 0.9852550625801086,
+     "conditional_sample_diversity_m": 0.6055663824081421
+    },
+    "3": {
+     "train_q95_pos": 3.914747476577759,
+     "train_peak_mean_m": 4.051631450653076,
+     "history_volatility_m": 0.5353184342384338,
+     "val_difficulty_mae_m": 3.1565232276916504,
+     "test_obs_difficulty_mae_m": 3.183145046234131,
+     "missing_data_fraction_train": 0.0,
+     "generator_dispersion_ratio": 1.0041393041610718,
+     "conditional_sample_diversity_m": 0.4823378920555115
+    },
+    "5": {
+     "train_q95_pos": 3.914747476577759,
+     "train_peak_mean_m": 4.051631450653076,
+     "history_volatility_m": 0.5353184342384338,
+     "val_difficulty_mae_m": 3.1565232276916504,
+     "test_obs_difficulty_mae_m": 3.183145046234131,
+     "missing_data_fraction_train": 0.0,
+     "generator_dispersion_ratio": 1.0235458612442017,
+     "conditional_sample_diversity_m": 0.5335143208503723
+    }
+   },
+   "direction_consistency": {
+    "all_negative_delta_vs_S0": false,
+    "all_same_sign": true,
+    "gen_seed_mean_deltas": {
+     "2": 0.06229210365660045,
+     "3": 0.06040224691492541,
+     "5": 0.05881168279004988
+    },
+    "down_seed_mean_deltas": {
+     "42": 0.061516104656981686,
+     "99": 0.0594879175840688
+    },
+    "gen_seed_var": 2.023864683079589e-06,
+    "down_seed_var": 1.028385700682734e-06
+   }
+  }
+ }
+}

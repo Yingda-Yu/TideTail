@@ -231,12 +231,14 @@ def main() -> None:
                     st, s0_pred, pred_te, obs, st["recomputed_mapping"],
                     st["elig_origin"], "EP-0",
                     rng_seed=abs(hash((region, gseed, dseed))) % 2 ** 31)
+                with torch.no_grad():
+                    pred_va = model(torch.from_numpy(
+                        np.ascontiguousarray(va_h)).to(device)).cpu()\
+                        .numpy()
                 cell = {
                     "gen_seed": gseed, "down_seed": dseed,
                     "val_all_window_mae_m": float(
-                        np.abs(model(torch.from_numpy(
-                            np.ascontiguousarray(va_h)).to(device)).cpu()
-                            .numpy() - va_t).mean()),
+                        np.abs(pred_va - va_t).mean()),
                     "ep0_unit_mae_m": ep0,
                     "ep0_delta_vs_S0_m": comp.get("delta_m"),
                     "ep0_delta_ci": [comp.get("ci95_low_m"),
