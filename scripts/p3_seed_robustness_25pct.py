@@ -215,7 +215,7 @@ def main() -> None:
                 f"{region}_GS{g}"] = {
                 "path": str(ck.relative_to(ROOT)),
                 "sha256": sha256_of(ck),
-                "epochs": state["history"]["epochs"][-1] + 1,
+                "epochs": int(state["history"]["epoch"][-1]) + 1,
                 "recipe": state["model_config"]["recipe"],
             }
 
