@@ -99,3 +99,15 @@ feasibility report (SU-P4-01) requires explicit authorization.
 | SU-P2-EXT (5-region matrix) | validation-only selection near-oracle in 9/10 region x seed cells (regret <= 0.0024 m; only us_gulf seed42 +0.017 m); FM selected in 6/10; Thames harm confirmed in-region; per-region policy validated | `data/results/p2_utility_selection.json` (50 cells), CSV regenerated from merged JSON |
 | SU-P3-01 seed robustness | generator seeds 2 -> 5 with predetermined {2,3,5} (exact 6-training cap): Charleston FM benefit sign-robust 10/10 cells (ds99 cells significant), Thames FM harm sign-robust 6/6 (all significant) — but harm MAGNITUDE is generator-seed sensitive (~6x vs P2.2; dispersion-ratio sanity 0.90-1.06 rules out scale bug); downstream-init variance dominates in Charleston; mechanism features descriptive/INCONCLUSIVE (severity-diversity contrast = hypothesis only) | `data/results/p3_seed_robustness.{json,csv}`, `docs/experiments/SCIENCE_UPGRADE_SEED_ROBUSTNESS.md` |
 | SU-P4-01 feasibility | VERDICT FEASIBLE (conditional): original gauges identified from frozen build metadata (NOAA 8665530/8518750/8771450; BOM ABSLMP Port Kembla; IOC SHEE); FES2022 deterministic tide reproducible for any future date; 2025/2026 never accessed (genuinely untouched); expected 10-30 POT events/region (~2x event-level sample); frozen protocol draft declared BEFORE any access; **Owner authorization gate before any download**; manuscript valid without the extension | `docs/experiments/P4_FEASIBILITY_REPORT.md` |
+
+## P3.1 protocol repair (2026-12-04, GATE PASSED)
+
+Owner audit found: 100% augmentation (claimed 25%), P2 consumed only
+generator seed 42 (not 42+99), invalid conditional-diversity feature,
+process-randomized hash() seeds. All fixed; 12 corrective GRU fits on
+GPU3 (generators reused, zero retraining). **Thames ~6x magnitude claim
+WITHDRAWN** (artifact of 100% budget); corrected Thames deltas
++0.0064..+0.0113 match P2 GS42; Charleston benefit 10/10 direction
+robust. Storm-group cluster CIs agree with unit CIs. Artifacts:
+docs/audits/P3_1_PROTOCOL_REPAIR.md, corrected JSON/CSV,
+14 regression tests, suite 416 passed.

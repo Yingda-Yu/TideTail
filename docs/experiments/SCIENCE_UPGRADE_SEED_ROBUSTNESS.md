@@ -1,104 +1,77 @@
-# SCIENCE UPGRADE P3 — Targeted Seed & Mechanism Robustness
+# SCIENCE UPGRADE P3 — Seed & Mechanism Robustness (CORRECTED, P3.1)
 
-**Owner-authorized** (queue SU-P3-01, max 6 new generator trainings — the
-exact cap used). Standard FM, declared contrasting pair (Charleston +
-Thames); generator-seed coverage raised from two to five with THREE
-ADDITIONAL PREDETERMINED seeds **{2, 3, 5}** (never performance-selected).
-Recipe faithful to the existing A3 checkpoints (`train_gen_bench.
-train_flow_matching`, 2 epochs / batch 256 / lr 1e-3 — verified against
-the `history` field of the frozen checkpoints). Downstream reuses samples
-across seeds: GRU Protocol F1 (8000 steps) x 2 downstream seeds per
-(region x generator seed); S0 anchors reused from P2 (no retraining).
+> **REPAIR NOTE (2026-12-04)**: the original P3 protocol had a 100%
+> augmentation budget (claimed 25%), process-randomized bootstrap seeds,
+> and two invalid feature definitions. The full repair audit is
+> [P3_1_PROTOCOL_REPAIR.md](../audits/P3_1_PROTOCOL_REPAIR.md); the
+> historical (invalid) run is preserved as
+> `data/results/p3_seed_robustness_100pct_historical.{json,csv}`. This
+> document reports ONLY the corrected results
+> (`data/results/p3_seed_robustness_25pct_corrected.{json,csv}`).
 
-**Artifacts**: `data/results/p3_seed_robustness.{json,csv}`,
-`data/checkpoints/p3_new/*.pt` (6 new generators, provenance embedded),
-`data/predictions/p3_robustness/*.npz` (v2-schema arrays),
-`scripts/p3_seed_robustness.py`. GPU3, serial, ~5 min total. No new data.
+**Design** (queue SU-P3-01, owner-authorized): Standard FM, declared
+contrasting pair (Charleston + Thames); generator-seed coverage raised
+from ONE (the P2 audit established P2 consumed only generator seed 42)
+to FOUR with predetermined additional seeds {2, 3, 5} (never
+performance-selected; exact 6-new-generator-training cap honoured).
+Recipe faithful to the existing A3 checkpoints (2 epochs / batch 256 /
+lr 1e-3, verified against checkpoint `history`). Downstream: GRU
+Protocol F1 (8000 steps) x 2 downstream seeds per (region x generator
+seed); **exact 25% matched augmentation** via
+`strategy_train_set("S3fm25")` asserted before every fit; S0 anchors
+reused from P2. Storm-group cluster CIs (48 h single-linkage rule).
 
-## 1. Per-generator-seed effects (EP-0, identical eligible windows)
-
-Every cell is the paired event-level delta vs the region's S0 anchor at
-the same downstream seed (12 cells = 2 regions x 3 gen seeds x 2 ds seeds):
+## 1. Corrected per-generator-seed effects (EP-0, identical windows)
 
 **Charleston — FM augmentation beneficial in ALL cells (10/10 sign
-consistent across gen seeds 2/3/5 + 42/99):**
+consistent across generator seeds 42/2/3/5):** deltas −0.0063..−0.0228 m;
+5/6 new cells individually significant (unit and storm-group CIs agree);
+downstream-initialization variance (1.8e-5) dominates generator-seed
+variance (8.8e-6).
 
-| gen seed | ds 42 delta [CI95] | ds 99 delta [CI95] |
-|---|---|---|
-| 2 | −0.0065 [−0.0142, +0.0023] | **−0.0169 [−0.0274, −0.0058]** |
-| 3 | −0.0066 [−0.0181, +0.0045] | **−0.0169 [−0.0297, −0.0038]** |
-| 5 | −0.0040 [−0.0113, +0.0034] | **−0.0143 [−0.0254, −0.0030]** |
+**Thames — FM augmentation harmful in ALL cells (10/10), magnitude
+STABLE:** deltas +0.0064..+0.0113 m (gen-seed means 0.0081–0.0095;
+gen-seed var 4.0e-7, downstream-seed var 3.8e-9); 5/6 cells significant.
 
-Per-cell CIs mostly cross 0 at ds42; the ds99 cells are individually
-significant. Direction is fully consistent; the Charleston benefit is
-robust to generator-seed resampling (variance across gen seeds 1e-6),
-with downstream-initialization variance (2.7e-5) dominating the
-per-cell uncertainty.
+## 2. Withdrawn claim
 
-**Thames — FM augmentation harmful in ALL cells, with a LARGER magnitude
-than P2.2:**
+The historical P3 report's headline finding — "Thames harm magnitude is
+generator-seed sensitive (~6×: +0.059 vs P2's +0.009)" — is WITHDRAWN.
+The +0.059 was an artifact of the unintended 100% augmentation budget.
+Under the corrected protocol, Thames deltas (+0.0064..+0.0113) reproduce
+P2's generator-seed-42 values (+0.0080/+0.0093). The direction contrast
+(Charleston benefit vs Thames harm) survives on 16/16 matched cells; the
+magnitude-variation story does not.
 
-| gen seed | ds 42 delta [CI95] | ds 99 delta [CI95] |
-|---|---|---|
-| 2 | +0.0669 [+0.0574, +0.0768] | +0.0577 [+0.0473, +0.0675] |
-| 3 | +0.0587 [+0.0476, +0.0691] | +0.0621 [+0.0515, +0.0715] |
-| 5 | +0.0590 [+0.0453, +0.0716] | +0.0586 [+0.0474, +0.0693] |
+## 3. Corrected mechanism features (descriptive only, n = 2 regions x 4
+generator seeds — INCONCLUSIVE, hypothesis-generating)
 
-All 6 cells significant and same-signed (gen-seed means 0.0588–0.0623;
-gen-seed var 2e-6 > ds var 1e-6 — the degradation is systematic across
-generator seeds).
+* Valid conditional diversity (8 trajectories per same history):
+  Charleston 0.153–0.173 m vs Thames 0.396–0.432 m — Thames generators
+  produce more diverse draws. Grouped contrast, not a mechanism claim.
+* Separate scale diagnostics (std ratio 0.93–1.13; peak-mean ratio
+  0.90–1.06; peak-q95 ratio 0.79–1.28; mean bias −0.094..+0.049 m; tail
+  exceedance ratio 0.79–1.28): no scale defect is indicated, but no
+  single near-1.0 ratio is treated as a certificate either.
+* `cross_history_generated_difference` (renamed; was mislabelled
+  conditional diversity): Charleston 0.195–0.273 m, Thames 0.482–0.606 m.
+* Raw gauge missingness (build metadata, not filtered windows): Thames
+  2,296 rows / 10 y; Port Kembla 31; US stations 0. Affects S0 and
+  augmented arms equally.
 
-## 2. The new finding: harm MAGNITUDE is generator-seed sensitive
+## 4. Scoped conclusions
 
-P2.2 (frozen generator seeds 42/99) measured Thames FM harm at
-+0.0093/+0.0080 m; the new predetermined seeds measure +0.059 m — a
-~6x difference. Scale sanity is verified (generator dispersion ratios
-0.90–1.06; conditional diversity in the plausible range), so this is a
-genuine generator-seed effect, not a scale bug. Reading: the DIRECTION
-of the Thames FM effect (harm) is robust across all five generator
-seeds, but its MAGNITUDE is not a stable quantity — no precise harm
-figure should be quoted for Thames; only the qualitative reversal
-vs Charleston is defensible. This is exactly the kind of
-seed-conditional instability the P3 mandate anticipated, and it
-strengthens the case for validation-based per-region selection (P2.3)
-over any fixed policy with a point-estimated effect size.
-
-## 3. Mechanism features (existing evidence, grouped, descriptive only)
-
-n = 2 regions x 5 generator seeds — all associations below are
-DESCRIPTIVE / INCONCLUSIVE; no significance tests, no causal mechanism
-claims:
-
-- Charleston (FM helps): higher forecast difficulty in absolute terms is
-  NOT the discriminator (Thames is harder by test-obs MAE). The contrast
-  tracks the feature pair {lower event severity (train q95_pos 0.51 m vs
-  3.92 m; lower peak mean), lower generator conditional diversity
-  (0.20–0.27 m vs 0.48–0.61 m)} — Charleston's synthetic targets stay
-  close to real conditions, Thames' diverse draws apparently inject
-  conditions the forecaster overfits. Historical-volatility and
-  missing-data features show no contrast (Thames' higher missingness
-  predates FM and affected S0 equally).
-- Generator dispersion ratio is ~1 in both regions, so the effect is not
-  a scale artifact.
-- Grouped analysis only (per-region): with 2 regions no cross-region
-  regression is estimable; the feature contrast is reported as a
-  hypothesis for future work, not a mechanism finding.
-
-## 4. Conclusions (scoped)
-
-1. The Charleston benefit and Thames harm of FM augmentation are
-   DIRECTION-robust across generator seeds (10/10 and 6/6 cells).
-2. Effect magnitudes are generator-seed sensitive (Thames harm varies
-   ~6x) — point-effect claims are not defensible; per-region validation
-   selection remains the right deployment rule.
-3. Uncertainty decomposition: downstream-initialization variance
-   dominates in Charleston; in Thames the systematic across-seed shift
-   dominates. Event-level paired CIs are reported per cell.
-4. Mechanism evidence is descriptive only and inconclusive; the
-   severity-diversity contrast is a hypothesis, not a finding.
+1. Direction robustness: Charleston benefit and Thames harm hold across
+   4 generator seeds x 2 downstream seeds (16/16 cells).
+2. Effect magnitudes are stable under the matched 25% budget; the
+   earlier seed-sensitivity claim was a protocol artifact.
+3. Deployment guidance unchanged and strengthened: per-region
+   validation-based selection (Study D), not a fixed augmentation rule.
+4. Mechanism evidence remains descriptive/inconclusive; the
+   severity–diversity contrast is a hypothesis for future work.
 
 ## 5. Budget compliance
 
-6 new generator trainings (exact cap), 12 downstream GRU trainings
-(F1, fixed 8000 steps), all on GPU3 serial in ~5 min; generator seeds
-predetermined; no dataset expansion; no performance-selected seeds.
+6 new generator trainings (exact cap, historical run, unchanged and
+reused); 12 corrective downstream fits (zero generator retraining);
+GPU3 serial (~2 min); no new data; no performance-selected seeds.

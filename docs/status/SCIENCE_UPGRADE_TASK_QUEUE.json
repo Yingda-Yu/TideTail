@@ -97,8 +97,8 @@
     {
       "task_id": "SU-P3-01",
       "name": "P3 seed/mechanism robustness (std FM, 2 contrasting regions, generator seeds 2->5, max 6 new trainings)",
-      "status": "COMPLETE",
-      "artifact": "data/results/p3_seed_robustness.{json,csv}; docs/experiments/SCIENCE_UPGRADE_SEED_ROBUSTNESS.md \u2014 Charleston benefit 10/10, Thames harm 6/6 (magnitude gen-seed sensitive ~6x, direction robust); 6 new generator trainings (exact cap)"
+      "status": "COMPLETE_P3_1_REPAIRED",
+      "artifact": "data/results/p3_seed_robustness_25pct_corrected.{json,csv}; docs/experiments/SCIENCE_UPGRADE_SEED_ROBUSTNESS.md (corrected); docs/audits/P3_1_PROTOCOL_REPAIR.md (gate PASSED); historical 100pct artifacts preserved"
     },
     {
       "task_id": "SU-P4-01",
