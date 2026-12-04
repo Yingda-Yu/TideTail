@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.6.15)  4 DEC 2026 20:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.6.15)  4 DEC 2026 20:37
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -581,7 +581,7 @@ Overfull \hbox (19.31828pt too wide) in paragraph at lines 100--105
  []
 
 [3]
-Overfull \hbox (2.64682pt too wide) in paragraph at lines 139--146
+Overfull \hbox (2.64682pt too wide) in paragraph at lines 141--148
 \OT1/cmr/m/n/10.95 aug-men-ta-tion bud-gets that iso-late con-tent from size, d
 e-clared multiple-testing fam-i-lies, cluster-
  []
@@ -616,7 +616,7 @@ Package pdftex.def Info: figures/W32_fidelity_stratified.pdf  used on input lin
 e 66.
 (pdftex.def)             Requested size: 469.75502pt x 122.36319pt.
  [13 <./figures/W32_fidelity_stratified.pdf>]
-Overfull \hbox (20.8208pt too wide) in paragraph at lines 89--103
+Overfull \hbox (20.8208pt too wide) in paragraph at lines 89--105
 \OT1/cmr/m/n/10.95 2024 pro-to-col: per re-gion, gen-er-a-tor seed $\OMS/cmsy/m
 /n/10.95 ^^B$ \OT1/cmr/m/n/10.95 aug-men-ta-tion ra-tio $\OMS/cmsy/m/n/10.95 ^^
 B$ \OT1/cmr/m/n/10.95 down-stream ar-chi-tec-ture (GRU/TCN)
@@ -630,38 +630,38 @@ Package pdftex.def Info: figures/W32_five_region_effects.pdf  used on input lin
 e 63.
 (pdftex.def)             Requested size: 469.75502pt x 228.7932pt.
  [15]
-<figures/W32_arch_interaction.pdf, id=682, 418.69731pt x 259.58318pt>
+<figures/W32_arch_interaction.pdf, id=683, 418.69731pt x 259.58318pt>
 File: figures/W32_arch_interaction.pdf Graphic file (type pdf)
 <use figures/W32_arch_interaction.pdf>
 Package pdftex.def Info: figures/W32_arch_interaction.pdf  used on input line 1
-12.
+18.
 (pdftex.def)             Requested size: 422.77664pt x 262.11751pt.
  [16 <./figures/W32_five_region_effects.pdf>]
-<figures/W32_heterogeneity_severity.pdf, id=764, 727.66232pt x 211.80328pt>
+<figures/W32_heterogeneity_severity.pdf, id=765, 727.66232pt x 211.80328pt>
 File: figures/W32_heterogeneity_severity.pdf Graphic file (type pdf)
 <use figures/W32_heterogeneity_severity.pdf>
 Package pdftex.def Info: figures/W32_heterogeneity_severity.pdf  used on input 
-line 172.
+line 178.
 (pdftex.def)             Requested size: 432.17375pt x 125.79344pt.
 ) (./sections/7-matched-controls.tex [17 <./figures/W32_arch_interaction.pdf>] 
 [18 <./figures/W32_heterogeneity_severity.pdf>] [19])
-(./sections/8-selection-seed.tex
-<figures/P5_utility_selection.pdf, id=941, 554.4282pt x 240.38187pt>
+(./sections/8-selection-seed.tex [20]
+<figures/P5_utility_selection.pdf, id=947, 554.4282pt x 240.38187pt>
 File: figures/P5_utility_selection.pdf Graphic file (type pdf)
 <use figures/P5_utility_selection.pdf>
-Package pdftex.def Info: figures/P5_utility_selection.pdf  used on input line 3
-8.
+Package pdftex.def Info: figures/P5_utility_selection.pdf  used on input line 4
+2.
 (pdftex.def)             Requested size: 469.75502pt x 203.67632pt.
- [20] [21 <./figures/P5_utility_selection.pdf>]
-<figures/P5_seed_robustness.pdf, id=1011, 527.7473pt x 225.042pt>
+ [21 <./figures/P5_utility_selection.pdf>]
+<figures/P5_seed_robustness.pdf, id=1013, 527.7473pt x 225.042pt>
 File: figures/P5_seed_robustness.pdf Graphic file (type pdf)
 <use figures/P5_seed_robustness.pdf>
-Package pdftex.def Info: figures/P5_seed_robustness.pdf  used on input line 133
+Package pdftex.def Info: figures/P5_seed_robustness.pdf  used on input line 147
 .
 (pdftex.def)             Requested size: 469.75502pt x 200.32108pt.
 ) (./sections/9-discussion.tex [22] [23 <./figures/P5_seed_robustness.pdf>]
-[24] [25]) (./sections/10-conclusion.tex [26]) (./main.bbl [27] [28] [29])
-[30] (./main.aux)
+[24] [25]) (./sections/10-conclusion.tex [26]) [27] (./main.bbl [28] [29]
+[30]) [31] (./main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -669,13 +669,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 226FE6597B825AE7017438EEA982706F;13502.
  ) 
 Here is how much of TeX's memory you used:
- 11039 strings out of 479654
- 172227 string characters out of 5883416
- 473856 words of memory out of 5000000
+ 11040 strings out of 479654
+ 172234 string characters out of 5883416
+ 474902 words of memory out of 5000000
  28758 multiletter control sequences out of 15000+600000
  484583 words of font info for 88 fonts, out of 8000000 for 9000
  309 hyphenation exceptions out of 8191
- 60i,15n,63p,709b,504s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,15n,63p,709b,514s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dis
@@ -697,10 +697,10 @@ onts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/c
 m/cmti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt
 10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb>
 </usr/share/texmf/fonts/type1/public/cm-super/sfrm1095.pfb>
-Output written on main.pdf (30 pages, 553222 bytes).
+Output written on main.pdf (31 pages, 555992 bytes).
 PDF statistics:
- 1258 PDF objects out of 1440 (max. 8388607)
- 740 compressed objects within 8 object streams
- 188 named destinations out of 1000 (max. 500000)
+ 1266 PDF objects out of 1440 (max. 8388607)
+ 747 compressed objects within 8 object streams
+ 189 named destinations out of 1000 (max. 500000)
  460 words of extra memory for PDF output out of 10000 (max. 10000000)
 

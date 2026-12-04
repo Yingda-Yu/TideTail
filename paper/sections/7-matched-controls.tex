@@ -16,7 +16,16 @@ than the gap a linear model closes. Study D closes both gaps.
 Five regions $\times$ two downstream seeds $\times$ five strategies
 $= \mathbf{50}$ experimental cells, GRU forecaster, fixed F1 budget
 (8{,}000 optimizer steps), frozen split and endpoints
-(Section~\ref{sec:protocol}). The strategies (Section~\ref{subsec:strategies})
+(Section~\ref{sec:protocol}). Two design facts must be stated up front.
+First, the test endpoints are scored on the \emph{primary-2024 event
+structure} --- the single 2024 retrospective test year, the legitimate
+held-out year --- giving 53 window-eligible EP-0 units across the five
+regions (13 Charleston / 15 NY Bight / 11 US Gulf / 6 Southeast Australia
+/ 8 Thames), a narrower basis than Study A's 2022--2024 units. Second, the
+Flow Matching arm (S3fm25) draws from the frozen seed-42 generator of the
+A3 lineage --- the P2 generator-seed audit showed that only generator
+seed 42 was ever consumed downstream --- so within Study D the FM arm is
+single-generator-seed, and seed-level claims are deferred to Study E. The strategies (Section~\ref{subsec:strategies})
 are: S0 real-only; S1u25 balanced extreme oversampling; S1e25
 extreme-only oversampling; S2n25 history-noise perturbation; S3fm25
 Flow Matching synthetic append. Every augmented strategy adds \emph{exactly
@@ -55,10 +64,11 @@ matter.
 
 \begin{table}[htbp]
 \centering
-\caption{Study D: 50 matched cells, EP-0 event-span unit MAE (m), per
-region, downstream seed and strategy. Bold marks the per-cell best;
-the \emph{selected} column shows the strategy chosen by 2021 validation
-error alone (Section~\ref{sec:selection}). FM = S3fm25.}
+\caption{Study D: 50 matched cells, EP-0 event-span unit MAE (m) on the
+2024 retrospective test year, per region, downstream seed and strategy.
+Bold marks the per-cell best; the \emph{selected} column shows the strategy
+chosen by 2021 validation error alone (Section~\ref{sec:selection}).
+FM = S3fm25.}
 \label{tab:matched-controls}
 \scriptsize
 \begin{tabular}{llrrrrrrl}
@@ -93,7 +103,7 @@ selected configuration; no dataset expansion; CPU-only.
 \begin{table}[htbp]
 \centering
 \caption{Stronger-baseline audit: EP-0 event-span unit MAE (m) on the
-retrospective test, identical protocol and units as Study D
+2024 retrospective test year, identical protocol and units as Study D
 (Charleston 13 units; Thames 8 units). The final columns give the paired
 ridge-versus-GRU-A0 delta (positive = ridge better) with unit-bootstrap
 95\% CI and leave-one-event-out range.}
@@ -119,7 +129,14 @@ model outperforms the network that all augmentation arms are asked to
 improve. In Thames the ordering reverses and is equally unambiguous: the
 GRU beats the ridge by $0.0259$~m, CI $[-0.039, -0.011]$, LOEO range
 $[-0.032, -0.023]$. Persistence is far worse everywhere, so both learned
-anchors clear the trivial floor.
+anchors clear the trivial floor. Augmentation is deliberately not defined
+for the ridge: the augmentation arms act by changing the \emph{training
+distribution of a stochastic optimisation pipeline}, whereas appending
+rows to a ridge fit at fixed regularisation merely moves along its closed
+form --- there is no mechanism by which synthetic-window \emph{content}
+could express an effect comparable to the stochastic arms. The ridge
+therefore serves as a fixed reference for anchor quality, not as an
+augmentation target.
 
 Two conclusions follow, and both qualify Study A. First, the practical
 meaning of an augmentation gain depends on the anchor's strength: the

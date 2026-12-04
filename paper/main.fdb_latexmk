@@ -1,12 +1,12 @@
 # Fdb version 3
-["bibtex main"] 1796387368 "main.aux" "main.bbl" "main" 1796387368
+["bibtex main"] 1796387875 "main.aux" "main.bbl" "main" 1796387875
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "main.aux" 1796387368 30521 f56c327e288e2d25ed1b5cd52f425adf "pdflatex"
+  "main.aux" 1796387875 30613 63b6aea2f4a6e0ae6234aac3afae1179 "pdflatex"
   "references.bib" 1795790925 28132 fe6d216310a3be7de00a096cf341444a ""
   (generated)
   "main.bbl"
   "main.blg"
-["pdflatex"] 1796387368 "main.tex" "main.pdf" "main" 1796387368
+["pdflatex"] 1796387875 "main.tex" "main.pdf" "main" 1796387875
   "/etc/texmf/web2c/texmf.cnf" 1781397932 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1095.tfm" 1136768653 1536 02c06700a42be0f5a28664c7273f82e7 ""
@@ -143,19 +143,19 @@
   "figures/W32_fidelity_stratified.pdf" 1795800164 24819 232164eb3e73022a580c6bdaf58f1ea4 ""
   "figures/W32_five_region_effects.pdf" 1795800162 29863 0a57db0ddd63a141926d3b71e823b751 ""
   "figures/W32_heterogeneity_severity.pdf" 1795800163 31190 47bb9acf1d4ac35d4a5bb790aca2ea26 ""
-  "main.aux" 1796387368 30521 f56c327e288e2d25ed1b5cd52f425adf "pdflatex"
-  "main.bbl" 1796387368 14695 d5148587eaf2e8c64f0da79e48daa099 "bibtex main"
-  "main.out" 1796387368 13502 226fe6597b825ae7017438eea982706f "pdflatex"
-  "main.tex" 1796386483 4087 f3725df7d309369508c1b985e95b6cb6 ""
-  "sections/1-introduction.tex" 1796386519 10685 734feaacc3908660632a7e73f0b2d1e0 ""
+  "main.aux" 1796387875 30613 63b6aea2f4a6e0ae6234aac3afae1179 "pdflatex"
+  "main.bbl" 1796387875 14695 d5148587eaf2e8c64f0da79e48daa099 "bibtex main"
+  "main.out" 1796387875 13502 226fe6597b825ae7017438eea982706f "pdflatex"
+  "main.tex" 1796387864 4121 91d419b49301670172ed84e89ae5e557 ""
+  "sections/1-introduction.tex" 1796387863 10771 272d82e5354a4cd29353eb6e15ce197a ""
   "sections/10-conclusion.tex" 1796387057 4612 2945dfa1fa908535e7763a5e6476a9a3 ""
   "sections/2-related-work.tex" 1796387084 7677 126d63cb6ee240351d3729586c0d362b ""
   "sections/3-protocol.tex" 1796386796 12052 2b01c7ad80aa776826f3beab9325edba ""
   "sections/4-method.tex" 1796387241 7319 295ef9568c2d70eff7f9c7c94b30173e ""
-  "sections/5-fidelity.tex" 1796387242 7609 cee6b5d9b862e29814bb043e69b48fb5 ""
-  "sections/6-regional-effects.tex" 1796387242 10777 85bf54000c7af3adbb948d2b8cf1be46 ""
-  "sections/7-matched-controls.tex" 1796386941 7148 f8f100c71b605980161dbc9973368118 ""
-  "sections/8-selection-seed.tex" 1796387362 8623 6c56e952f141588840e8889397be2fa0 ""
+  "sections/5-fidelity.tex" 1796387828 7809 6c683fb54a2d78108f73fb5eccc67e7c ""
+  "sections/6-regional-effects.tex" 1796387837 11194 44b7c990daac9b3d34217d677d8452f3 ""
+  "sections/7-matched-controls.tex" 1796387801 8371 f81c525a7ac9901042534052bbe2d397 ""
+  "sections/8-selection-seed.tex" 1796387827 9698 d3519772cf3a8b729ae5dc4303e9263d ""
   "sections/9-discussion.tex" 1796387244 12582 6a43ea0e0a6379b2b5043a7585f385a4 ""
   (generated)
   "main.aux"
