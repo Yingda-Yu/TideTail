@@ -33,7 +33,7 @@ as trustworthy as the independence assumptions behind them. Our event census
 (POT clusters with 168\,h declustering, unioned with canonical tropical
 cyclones under a frozen one-to-one matching rule) is a direct application of
 this tradition, and the double-counting failure documented in
-Section~\ref{sec:results-census} is precisely the kind of error the
+Section~\ref{sec:protocol} is precisely the kind of error the
 declustering literature warns about.
 
 \subsection{Data augmentation for time series}
@@ -104,11 +104,14 @@ Prior applications of generative augmentation to geophysical forecasting
 typically report aggregate skill on held-out windows. What is missing, and
 what this paper contributes, is a controlled account of \emph{when}
 generative augmentation helps extreme coastal forecasting at all: one
-protocol, five contrasting regions, two downstream architectures, seven
-generator families under one fidelity gate and one matched budget, a
-six-arm physical-prior ablation, and inference keyed to independent event
-units rather than overlapping windows. The niche we claim is therefore not
-``first diffusion augmentation for tides'' but the first systematic
-region- and architecture-resolved audit of generative augmentation for
-extreme coastal water-level forecasting, with the fidelity-versus-utility
-gap as its central empirical finding.
+protocol, five contrasting regions, 180 independent event units, two
+downstream architectures crossed with seven generator configurations under
+one verified checkpoint standard, an exactly budget-matched five-strategy
+control set, a utility-driven selection rule with a quantified failure
+mode, and inference keyed to independent event units rather than
+overlapping windows. The niche we claim is therefore not ``first diffusion
+augmentation for tides'' but a systematic region- and
+architecture-resolved evaluation of generative augmentation for extreme
+coastal water-level forecasting, in which the fidelity-versus-utility gap
+is quantified on both sides --- fidelity fails to rank policies (Study C)
+while validation utility succeeds with a stated failure mode (Studies D--E).

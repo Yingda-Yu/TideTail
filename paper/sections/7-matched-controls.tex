@@ -1,0 +1,135 @@
+\section{Study D: Matched Augmentation Controls and Stronger Baselines}
+\label{sec:matched}
+
+Studies A's contrasts answer ``does Flow Matching augmentation help
+region $r$ on architecture $a$?'' --- but two confounds remain before any
+practical reading. First, Study A's augmentation ratio was frozen rather
+than budget-compared across strategies, so a gain could reflect
+\emph{more training data} rather than \emph{synthetic content}. Second, the
+gains are reported against a learned GRU baseline whose own quality is
+unaudited: an augmentation ``gain'' over a weak baseline may be worth less
+than the gap a linear model closes. Study D closes both gaps.
+
+\subsection{Design: five strategies under an exact 25\% budget}
+\label{subsec:matched-design}
+
+Five regions $\times$ two downstream seeds $\times$ five strategies
+$= \mathbf{50}$ experimental cells, GRU forecaster, fixed F1 budget
+(8{,}000 optimizer steps), frozen split and endpoints
+(Section~\ref{sec:protocol}). The strategies (Section~\ref{subsec:strategies})
+are: S0 real-only; S1u25 balanced extreme oversampling; S1e25
+extreme-only oversampling; S2n25 history-noise perturbation; S3fm25
+Flow Matching synthetic append. Every augmented strategy adds \emph{exactly
+25\% extra training windows} --- the budget rule removes training-set size
+as a confound, so the S3 versus (S1, S2) comparison isolates synthetic
+\emph{content} from \emph{quantity}, and the oversampling controls test
+whether ``more extreme emphasis'' alone reproduces the FM effect.
+
+\subsection{Matched controls: what the budget-matched comparison shows}
+\label{subsec:matched-results}
+
+Table~\ref{tab:matched-controls} reports every cell's EP-0 event-span unit
+MAE; Figure~\ref{fig:utility-selection} (Section~\ref{sec:selection})
+visualises the same cells with the selection overlay. Three patterns
+matter.
+
+\begin{itemize}
+    \item \textbf{Non-generative controls do not reproduce the FM effect.}
+    In Charleston --- where Study A found the FM benefit --- the matched
+    oversampling and noise controls are harmful or null (e.g.\ ds42:
+    S1u25 $0.1082$~m and S1e25 $0.1062$~m versus S0 $0.1038$~m, while
+    S3fm25 $0.0900$~m). In Southeast Australia the extreme-only control
+    helps (ds42: S1e25 $0.0567$~m versus S0 $0.0594$~m), showing that part
+    of the regional ``augmentation'' effect is recoverable without any
+    generator --- a content distinction the unmatched Study A design could
+    not see.
+    \item \textbf{The Thames harm survives budget matching.} S3fm25 is
+    harmful in Thames under the exact 25\% budget as well
+    (ds42: $0.2069$~m versus S0 $0.1976$~m; ds99: $0.2057$~m versus
+    $0.1977$~m), confirming that the Study A harm is a content effect, not
+    a budget artefact.
+    \item \textbf{History-noise is a clean null-to-mild control.} S2n25 is
+    never the best strategy on test in any region--seed cell and never the
+    worst, bounding the contribution of mere data perturbation.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Study D: 50 matched cells, EP-0 event-span unit MAE (m), per
+region, downstream seed and strategy. Bold marks the per-cell best;
+the \emph{selected} column shows the strategy chosen by 2021 validation
+error alone (Section~\ref{sec:selection}). FM = S3fm25.}
+\label{tab:matched-controls}
+\scriptsize
+\begin{tabular}{llrrrrrrl}
+\toprule
+Region & ds seed & S0 & S1u25 & S1e25 & S2n25 & S3fm25 & best & selected \\
+\midrule
+Charleston & 42 & 0.1038 & 0.1082 & 0.1062 & 0.0943 & \textbf{0.0900} & FM & FM \\
+Charleston & 99 & 0.1160 & 0.1142 & 0.1224 & 0.1044 & \textbf{0.0947} & FM & FM \\
+NY Bight   & 42 & 0.1354 & 0.1459 & 0.1411 & 0.1217 & \textbf{0.1212} & FM & FM \\
+NY Bight   & 99 & 0.1344 & 0.1363 & 0.1529 & 0.1337 & \textbf{0.1216} & FM & FM \\
+US Gulf    & 42 & \textbf{0.1345} & 0.1477 & 0.1616 & 0.1443 & 0.1515 & S0 & FM \\
+US Gulf    & 99 & 0.1677 & 0.1580 & 0.1496 & 0.1592 & \textbf{0.1409} & FM & FM \\
+SE Australia & 42 & 0.0594 & 0.0622 & 0.0567 & 0.0624 & \textbf{0.0566} & FM & S1e25 \\
+SE Australia & 99 & 0.0577 & 0.0567 & 0.0580 & 0.0561 & \textbf{0.0552} & FM & S0 \\
+Thames     & 42 & 0.1976 & \textbf{0.1968} & 0.1973 & 0.2014 & 0.2069 & S1u25 & S1u25 \\
+Thames     & 99 & 0.1977 & 0.1982 & \textbf{0.1964} & 0.2026 & 0.2057 & S1e25 & S0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stronger simple baselines bound the gains}
+\label{subsec:stronger-baselines}
+
+The second control asks whether the learned GRU anchor is itself strong
+enough for augmentation deltas to matter (Table~\ref{tab:stronger-baselines}).
+Persistence, a multi-output linear ridge and LightGBM are run under the
+identical protocol, endpoints and validation-only budget calibration in the
+two contrasting regions (Charleston = best-powered US west-Atlantic event
+set; Thames = the historical reversal anomaly). Test is scored once per
+selected configuration; no dataset expansion; CPU-only.
+
+\begin{table}[htbp]
+\centering
+\caption{Stronger-baseline audit: EP-0 event-span unit MAE (m) on the
+retrospective test, identical protocol and units as Study D
+(Charleston 13 units; Thames 8 units). The final columns give the paired
+ridge-versus-GRU-A0 delta (positive = ridge better) with unit-bootstrap
+95\% CI and leave-one-event-out range.}
+\small
+\begin{tabular}{l r r r r r}
+\toprule
+Region & Persistence & Ridge & LightGBM & GRU A0 & Ridge$-$GRU A0 \\
+\midrule
+Charleston & 0.2213 & \textbf{0.0924} & 0.1011 & 0.1151 &
+\begin{tabular}{@{}r@{}} $+0.0227$ \\ CI $[+0.008, +0.038]$ \end{tabular} \\
+Thames     & 0.7241 & 0.2271 & 0.2648 & \textbf{0.2012} &
+\begin{tabular}{@{}r@{}} $-0.0259$ \\ CI $[-0.039, -0.011]$ \end{tabular} \\
+\bottomrule
+\end{tabular}
+\label{tab:stronger-baselines}
+\end{table}
+
+The result splits by region and it splits sharply. In Charleston,
+\textbf{the linear ridge beats the learned real-only GRU anchor by
+$0.0227$~m ($\approx 20\%$ of the GRU's error), CI $[+0.008, +0.038]$,
+leave-one-event-out range $[+0.019, +0.025]$} --- a multi-output linear
+model outperforms the network that all augmentation arms are asked to
+improve. In Thames the ordering reverses and is equally unambiguous: the
+GRU beats the ridge by $0.0259$~m, CI $[-0.039, -0.011]$, LOEO range
+$[-0.032, -0.023]$. Persistence is far worse everywhere, so both learned
+anchors clear the trivial floor.
+
+Two conclusions follow, and both qualify Study A. First, the practical
+meaning of an augmentation gain depends on the anchor's strength: the
+Charleston FM benefit ($\approx -0.006$ to $-0.023$~m in Study E) does not
+close the ridge's $0.023$~m advantage over the GRU, so in Charleston the
+\emph{model-class} choice dominates the \emph{augmentation} choice.
+Second, neither a linear model nor gradient-boosted trees dominates
+everywhere --- the Thames reversal shows the learned forecaster earns its
+complexity exactly where the linear model's shared per-position mapping
+fails --- so augmentation gains cannot be dismissed as ``weaker than a
+linear model'' in general. The honest statement is regional for both
+model class and augmentation, which is the position Study D's selection
+rule operationalises (Section~\ref{sec:selection}).

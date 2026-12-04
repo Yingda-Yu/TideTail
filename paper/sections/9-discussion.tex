@@ -1,0 +1,218 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Why Flow Matching produces plausible samples}
+\label{subsec:disc-fm}
+
+Flow Matching is the only generator never \textsc{rejected} by the fidelity
+gate in any wave of this programme (Section~\ref{sec:fidelity-b}). Three
+structural differences explain its robustness, each a mechanism rather than
+an empirical coincidence.
+
+\begin{enumerate}
+    \item \textbf{One regression, one ODE.} The training objective is a
+    single velocity-regression loss on straight-line interpolants between a
+    Gaussian prior and the data; inference integrates the learned field
+    with a fixed-step Euler solver. There is no chain of 64 conditional
+    updates whose errors compound, so the failure mode that dominates DDPM
+    --- amplification of terminal-step epsilon error --- does not exist.
+    \item \textbf{No small-variance sub-space.} Diffusion-TS decomposes the
+    signal and diffuses the residual, concentrating the problem into a
+    low-variance sub-space where a fixed absolute epsilon error is
+    relatively enormous. Flow Matching transports the full conditional
+    residual distribution, so the signal-to-noise ratio of the regression
+    target stays constant across training.
+    \item \textbf{Conditioning enters as a feature, not an additive bias.}
+    The velocity network consumes the history directly, so conditioning
+    cannot be lost through a rank deficiency such as the scalar latent
+    broadcast that crippled the VAE.
+\end{enumerate}
+
+This does not make Flow Matching \emph{sufficient}: every FM run is
+formally INCONCLUSIVE at the extreme stratum because peak-tail agreement is
+not established at available event counts. It makes it the only generator
+that is currently \emph{eligible} for a downstream test --- and, as Study C
+shows, eligibility still carries no utility guarantee.
+
+\subsection{Why the other implementations failed}
+\label{subsec:disc-others}
+
+None of the three principal failures is a property of its model family;
+each was localised to a specific line-level defect, and two of the three
+attempted repairs made sampling worse (full diagnosis in supplementary
+Supplementary Section~S2). The conditional VAE samples from
+$\mathcal{N}(0,I)$ while training collapses the aggregate posterior to a
+narrow distribution (0/32 active dimensions), so a stronger latent path
+amplifies the train/sample mismatch. TimeGrad's autoregressive memory is
+unstable: a raw cumulative sum grows without bound across the 72-step
+rollout, while mean aggregation removes the growth and the signal with it.
+Diffusion-TS's repaired Fourier regulariser divides by
+$\sqrt{\bar\alpha_t} \approx 0.024$ at the terminal step, amplifying value
+and gradient ${\sim}41\times$ and driving the loss to NaN --- the same
+mechanism behind the three INCOMPATIBLE\_NAN\_OUTPUT checkpoints of Study
+B. The lesson is general: an objective that is algebraically correct can be
+numerically unusable at a schedule's endpoint, and checkpoint acceptance
+must test the sampling path, not just the loss (Study B does exactly this).
+
+\subsection{Why GRU and TCN respond differently}
+\label{subsec:disc-arch}
+
+The paired interaction test (Section~\ref{subsec:regional-interaction})
+bounds what may be claimed: 4 of 10 interactions survive correction, all in
+beneficial regions. We can state the comparison and bound the explanation,
+but we cannot prove the mechanism. The most plausible account is capacity
+allocation: the TCN's dilated receptive field integrates the full 96\,h
+history through stacked convolutions, and synthetic windows add
+high-frequency, storm-like variability that the filters can exploit as
+data-driven regularisation; the GRU's gating saturates on the same inputs,
+so extra samples shift the operating point rather than the effective
+receptive field. An alternative account is that the GRU is already closer
+to its achievable error floor on these splits, leaving less headroom. Both
+accounts predict the observed direction in beneficial regions;
+discriminating between them requires a receptive-field ablation and a
+learning-curve study that we did not run. They are hypotheses, not
+findings. The stronger-baseline audit adds a discipline the interaction
+analysis alone lacks: where a linear ridge beats the GRU anchor outright
+(Charleston, Section~\ref{subsec:stronger-baselines}), ``architecture
+response to augmentation'' is a statement about second-order differences
+on top of a suboptimal anchor.
+
+\subsection{Why some regions benefit and others do not}
+\label{subsec:disc-region}
+
+The five-region result is not a scatter around zero; it is structured, and
+the structure is statistically confirmed (zero cluster-block exceedances in
+$10^5$ draws; Section~\ref{subsec:regional-heterogeneity}). The physical
+reading of the extremes is straightforward but not established.
+Thames/North Sea, where all four augmentation cells harm
+($+3.44$ to $+4.31\%$), has the largest tidal range in the set
+($\pm 3.3$~m from FES2022) and surge accounts for only 20--30\% of total
+water-level variance; a generator fitted to that residual produces samples
+dominated by noise, and appending them adds variance without adding storm
+information. Thames also carries 24.7\% NaN gaps in its source series,
+which further weakens any generator fitted to it. Southeast Australia,
+where all four cells improve ($-1.29$ to $-3.02\%$), is microtidal with a
+short, clean residual record. A single cross-region correlation (tidal
+range versus effect, $N=5$) cannot separate tidal regime from storm
+climatology, series length or data quality, and we do not make that claim.
+The datum audit (Table~\ref{tab:datum-audit}) adds the boundary: the
+Thames residual's huge raw offset is a reference-frame artefact, so the
+regional reading rests on within-region contrasts, never on cross-region
+absolute levels.
+
+\subsection{Severity dependence and what it rules out}
+\label{subsec:disc-severity}
+
+Wherever a severity gradient exists, augmentation effects ---
+beneficial and harmful alike --- concentrate in low-to-moderate severity
+events and attenuate at high severity
+(Section~\ref{subsec:regional-severity}). This is the single most
+operationally relevant finding of the programme: generative augmentation,
+as implemented here, mostly informs the forecaster about the
+\emph{frequent} regime's structure rather than the \emph{rare} regime's
+dynamics. It sets a high burden of proof for tail-targeted generator
+variants --- the historical bounded tail-calibration study, preserved in
+the supplementary information, found that post-hoc calibration did not
+rescue the Thames harm --- and it cautions against reading bulk-distribution
+improvements as extreme-event value.
+
+\subsection{Fidelity, utility and the selection alternative}
+\label{subsec:disc-fidelity-utility}
+
+The programme's cleanest lesson is a disconnection between the two
+qualities the augmentation literature usually optimises, now quantified on
+both sides. On the fidelity side (Studies B and C): checkpoint acceptance
+is numerical, not scientific; event-level fidelity is inconclusive at 2024
+event counts; and across 60 matched rank associations the evaluated
+metrics are 27 times sign-inconsistent across regions, 27 times
+inconclusive, and 6 times weak and directionally mixed ($|\rho| \le
+0.18$). On the utility side (Study D): a validation-only selection rule
+recovers the best augmentation policy in 9 of 10 region--seed cells ---
+a stronger, more transferable statement than any fidelity ranking ---
+with one instructive failure (US Gulf ds42, selected policy worse than
+Real-only by ${\sim}0.017$~m on the retrospective test). What matters
+downstream is what the synthetic windows teach the forecaster about the
+regimes it errs on --- which the severity analysis locates in the
+low-to-moderate range, not the tail. The dissociation is not an argument
+for abandoning fidelity evaluation; it is an argument that fidelity
+evaluation \emph{alone} cannot drive augmentation policy.
+
+\subsection{What matched budgets and stronger baselines change}
+\label{subsec:disc-controls}
+
+Two design disciplines changed our own conclusions, and we expect they
+will change others'. \textbf{Budget matching} (Study D/E): the historical
+100\%-budget seed comparison overstated the Thames harm roughly
+five-to-eight-fold ($+0.059$~m withdrawn versus $+0.006$--$0.011$~m
+corrected); any augmentation comparison without an exact budget rule
+confounds content with quantity. \textbf{Stronger baselines}
+(Section~\ref{subsec:stronger-baselines}): the ridge-versus-GRU gap in
+Charleston ($+0.0227$~m, CI excluding zero) exceeds the FM augmentation
+benefit there, so in that region model-class choice dominates
+augmentation choice --- while the Thames reversal shows the learned
+forecaster earns its complexity exactly where the linear mapping fails.
+Neither simple baseline dominates everywhere, so the honest design is
+per-region, validation-driven selection over \emph{both} model class and
+augmentation strategy --- the protocol this paper ships.
+
+\subsection{What independent-event evaluation changes}
+\label{subsec:disc-events}
+
+Three things change relative to window-level evaluation, and all three
+move in the conservative direction. First, \textbf{effective sample size
+collapses}: 20--51 event units per regional test set, not thousands of
+windows, so standard errors are an order of magnitude larger than
+window-level analysis implies, and any design promising finer resolution
+needs more events, not more windows. Second, \textbf{multiplicity becomes
+binding}: each pre-specified family carries its own correction
+(Section~\ref{subsec:endpoints}), and no result is reported from an
+undeclared family. Third, \textbf{units are not storms}: the 180 regional
+event units are not 180 independent storms --- declustering is
+within-region and synoptic drivers can couple nearby regions --- so every
+$p$-value is a within-region paired statement, heterogeneity is tested on
+region-level estimates, and the storm-group CIs of Studies D and E are the
+sensitivity check where clustering is plausible.
+
+\subsection{Limitations}
+\label{subsec:limitations}
+
+\begin{itemize}
+    \item \textbf{Retrospective test.} The 2022--2024 test years partially
+    informed earlier exploratory waves (split design, threshold
+    conventions); every downstream claim is retrospective validation, not
+    untouched confirmatory inference. A genuinely confirmatory evaluation
+    would require data beyond 2024.
+    \item \textbf{Generator coverage.} Study E's seed robustness covers
+    one generator family (standard FM) in two contrasting regions; the
+    Southeast Australia benefit and the tail-aware arm are untested across
+    seeds. Two downstream seeds support a variance contrast, not a
+    variance estimate.
+    \item \textbf{Selection criterion divergence.} Selection optimises
+    validation all-window MAE while the headline endpoint is retrospective
+    event-span MAE; the near-oracle result is measured under that
+    divergence, and the Gulf failure shows it can mislead catastrophically
+    in a single cell.
+    \item \textbf{Extreme-stratum power.} Event-level fidelity strata
+    contain 2--3 events at 2024 counts: all event-level fidelity results
+    are inconclusive by design and never pooled into a tail claim.
+    \item \textbf{Datum semantics.} FES2022 is used uncalibrated; residual
+    mean offsets reach $+3.1$~m in Thames. Within-region contrasts are
+    unaffected; cross-region absolute levels are not comparable
+    (Table~\ref{tab:datum-audit}).
+    \item \textbf{Endpoint semantics.} EP-0 is a per-event-span mean
+    error, not a peak-forecasting error; peak windows are a minority of
+    event spans (6--29\%, region-dependent).
+    \item \textbf{Fidelity panel.} Study C evaluates one fifteen-metric
+    panel on one generator family's matched chain; a metric designed for
+    event-level tail reconstruction is untested.
+    \item \textbf{Thames data quality.} 24.7\% NaN gaps reduce its unit
+    count and weaken any generator fitted to it.
+    \item \textbf{Compute.} Most work is CPU-only (GPU0 prohibited; heavy
+    jobs strictly serial after a recorded systemd-oomd kill); the
+    five-region recompute used a single shared GPU. Conclusions are
+    correspondingly scoped.
+    \item \textbf{Physical priors.} The historical six-arm physics ablation
+    (supplementary) is bounded and negative; its priors are
+    physics-inspired statistical regularisations, not governing-equation
+    constraints, and claims of that kind require different machinery.
+\end{itemize}

@@ -1,0 +1,25 @@
+\contentsline {section}{\numberline {1}Historical audit evidence table}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Repository state}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Evidence table}{2}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Historical generator diagnosis and the early DDPM pilot}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}The sampler is not the problem}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Three defects, three outcomes}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Early DDPM pilot: a genuine but historical failure}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Noise schedule and training objective (historical pilot)}{5}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Seven families under one matched budget: the historical pilot benchmark}{5}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}Four generators under the historical fidelity gate}{6}{subsection.2.6}%
+\contentsline {section}{\numberline {3}Historical candidate zoo under the retired split}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Three defects in the earlier significance analysis}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Historical aggregates}{7}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Historical physics-prior studies}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Physics-guided Flow Matching (two regions, corrected run)}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Six-arm physics ablation}{9}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Bounded tail-calibration extension (historical, exploratory)}{11}{section.5}%
+\contentsline {section}{\numberline {6}Withdrawn claim: 100\%-budget seed robustness}{12}{section.6}%
+\contentsline {paragraph}{What was claimed.}{12}{section*.2}%
+\contentsline {paragraph}{Why it is withdrawn.}{12}{section*.3}%
+\contentsline {section}{\numberline {7}Endpoint conventions and census arithmetic}{12}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Endpoint convention divergence}{12}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Census arithmetic and the 707 defect}{12}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Known discrepancies retained}{13}{subsection.7.3}%
+\contentsline {section}{\numberline {8}Provenance and reproduction}{13}{section.8}%

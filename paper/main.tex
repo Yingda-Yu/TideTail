@@ -9,74 +9,73 @@
 \usepackage{natbib}
 \hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
 
-\title{\textbf{When Does Generative Augmentation Help Extreme Coastal
-Water-Level Forecasting?\\ Architecture Dependence, Physical Priors, and
-Independent-Event Validation}}
+\title{\textbf{Beyond Generative Fidelity: When Synthetic Data Helps
+Extreme-Event Forecasting in Scientific Machine Learning}\\[0.4em]
+\large Evidence from Five Coastal Regions}
 
 \author{Yingda Yu \and Tong Mengxue \and Rong Jia}
-\date{\today\\\textit{Preprint --- results consolidated; retrospective test split (see \S\ref{sec:discussion})}}
+\date{\today\\\textit{Preprint --- retrospective test split; see
+Section~\ref{sec:discussion} for scope and limitations}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Generative augmentation is widely proposed as the obvious remedy for the
-scarcity of extreme events in coastal water-level training data, yet published
-evaluations rarely control for event-level dependence, cross-architecture
-pairing or generator fidelity. We report a pre-specified, five-region
-evaluation programme (New York Bight, US Gulf Coast, Charleston, Southeast
-Australia, Thames/North Sea; 2015--2024) that asks \emph{when} conditional
-generative augmentation helps extreme non-tidal water-level forecasting under
-a frozen 96\,h$\rightarrow$72\,h contract, and what the answer depends on.
-The independent-event census is 679 union units (634 peak-over-threshold
-clusters, 73 tropical cyclones, 28 matched), not the 707 a naive sum yields;
-all inference is paired per event unit, never per sliding window. Under a
-fixed-budget fairness contract (ten epochs, zero hyperparameter search) we
-benchmark seven conditional generator configurations (including two Flow
-Matching variants), verify every checkpoint
-against its declared architecture, and find that generation quality spans
-reproduced dispersion to numerical collapse: Flow Matching reproduces the
-target dispersion (scale ratio near unity), while several families fail
- outright, and the failures are traceable to implementation defects
-(terminal-step amplification, posterior collapse, unstable autoregressive
-memory) rather than to model families. Fidelity, however, does not translate
-into forecasting utility. In the primary analysis (20 pre-specified
-augmentation-versus-baseline comparisons, Bonferroni $\alpha=0.0025$,
-retrospective 2022--2024 test), 12 comparisons survive, splitting exactly 6
-beneficial / 6 harmful: all four augmentation cells improve in Southeast
-Australia ($-1.29$ to $-3.02\%$), all four harm in Thames/North Sea
-($+3.44$ to $+4.31\%$), TCN cells benefit on the US Gulf Coast, TCN cells are
-harmed in Charleston, and New York Bight is null-to-mixed. A paired
-TCN-versus-GRU interaction test shows the popular ``TCN responds more''
-pattern is region-dependent: only 4 of 10 comparisons survive correction, all
-in beneficial regions, and a regional-heterogeneity test confirms region
-identity moderates the effect (rejected under a cluster-block bootstrap
-with zero exceedances in $10^5$ null draws), with
-effects attenuating at high event severity. A six-arm physical-prior ablation
-(20 contrasts) yields only three surviving contrasts --- all Charleston GRU
-cells, all indicating \emph{increased} error --- and we explicitly
-distinguish ERA5 meteorological conditioning and physics-inspired statistical
-regularisation from governing-equation constraints, which our method does not
-implement. The results reframe generative augmentation for coastal forecasting
-as a region- and architecture-dependent intervention whose benefits are
-moderated by event severity. The evaluated fidelity metrics did not
-reliably establish whether augmentation would improve downstream
-forecasting.
+Generative augmentation is the standard response to the scarcity of extreme
+events in scientific training data, yet its evaluations are frequently built
+on three unexamined assumptions: that sliding windows are independent
+samples, that distributional fidelity of the generator predicts downstream
+value, and that a single-seed, single-region result generalises. We report a
+five-region, event-resolved evaluation programme (New York Bight, US Gulf
+Coast, Charleston, Southeast Australia, Thames/North Sea; 2015--2024) that
+tests these assumptions for the 96\,h$\rightarrow$72\,h prediction of the
+non-tidal coastal water-level residual, organised as five studies with
+declared evidence status. \textbf{Study A} (expanded retrospective
+evaluation): across 180 regional event units and 20 pre-specified
+augmentation contrasts, 12 survive Bonferroni correction --- exactly six
+improvements and six harms --- with regional heterogeneity confirmed by a
+cluster-block bootstrap (zero exceedances in $10^5$ null draws) and effects
+attenuating at high event severity. \textbf{Study B} (corrected generator
+fidelity): of 70 frozen generative checkpoints spanning seven
+configurations, 67 reconstruct faithfully and three carry invalid numerical
+state; event-level fidelity remains inconclusive at 2024 event counts, and
+checkpoint acceptance is not fidelity acceptance. \textbf{Study C} (matched
+fidelity--utility matrix): across 120 matched generator/downstream pairs and
+60 evaluated associations, evaluated fidelity metrics do not reliably
+establish downstream utility (27 sign-inconsistent, 27 inconclusive, 6 weak
+and directionally mixed). \textbf{Study D} (matched augmentation and
+utility-aware selection): under an exactly matched 25\% augmentation budget
+across five strategies, per-region selection by 2021 validation error alone
+is near-oracle in 9 of 10 region--seed cells (regret $\le 0.0024$~m) ---
+with one instructive failure (US Gulf Coast, selected policy worse than
+Real-only by ${\sim}0.017$~m on the retrospective test) --- and stronger
+simple baselines bound the practical meaning of the gains: a multi-output
+linear ridge beats the learned real-only GRU anchor in Charleston while the
+reverse holds in Thames/North Sea. \textbf{Study E} (corrected seed
+robustness): with the augmentation-budget defect repaired, the Flow Matching
+benefit in Charleston is direction-robust across generator seeds (10/10
+cells), the Thames/North Sea harm is direction-robust and stable in
+magnitude, and downstream-initialisation variance dominates generator-seed
+variance where the effect is beneficial. The methodological contribution is
+an event-aware, budget-matched, validation-driven evaluation and selection
+framework for augmentation decisions --- not a new generative architecture.
+We state which conclusions are retrospective, which remain hypotheses, and
+why distributional fidelity alone is an insufficient criterion for
+augmentation policy in scientific machine learning.
 \end{abstract}
 
 \input{sections/1-introduction}
 \input{sections/2-related-work}
 \input{sections/3-protocol}
 \input{sections/4-method}
-\input{sections/5-experiments}
-\input{sections/6-results}
-\input{sections/7-discussion}
-\input{sections/8-conclusion}
+\input{sections/5-fidelity}
+\input{sections/6-regional-effects}
+\input{sections/7-matched-controls}
+\input{sections/8-selection-seed}
+\input{sections/9-discussion}
+\input{sections/10-conclusion}
 
 \bibliographystyle{plainnat}
 \bibliography{references}
-
-\appendix
-\input{sections/a-audit}
 
 \end{document}
