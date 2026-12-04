@@ -106,9 +106,10 @@ eligible-window origins lie within 48\,h: 13 storm groups in Charleston,
 8 in Thames) alongside the per-unit bootstrap CI. The 48\,h rule is the
 artifact-declared convention and merges only near-simultaneous units ---
 more conservative than per-unit inference, though less aggressive than
-Study A's 168\,h cluster audit; conclusions are checked against both
-granularities because the storm-group and unit CIs agree to
-$<0.0005$~m in every cell (a wider 168\,h grouping would leave too few
+Study A's 168\,h cluster audit; the two CI families agree to
+$\le 0.0012$~m in every cell and exclude zero in the same cells, so the
+direction-robustness conclusion is granularity-insensitive (a wider
+168\,h grouping would leave too few
 groups to bootstrap: 13 and 8 units total in the two regions).
 
 \paragraph{Result 1: direction robustness.} Both regional effects are
@@ -118,13 +119,16 @@ downstream seeds} (Figure~\ref{fig:seed-robustness}):
     \item \textbf{Charleston: 8/8 cells negative.} The six new cells give
     deltas $-0.0063$ to $-0.0228$~m, five of six with unit-bootstrap CIs
     excluding zero (and the two imported seed-42 cells negative as well);
-    the storm-group CIs agree with the unit CIs to $<0.0005$~m, so the
-    benefit is not an artefact of same-storm clustering.
+    the storm-group CIs track the unit CIs closely (max disagreement
+    $0.0012$~m), so the benefit is not an artefact of same-storm
+    clustering.
     \item \textbf{Thames: 8/8 cells positive.} The six new cells give
-    $+0.0064$ to $+0.0113$~m, \emph{all six} with CIs excluding zero; the
-    storm-group CIs again agree with the unit CIs to $<0.0005$~m. The harm
-    is small under the matched budget but completely stable in direction
-    and magnitude.
+    $+0.0064$ to $+0.0113$~m, five of six with unit-bootstrap CIs excluding
+    zero (GS3/ds42 crosses zero, CI $[-0.0016, +0.0158]$; the two imported
+    seed-42 cells are positive as well); the
+    storm-group CIs track the unit CIs closely (max disagreement
+    $0.0006$~m). The harm is small under the matched budget but stable in
+    direction across every cell.
 \end{itemize}
 
 \paragraph{Result 2: variance decomposition.} Where the effect is
@@ -150,9 +154,10 @@ seed (light/dark offsets), Charleston (left) and Thames (right). Grey
 squares mark the seed-42 reference imported from Study D; circles mark the
 newly trained seeds GS2/3/5. Each cell shows the unit-bootstrap 95\% CI
 (coloured) and the storm-group cluster-block CI (grey); the two agree to
-$<0.0005$~m in every cell. Panel annotations give the generator-seed versus
-downstream-initialisation variance decomposition. Both effects are
-direction-robust across all four generator seeds.}
+$\le 0.0012$~m in every cell and exclude zero in the same cells. Panel
+annotations give the generator-seed versus downstream-initialisation
+variance decomposition. Both effects are direction-robust across all four
+generator seeds.}
 \label{fig:seed-robustness}
 \end{figure}
 
