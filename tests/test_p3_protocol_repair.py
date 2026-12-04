@@ -248,7 +248,9 @@ def test_scale_metrics_separate_diagnostics():
     m = p3.scale_metrics(synth, real, q95_pos=2.0)
     assert m["std_ratio_gen_over_real"] == pytest.approx(2.0, rel=1e-6)
     assert m["mean_bias_m"] == pytest.approx(0.5, rel=1e-2)
-    assert m["peak_mean_ratio"] == pytest.approx(2.0, rel=1e-6)
+    # peak ratio absorbs the additive bias: (2*peak + 0.5)/peak
+    assert m["peak_mean_ratio"] == pytest.approx(
+        2.0 + 0.5 / real.max(axis=1).mean(), rel=1e-6)
     assert m["tail_exceed_ratio_gen_over_real"] > 1.0
     # a near-1.0 peak ratio with a 2x std must be distinguishable
     synth2 = rng.normal(size=(2000, 72))
