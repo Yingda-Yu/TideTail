@@ -140,10 +140,12 @@ def generate_synth_chunked(region: str, tr_h: np.ndarray,
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--regions", nargs="+", default=REGIONS)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available()
                     else "cpu")
     ap.add_argument("--gen-seeds", type=int, nargs="+", default=[42])
     args = ap.parse_args()
+    regions = args.regions
     device = args.device
     print(f"device={device}")
 
@@ -151,7 +153,7 @@ def main() -> None:
         "evaluation": "P2.2 matched augmentation controls (25% budget) + "
                       "P2.3 utility-aware selection (2021-only frozen "
                       "selection, oracle regret diagnostic)",
-        "regions": REGIONS, "strategies": STRATEGIES,
+        "regions": regions, "strategies": STRATEGIES,
         "downstream": {"model": "GRUForecaster", "protocol": "F1",
                        "target_steps": TARGET_STEPS,
                        "batch_size": BATCH_SIZE, "lr": LR,
@@ -167,8 +169,15 @@ def main() -> None:
                                   "no hyper-parameter search",
         "regions_out": {},
     }
+    # merge with any previously completed regions (JSON is written at end)
+    if OUT_JSON.exists():
+        prev = json.loads(OUT_JSON.read_text())
+        merged = {k: v for k, v in prev.items() if k != "regions_out"}
+        merged["regions_out"] = dict(prev.get("regions_out", {}))
+        payload = merged
+        payload["regions"] = sorted(set(prev.get("regions", []) + regions))
     csv_rows = []
-    for region in REGIONS:
+    for region in regions:
         t0 = time.time()
         data = ra3.load_region(region)
         tr_h, tr_t = data["train_hist_res"], data["train_tgt_res"]
