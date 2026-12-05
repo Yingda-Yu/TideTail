@@ -1,4 +1,4 @@
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
@@ -97,6 +97,11 @@ Each claim maps to its artifact. All result artifacts live in
   \item \textbf{Corrected seed robustness.}
   \texttt{p3\_seed\_robustness\_25pct\_corrected.json} (main text Study E):
   four generator seeds, unit and storm-group CIs, variance decomposition.
+  \item \textbf{Storm-grouping sensitivity.}
+  \texttt{p3\_storm\_group\_sensitivity.json} (main text Studies D/E
+  inference caveat): merged-group counts at 48/168/336\,h and cluster-block
+  CIs at the coarser granularities, recomputed from the frozen per-event
+  differences only.
   \item \textbf{Withdrawn 100\%-budget comparison.}
   \texttt{p3\_seed\_robustness\_100pct\_historical.json} (this supplement,
   Section~\ref{sec:si-p3-withdrawal}).

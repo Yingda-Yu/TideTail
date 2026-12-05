@@ -203,7 +203,13 @@ Monte Carlo with resolution floor $(b+1)/(n_{\text{boot}}+1)$), paired
 bootstrap 95\% CIs resampling \emph{units} (never windows), and storm-group
 cluster-block CIs (single-linkage union of units whose eligible-window
 origins lie within 48\,h) wherever same-storm clustering is plausible
-(Studies D and E). The five multiple-testing families are declared before
+(Studies D and E); a sensitivity audit
+(\texttt{p3\_storm\_group\_sensitivity.json}) showed that at 48\,h and
+168\,h this rule merges no eligible units in the Study D/E regions (so
+there the cluster CI coincides with the per-unit bootstrap) and only a
+336\,h rule produces actual merging, at which granularity cluster-level
+inference is direction-only (Thames falls to 5 clusters). The five
+multiple-testing families are declared before
 their tests and never pooled:
 \begin{enumerate}
     \item \textbf{Primary augmentation family} (Study A): 20

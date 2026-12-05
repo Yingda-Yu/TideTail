@@ -19,6 +19,21 @@ adversarial peer review → P7 final acceptance.
 
 ## Manuscript numerical verification (P7)
 
+> **P2 addendum (2026-12-05, count correction).** The original P7 record
+> stated "72 spot-checks" while the listed category counts below sum to
+> 86. The P7 verification ran as an ad-hoc inline script whose executed
+> assertion count was never persisted, so the true number could not be
+> reconstructed from the transcript; the count was a transcription error
+> and is not silently rewritten here. The verification has been replaced
+> by a permanent, traceable script — `scripts/verify_manuscript_numbers.py`
+> — which executes **116 assertions** (families: A=15, B=2, C=5,
+> census=2, D=20, datum=10, E=13, E-sensitivity=8, FM-gate=9,
+> manuscript-consistency=20, stronger-baselines=12) and is wired into the
+> test suite via `tests/test_manuscript_consistency.py`. All 116 pass at
+> the final pre-submission revision. The original category table is
+> preserved below for traceability; its per-family contents are superseded
+> by the script's family structure.
+
 72 spot-checks of every headline number in the manuscript against the
 immutable artifacts, all passing:
 
@@ -78,7 +93,9 @@ revision; both PDFs compile cleanly and pass page-level inspection; all
 figures trace to scripts and artifacts; GPU0 unused; heavy jobs serial.
 
 **B. Scientific integrity acceptance — PASS.** Every manuscript number
-traces to an immutable artifact (72-check verification above); the two
+traces to an immutable artifact (116-check persisted verification above;
+supersedes the original P7 "72-check" transcription, see the P2 addendum);
+the two
 P7-caught manuscript errors were over-claims in prose, not artifact
 discrepancies, and were fixed. Withdrawals are recorded, not deleted
 (historical 100%-budget claim, E26 pre-fix runs, 707 census, Charleston

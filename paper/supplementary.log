@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.6.15)  4 DEC 2026 20:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.6.15)  5 DEC 2026 15:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -8,8 +8,8 @@ LaTeX2e <2021-11-15> patch level 1
 L3 programming layer <2022-01-21>
 (/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2021/10/04 v1.4n Standard LaTeX document class
-(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo
-File: size11.clo 2021/10/04 v1.4n Standard LaTeX file (size option)
+(/usr/share/texlive/texmf-dist/tex/latex/base/size12.clo
+File: size12.clo 2021/10/04 v1.4n Standard LaTeX file (size option)
 )
 \c@part=\count185
 \c@section=\count186
@@ -364,12 +364,12 @@ LaTeX Font Info:    ... okay on input line 21.
 * \topmargin=-37.0pt
 * \headheight=12.0pt
 * \headsep=25.0pt
-* \topskip=11.0pt
+* \topskip=12.0pt
 * \footskip=30.0pt
-* \marginparwidth=59.0pt
+* \marginparwidth=44.0pt
 * \marginparsep=10.0pt
 * \columnsep=10.0pt
-* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
 * \hoffset=0.0pt
 * \voffset=0.0pt
 * \mag=1000
@@ -425,11 +425,11 @@ LaTeX Font Warning: Font shape `OT1/cmtt/b/scit' undefined
 LaTeX Font Warning: Font shape `OT1/cmtt/b/sc' undefined
 (Font)              using `OT1/cmtt/b/n' instead on input line 21.
 
-LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <10.95> not available
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <12> not available
 (Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 21.
-LaTeX Font Info:    Font shape `OT1/cmtt/bx/it' in size <10.95> not available
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/it' in size <12> not available
 (Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 21.
-LaTeX Font Info:    Font shape `OT1/cmtt/bx/sl' in size <10.95> not available
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/sl' in size <12> not available
 (Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 21.
 
 LaTeX Font Warning: Font shape `OT1/cmtt/bx/scsl' undefined
@@ -511,9 +511,9 @@ LaTeX Font Warning: Font shape `OT1/cmtt/l/scit' undefined
 LaTeX Font Warning: Font shape `OT1/cmtt/l/sc' undefined
 (Font)              using `OT1/cmtt/l/n' instead on input line 21.
 
-LaTeX Font Info:    Font shape `OT1/cmtt/m/ui' in size <10.95> not available
+LaTeX Font Info:    Font shape `OT1/cmtt/m/ui' in size <12> not available
 (Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 21.
-LaTeX Font Info:    Font shape `OT1/cmtt/bx/ui' in size <10.95> not available
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/ui' in size <12> not available
 (Font)              Font shape `OT1/cmtt/m/it' tried instead on input line 21.
 
 LaTeX Font Warning: Font shape `OT1/cmtt/m/In' undefined
@@ -559,97 +559,114 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 23.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) (./supplementary.toc)
+) (./supplementary.toc [1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}])
 \tf@toc=\write4
 \openout4 = `supplementary.toc'.
 
- [1
-
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-Overfull \hbox (21.84386pt too wide) in paragraph at lines 57--60
-[]\OT1/cmr/bx/n/10.95 Zero ro-bust aug-men-ta-tion sur-vivors (his-tor-i-cal zo
-o). \OT1/cmtt/l/it/10.95 paired[]-sig-nif-i-cance[]-wave27.json\OT1/cmr/m/n/10.
-95 ;
+ [2]
+Overfull \hbox (14.93504pt too wide) in paragraph at lines 82--87
+[]\OT1/cmr/bx/n/12 Corrected fi-delity on frozen check-points. \OT1/cmtt/l/it/1
+2 p1[]-gen-er-a-tor[]-fi-delity[]-cor-rected.json
  []
 
 
-Overfull \hbox (20.76556pt too wide) in paragraph at lines 75--82
-[]\OT1/cmr/bx/n/10.95 Stratified 70-cell bench-mark and check-point in-tegrity.
- \OT1/cmtt/l/it/10.95 wave30[]-gen-er-a-tor[]-fi-delity.json
- []
-
-[2]
-Overfull \hbox (61.36157pt too wide) in paragraph at lines 94--97
-[]\OT1/cmr/bx/n/10.95 Stronger base-lines. \OT1/cmtt/l/it/10.95 p2[]-stronger[]
--base-lines.json \OT1/cmr/m/n/10.95 (main text, Sec-tion 7): per-sis-tence/ridg
-e/LightGBM
+Overfull \hbox (4.95667pt too wide) in paragraph at lines 111--117
+\OT1/cmtt/l/it/12 ex-panded[]-five[]-re-gion.json \OT1/cmr/m/n/12 (+ []\OT1/cmt
+t/l/it/12 -event[]-met-rics.csv\OT1/cmr/m/n/12 ), \OT1/cmtt/l/it/12 wave30[]-ar
+-chi-tec-ture[]-in-ter-
  []
 
 
-Overfull \hbox (8.00981pt too wide) in paragraph at lines 97--100
-[]\OT1/cmr/bx/n/10.95 Corrected seed ro-bust-ness. \OT1/cmtt/l/it/10.95 p3[]-se
-ed[]-ro-bust-ness[]-25pct[]-cor-rected.json \OT1/cmr/m/n/10.95 (main text Study
-
+Overfull \hbox (2.24193pt too wide) in paragraph at lines 111--117
+\OT1/cmr/m/n/12 block boot-strap mech-a-nism re-analysis); statistical-audit di
+s-clo-sure in the project repos-
  []
 
-
-Overfull \hbox (18.22958pt too wide) in paragraph at lines 106--112
-\OT1/cmtt/l/it/10.95 panded[]-five[]-re-gion.json \OT1/cmr/m/n/10.95 (+ []\OT1/
-cmtt/l/it/10.95 -event[]-met-rics.csv\OT1/cmr/m/n/10.95 ), \OT1/cmtt/l/it/10.95
- wave30[]-ar-chi-tec-ture[]-in-ter-ac-tion.json
- []
-
-[3]
-<figures/W27_recovery.pdf, id=146, 386.36221pt x 199.26997pt>
+[3] [4]
+<figures/W27_recovery.pdf, id=150, 386.36221pt x 199.26997pt>
 File: figures/W27_recovery.pdf Graphic file (type pdf)
 <use figures/W27_recovery.pdf>
-Package pdftex.def Info: figures/W27_recovery.pdf  used on input line 170.
+Package pdftex.def Info: figures/W27_recovery.pdf  used on input line 175.
 (pdftex.def)             Requested size: 366.40834pt x 188.98611pt.
- [4 <./figures/W27_recovery.pdf>] [5]
-<figures/W27_fidelity_gate.pdf, id=220, 456.83511pt x 188.56097pt>
+
+Overfull \hbox (17.71938pt too wide) in paragraph at lines 206--217
+\OT1/cmr/m/n/12 training \OT1/cmr/m/it/12 unit Gaus-sian ep-silon \OT1/cmr/m/n/
+12 at each timestep with $\OMS/cmsy/m/n/12 L \OT1/cmr/m/n/12 = \U/msb/m/n/12 E 
+\OMS/cmsy/m/n/12 k\OML/cmm/m/it/12 ^^O \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 ^^
+O[]\OT1/cmr/m/n/12 ([]\OML/cmm/m/it/12 x[] \OT1/cmr/m/n/12 + []\OML/cmm/m/it/12
+ ^^O; t; []\OT1/cmr/m/n/12 )\OMS/cmsy/m/n/12 k[]$
+ []
+
+[5 <./figures/W27_recovery.pdf>]
+Overfull \hbox (1.56522pt too wide) in paragraph at lines 220--228
+\OT1/cmr/m/n/12 A seven-configuration bench-mark (stan-dard FM, tail-aware FM, 
+con-di-tional VAE, TimeGrad,
+ []
+
+[6]
+<figures/W27_fidelity_gate.pdf, id=222, 456.83511pt x 188.56097pt>
 File: figures/W27_fidelity_gate.pdf Graphic file (type pdf)
 <use figures/W27_fidelity_gate.pdf>
-Package pdftex.def Info: figures/W27_fidelity_gate.pdf  used on input line 274.
+Package pdftex.def Info: figures/W27_fidelity_gate.pdf  used on input line 279.
 
 (pdftex.def)             Requested size: 385.20255pt x 159.00009pt.
- [6 <./figures/W27_fidelity_gate.pdf>]
-<figures/W27_architecture_region.pdf, id=278, 433.37846pt x 218.64859pt>
+ [7 <./figures/W27_fidelity_gate.pdf>]
+<figures/W27_architecture_region.pdf, id=283, 433.37846pt x 218.64859pt>
 File: figures/W27_architecture_region.pdf Graphic file (type pdf)
 <use figures/W27_architecture_region.pdf>
 Package pdftex.def Info: figures/W27_architecture_region.pdf  used on input lin
-e 351.
+e 356.
 (pdftex.def)             Requested size: 446.26582pt x 225.15051pt.
-<figures/W27_baseline_seed.pdf, id=279, 413.46564pt x 201.20142pt>
+<figures/W27_baseline_seed.pdf, id=284, 413.46564pt x 201.20142pt>
 File: figures/W27_baseline_seed.pdf Graphic file (type pdf)
 <use figures/W27_baseline_seed.pdf>
-Package pdftex.def Info: figures/W27_baseline_seed.pdf  used on input line 361.
+Package pdftex.def Info: figures/W27_baseline_seed.pdf  used on input line 366.
 
 (pdftex.def)             Requested size: 422.77664pt x 205.74463pt.
-<figures/W32_representative_extremes.pdf, id=280, 965.69536pt x 368.00046pt>
+<figures/W32_representative_extremes.pdf, id=285, 965.69536pt x 368.00046pt>
 File: figures/W32_representative_extremes.pdf Graphic file (type pdf)
 <use figures/W32_representative_extremes.pdf>
 Package pdftex.def Info: figures/W32_representative_extremes.pdf  used on input
- line 378.
+ line 383.
 (pdftex.def)             Requested size: 446.26582pt x 170.05716pt.
-
-[7] [8 <./figures/W27_architecture_region.pdf> <./figures/W27_baseline_seed.pdf
->] [9 <./figures/W32_representative_extremes.pdf>]
-Overfull \hbox (20.33029pt too wide) in paragraph at lines 455--479
+ [8] [9 <./figures/W27_architecture_region.pdf> <./figures/W27_baseline_seed.pd
+f>] [10 <./figures/W32_representative_extremes.pdf>]
+Overfull \hbox (59.14532pt too wide) in paragraph at lines 460--484
  [][] 
  []
 
-[10]
-<figures/W32_tail_calibration.pdf, id=490, 756.6801pt x 243.56306pt>
+
+Overfull \hbox (53.94269pt too wide) in paragraph at lines 504--504
+[]\OT1/cmr/bx/n/17.28 Bounded tail-calibration ex-ten-sion (his-tor-i-cal, ex-p
+loratory) 
+ []
+
+[11]
+<figures/W32_tail_calibration.pdf, id=489, 756.6801pt x 243.56306pt>
 File: figures/W32_tail_calibration.pdf Graphic file (type pdf)
 <use figures/W32_tail_calibration.pdf>
 Package pdftex.def Info: figures/W32_tail_calibration.pdf  used on input line 5
-19.
+24.
 (pdftex.def)             Requested size: 469.75502pt x 151.20822pt.
- [11 <./figures/W32_tail_calibration.pdf>] [12] (./supplementary.bbl
+ [12 <./figures/W32_tail_calibration.pdf>]
+Overfull \hbox (15.26152pt too wide) in paragraph at lines 605--609
+\OT1/cmr/m/n/12 Threshold-event met-rics (pre-ci-sion/recall/FPR/FAR) are aux-i
+l-iary; FPR fol-lows FP/(FP+TN),
+ []
+
+
+Overfull \hbox (15.91508pt too wide) in paragraph at lines 605--609
+\OT1/cmr/m/n/12 not FP/(TP+FP) (the lat-ter is FAR). All thresh-old de-nom-i-na
+-tors are ex-plicit (zero-denominator
+ []
+
+[13] [14] (./supplementary.bbl
 
 Package natbib Warning: Empty `thebibliography' environment on input line 8.
 
-) [13] (./supplementary.aux)
+) [15] (./supplementary.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -657,39 +674,35 @@ Package rerunfilecheck Info: File `supplementary.out' has not changed.
 (rerunfilecheck)             Checksum: 65EE2E8D16D01F7FF5B13ABA4FBAFEF0;6021.
  ) 
 Here is how much of TeX's memory you used:
- 10650 strings out of 479654
- 164338 string characters out of 5883416
- 468448 words of memory out of 5000000
- 28530 multiletter control sequences out of 15000+600000
- 483967 words of font info for 85 fonts, out of 8000000 for 9000
+ 10645 strings out of 479654
+ 164266 string characters out of 5883416
+ 468449 words of memory out of 5000000
+ 28529 multiletter control sequences out of 15000+600000
+ 483966 words of font info for 85 fonts, out of 8000000 for 9000
  309 hyphenation exceptions out of 8191
- 60i,12n,63p,606b,417s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,12n,63p,607b,471s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texli
-ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/tex
-mf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texlive/texmf-dist/fon
-ts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/typ
-e1/public/amsfonts/cm/cmitt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
-blic/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmitt10.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
 msfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
-/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
-10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb>
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/sh
-are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texl
-ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texm
-f-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist
-/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
-ublic/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
-msfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
-mti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.p
-fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pf
-b></usr/share/texmf/fonts/type1/public/cm-super/sfrm1095.pfb>
-Output written on supplementary.pdf (13 pages, 422055 bytes).
+/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
+12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/cm-
+super/sfrm1200.pfb>
+Output written on supplementary.pdf (15 pages, 350977 bytes).
 PDF statistics:
- 679 PDF objects out of 1000 (max. 8388607)
- 300 compressed objects within 3 object streams
- 59 named destinations out of 1000 (max. 500000)
+ 663 PDF objects out of 1000 (max. 8388607)
+ 292 compressed objects within 3 object streams
+ 61 named destinations out of 1000 (max. 500000)
  215 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -26,13 +26,14 @@ Flow Matching arm (S3fm25) draws from the frozen seed-42 generator of the
 A3 lineage --- the P2 generator-seed audit showed that only generator
 seed 42 was ever consumed downstream --- so within Study D the FM arm is
 single-generator-seed, and seed-level claims are deferred to Study E. The strategies (Section~\ref{subsec:strategies})
-are: S0 real-only; S1u25 balanced extreme oversampling; S1e25
+are: S0 real-only; S1u25 uniform random duplication (25\% extra windows
+drawn uniformly with replacement); S1e25
 extreme-only oversampling; S2n25 history-noise perturbation; S3fm25
 Flow Matching synthetic append. Every augmented strategy adds \emph{exactly
 25\% extra training windows} --- the budget rule removes training-set size
 as a confound, so the S3 versus (S1, S2) comparison isolates synthetic
 \emph{content} from \emph{quantity}, and the oversampling controls test
-whether ``more extreme emphasis'' alone reproduces the FM effect.
+whether re-sampling of real windows alone reproduces the FM effect.
 
 \subsection{Matched controls: what the budget-matched comparison shows}
 \label{subsec:matched-results}
@@ -45,7 +46,8 @@ matter.
 \begin{itemize}
     \item \textbf{Non-generative controls do not reproduce the FM effect.}
     In Charleston --- where Study A found the FM benefit --- the matched
-    oversampling and noise controls are harmful or null (e.g.\ ds42:
+    duplication, oversampling and noise controls are harmful or null
+    (e.g.\ ds42:
     S1u25 $0.1082$~m and S1e25 $0.1062$~m versus S0 $0.1038$~m, while
     S3fm25 $0.0900$~m). In Southeast Australia the extreme-only control
     helps (ds42: S1e25 $0.0567$~m versus S0 $0.0594$~m), showing that part
@@ -57,9 +59,12 @@ matter.
     (ds42: $0.2069$~m versus S0 $0.1976$~m; ds99: $0.2057$~m versus
     $0.1977$~m), confirming that the Study A harm is a content effect, not
     a budget artefact.
-    \item \textbf{History-noise is a clean null-to-mild control.} S2n25 is
-    never the best strategy on test in any region--seed cell and never the
-    worst, bounding the contribution of mere data perturbation.
+    \item \textbf{History-noise is a near-clean null-to-mild control.} S2n25
+    is never the best strategy on test in any region--seed cell, bounding
+    the contribution of mere data perturbation; it is, however, the worst
+    of the five strategies in one cell (Southeast Australia ds42:
+    $0.0624$~m versus S0 $0.0594$~m), so a ``never worst'' statement would
+    be false.
 \end{itemize}
 
 \begin{table}[htbp]
@@ -129,14 +134,12 @@ model outperforms the network that all augmentation arms are asked to
 improve. In Thames the ordering reverses and is equally unambiguous: the
 GRU beats the ridge by $0.0259$~m, CI $[-0.039, -0.011]$, LOEO range
 $[-0.032, -0.023]$. Persistence is far worse everywhere, so both learned
-anchors clear the trivial floor. Augmentation is deliberately not defined
-for the ridge: the augmentation arms act by changing the \emph{training
-distribution of a stochastic optimisation pipeline}, whereas appending
-rows to a ridge fit at fixed regularisation merely moves along its closed
-form --- there is no mechanism by which synthetic-window \emph{content}
-could express an effect comparable to the stochastic arms. The ridge
-therefore serves as a fixed reference for anchor quality, not as an
-augmentation target.
+anchors clear the trivial floor. The ridge serves as a fixed reference for
+anchor quality only: no augmentation arm is defined for it, and whether
+appending synthetic observations to a ridge fit would help or harm was not
+evaluated in this study --- appending rows changes the normal-equation
+matrices and therefore the fitted predictor, so the question is open, and
+we do not speculate about its answer.
 
 Two conclusions follow, and both qualify Study A. First, the practical
 meaning of an augmentation gain depends on the anchor's strength: the

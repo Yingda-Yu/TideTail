@@ -102,15 +102,26 @@ cells per region, six of them newly trained. All generator scale metrics
 are reported per seed (e.g.\ Charleston seed 2: std ratio 1.13, peak $q95$
 ratio 1.09); they are diagnostics, not acceptance criteria. Inference adds
 a storm-group cluster-block CI (single-linkage union of units whose
-eligible-window origins lie within 48\,h: 13 storm groups in Charleston,
-8 in Thames) alongside the per-unit bootstrap CI. The 48\,h rule is the
-artifact-declared convention and merges only near-simultaneous units ---
-more conservative than per-unit inference, though less aggressive than
-Study A's 168\,h cluster audit; the two CI families agree to
-$\le 0.0012$~m in every cell and exclude zero in the same cells, so the
-direction-robustness conclusion is granularity-insensitive (a wider
-168\,h grouping would leave too few
-groups to bootstrap: 13 and 8 units total in the two regions).
+eligible-window origins lie within 48\,h) alongside the per-unit
+bootstrap CI. A grouping-level caveat must be stated: at 48\,h the rule
+merges \emph{no} units (group counts equal the eligible unit counts, 13
+in Charleston and 8 in Thames), so the 48\,h cluster CI is a re-run of
+the per-unit bootstrap under a different RNG stream --- agreeing to
+$\le 0.0012$~m (Charleston) and $\le 0.0006$~m (Thames) is exactly what
+identity of the clustering implies, and the agreement cannot be cited as
+independent cluster-robustness evidence. A post-hoc sensitivity check on
+the same frozen per-event differences
+(\texttt{p3\_storm\_group\_sensitivity.json}) shows that a 168\,h rule
+also merges nothing, and only the 336\,h rule produces actual merging
+(9 groups in Charleston, 5 in Thames). At 336\,h all eight cells keep
+their sign in both regions (direction-robustness is grouping-level
+stable), the Charleston CI-exclusion count drops to 4/6 new cells (both
+GS5 cells cross zero) and the Thames count stays 5/6, with Thames
+operating at the five-group floor --- too few clusters to support
+confident cluster-level inference. We therefore report the per-unit CI
+as primary, mark the cluster-level sensitivity as direction-only, and
+make no cluster-robustness claim at a grouping level that was not
+actually merged.
 
 \paragraph{Result 1: direction robustness.} Both regional effects are
 \textbf{direction-robust across all four generator seeds and both
@@ -119,16 +130,17 @@ downstream seeds} (Figure~\ref{fig:seed-robustness}):
     \item \textbf{Charleston: 8/8 cells negative.} The six new cells give
     deltas $-0.0063$ to $-0.0228$~m, five of six with unit-bootstrap CIs
     excluding zero (and the two imported seed-42 cells negative as well);
-    the storm-group CIs track the unit CIs closely (max disagreement
-    $0.0012$~m), so the benefit is not an artefact of same-storm
-    clustering.
+    at the 336\,h grouping (9 clusters, the only granularity that merges
+    units) 4/6 new cells remain CI-excluding-zero and every cell keeps its
+    sign.
     \item \textbf{Thames: 8/8 cells positive.} The six new cells give
     $+0.0064$ to $+0.0113$~m, five of six with unit-bootstrap CIs excluding
     zero (GS3/ds42 crosses zero, CI $[-0.0016, +0.0158]$; the two imported
-    seed-42 cells are positive as well); the
-    storm-group CIs track the unit CIs closely (max disagreement
-    $0.0006$~m). The harm is small under the matched budget but stable in
-    direction across every cell.
+    seed-42 cells are positive as well); at the 336\,h grouping (5
+    clusters, at the estimability floor) 5/6 new cells still exclude zero
+    and every cell keeps its sign, but cluster-level inference at this
+    granularity is marked inconclusive. The harm is small under the
+    matched budget but stable in direction across every cell.
 \end{itemize}
 
 \paragraph{Result 2: variance decomposition.} Where the effect is
@@ -153,11 +165,12 @@ the sign is not a seed artefact and will not be re-tuned away.
 seed (light/dark offsets), Charleston (left) and Thames (right). Grey
 squares mark the seed-42 reference imported from Study D; circles mark the
 newly trained seeds GS2/3/5. Each cell shows the unit-bootstrap 95\% CI
-(coloured) and the storm-group cluster-block CI (grey); the two agree to
-$\le 0.0012$~m in every cell and exclude zero in the same cells. Panel
-annotations give the generator-seed versus downstream-initialisation
-variance decomposition. Both effects are direction-robust across all four
-generator seeds.}
+(coloured); the grey interval is the 48\,h storm-group cluster-block CI,
+which merges no units at this granularity and therefore reproduces the
+unit bootstrap. Panel annotations give the generator-seed versus
+downstream-initialisation variance decomposition. Both effects are
+direction-robust across all four generator seeds; the 336\,h sensitivity
+check (9 and 5 merged groups) preserves every cell sign.}
 \label{fig:seed-robustness}
 \end{figure}
 

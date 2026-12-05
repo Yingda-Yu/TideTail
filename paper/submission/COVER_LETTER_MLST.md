@@ -60,8 +60,28 @@ which remain hypotheses, and why distributional fidelity alone is an
 insufficient criterion for augmentation policy in scientific machine
 learning.
 
-The manuscript is not under consideration elsewhere. All authors have
-approved the submission. We have no competing interests to declare.
+The manuscript is not under consideration elsewhere.
+
+> **[TO BE CONFIRMED BY OWNER — do not submit until every field below is
+> explicitly confirmed. These statements are not asserted by the
+> preparation team.]**
+>
+> - Co-author approval: **[OWNER CONFIRMATION REQUIRED]** — all listed
+>   authors have approved the manuscript and the submission.
+> - Competing interests: **[OWNER CONFIRMATION REQUIRED]** — all authors
+>   declare no competing interests, financial or otherwise *(to be
+>   confirmed by each author; delete or amend as applicable)*.
+> - Author list, affiliations and order: **[OWNER CONFIRMATION REQUIRED]**.
+> - Corresponding author: **[OWNER CONFIRMATION REQUIRED — name and email]**.
+> - ORCID iDs for all authors: **[OWNER CONFIRMATION REQUIRED]**.
+> - Funding sources and grant numbers: **[OWNER CONFIRMATION REQUIRED —
+>   must be disclosed in the Acknowledgements per MLST policy]**.
+> - Recommended reviewers / opposed reviewers: **[OWNER CONFIRMATION
+>   REQUIRED]**.
+> - Archive DOI (e.g. Zenodo snapshot of the repository): **[OWNER
+>   DECISION — currently none exists]**.
+> - License agreement / open-access preference (gold OA APC decision):
+>   **[OWNER DECISION]**.
 
 Sincerely,
 The Authors

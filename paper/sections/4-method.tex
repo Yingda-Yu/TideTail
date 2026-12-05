@@ -98,15 +98,17 @@ confounded by budget.
 
 \begin{enumerate}
     \item \textbf{S0 --- Real-only.} No augmentation; the baseline.
-    \item \textbf{S1u25 --- Balanced extreme oversampling.} Windows where
-    any target cell exceeds the train-only $q95$ threshold receive a higher
-    sampling weight ($\approx3\times$) via
-    \texttt{WeightedRandomSampler}; the \emph{effective} extra window count
-    is matched to 25\% of the real training set. No synthetic data is
-    fabricated.
-    \item \textbf{S1e25 --- Extreme-only oversampling.} Only the
-    above-threshold windows are resampled, again matched to the same 25\%
-    effective budget.
+    \item \textbf{S1u25 --- Uniform random duplication.} 25\% extra training
+    windows are drawn uniformly at random from the real training set
+    \emph{with replacement} and appended
+    (\texttt{rng.integers(0, n, k)} in
+    \texttt{scripts/p2\_utility\_selection.py}); the training-set size grows
+    by exactly 25\% while the window distribution is unchanged. No
+    re-weighting, no extreme emphasis, and no synthetic data is applied.
+    \item \textbf{S1e25 --- Extreme-only oversampling.} Only the windows
+    whose targets exceed the train-only $q95_{\text{pos}}$ threshold are
+    resampled (with replacement), again matched to the same exact 25\%
+    appended-window budget.
     \item \textbf{S2n25 --- History-noise perturbation.} Training histories
     (never targets) are perturbed with additive Gaussian noise whose
     standard deviation is 30\% of the train-only residual SD; 25\% extra
@@ -118,8 +120,8 @@ confounded by budget.
 \end{enumerate}
 
 S1u25/S1e25/S2n25 are non-generative controls: if the Flow Matching benefit
-were merely ``more data'' or ``more extreme emphasis'', the matched controls
-should reproduce it. Downstream training uses the GRU forecaster with a
+were merely ``more data'' or ``more emphasis on extreme windows'', the
+matched controls should reproduce it. Downstream training uses the GRU forecaster with a
 fixed F1 budget (8{,}000 optimizer steps, batch 256, lr $10^{-3}$) and
 downstream seeds $\{42, 99\}$ per region--seed cell.
 

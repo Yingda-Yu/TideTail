@@ -51,10 +51,14 @@ independence-valid rejection criterion.
 
 \paragraph{Stratified benchmark result.} Figure~\ref{fig:stratified}
 summarises the frozen stratified verdicts. Flow Matching and tail-aware FM
-are never REJECTED in any background or moderate-tail stratum in any region,
-but their extreme pools are INCONCLUSIVE everywhere (median pooled scale
-$\approx 0.8$): bulk agreement with systematic under-dispersion exactly at
-the extreme. Every other family is REJECTED in at least one stratum (CVAE
+are never REJECTED in the moderate-tail stratum (10/10 region--seed cells
+INCONCLUSIVE); their background pools are INCONCLUSIVE in 9 of 10 cells
+with one REJECTED cell (US Gulf), and their extreme pools split 7
+INCONCLUSIVE / 3 REJECTED (median pooled scale $\approx 0.8$, worst cells
+collapsing below the $0.5$ gate floor): bulk agreement with systematic
+under-dispersion at the extreme, and outright rejection in the worst
+cells. Every other family is REJECTED in at least one moderate-tail or
+background cell and at least three extreme cells (CVAE
 by background over-dispersion; TimeGrad by dispersion blow-up; DDPM by
 systematic over-dispersion; WGAN-GP by region-conditional collapse in
 Thames; Diffusion-TS by degenerate duplicate output where finite). The
@@ -69,8 +73,9 @@ family): pooled generated/real scale ratio for background strata (blue
 circles) and the extreme stratum (red triangles), median over regions with
 region range as error bars, log axis; shaded band is the accepted gate
 $[0.5, 2.0]$. FM and tail-aware FM are the only families never REJECTED
-outside the extreme stratum, yet their extreme pools are INCONCLUSIVE,
-never accepted.}
+in the moderate-tail stratum; their background pools are INCONCLUSIVE in
+9 of 10 cells (one REJECTED) and their extreme pools split 7 INCONCLUSIVE
+/ 3 REJECTED --- never accepted.}
 \label{fig:stratified}
 \end{figure}
 
@@ -78,10 +83,12 @@ never accepted.}
 an \emph{artifact and protocol acceptance}: the checkpoints are the
 pre-declared ones, loads are exact and sampling is reproducible. It is not
 a scientific fidelity acceptance --- the per-stratum gate statuses remain
-REJECTED or INCONCLUSIVE exactly as evaluated, and the extreme stratum is
-INCONCLUSIVE by design. Downstream augmentation results in this paper are
-therefore produced by generators whose \emph{tail} fidelity is unproven, a
-fact the interpretation of every later section inherits.
+REJECTED or INCONCLUSIVE exactly as evaluated, no extreme pool of any
+residual-native family attains ACCEPTED, and Flow Matching's own extreme
+pools are REJECTED in 3 of 10 region--seed cells. Downstream augmentation
+results in this paper are therefore produced by generators whose
+\emph{tail} fidelity is unproven or locally failed, a fact the
+interpretation of every later section inherits.
 
 \subsection{Study C: the matched fidelity--utility matrix}
 \label{sec:fidelity-utility}

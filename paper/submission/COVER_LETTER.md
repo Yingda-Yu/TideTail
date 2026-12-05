@@ -49,8 +49,10 @@ We highlight three practices that we believe merit the journal's standards:
    INCONCLUSIVE strata (extreme events, n=4--5 per region) are retained in
    the manuscript rather than tuned away.
 
-We confirm that this manuscript is original, is not under consideration
-elsewhere, and that all authors have approved the submission. The 2022--2024
+We confirm that this manuscript is original and is not under consideration
+elsewhere. **[OWNER CONFIRMATION REQUIRED: co-author approval is not
+asserted here — all listed authors must explicitly approve the manuscript
+and the submission before it is sent.]** The 2022--2024
 test period is disclosed in the manuscript as retrospective rather than an
 untouched confirmatory holdout; we ask that this framing be preserved in
 editorial processing.

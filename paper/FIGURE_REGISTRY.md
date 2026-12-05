@@ -6,6 +6,13 @@ Vector PDF is the deliverable; PNG is a preview convenience only.
 
 Main text (main.pdf) uses 7 figures; supplementary (supplementary.pdf) uses 6.
 
+**P2 patch recompile (2026-12-05): both documents recompiled at 12 pt
+(documentclass 11pt→12pt for MLST reviewer readability); main.pdf 36 pp,
+supplementary.pdf 15 pp, 0 undefined references, 0 `??`. M7's in-figure
+content is unchanged (grey storm-group CI bars still shown); the caption in
+§8 now states that the 48 h rule merges no units and reproduces the unit
+bootstrap (see `data/results/p3_storm_group_sensitivity.json`, ledger E53).
+
 ## Main-text figures
 
 | # | Figure file | Main-text location | Script | Immutable source artifact | Status |
@@ -48,6 +55,8 @@ Main text (main.pdf) uses 7 figures; supplementary (supplementary.pdf) uses 6.
   per strategy with the selected strategy edge-highlighted and the max
   oracle regret annotated per panel; it does NOT plot test EP-0.
 - M7 plots EP-0 deltas vs S0 (mm) for GS2/3/5 (new, unit + storm-group
-  CIs) and the seed-42 reference imported from `p2_utility_selection.json`.
+  CIs) and the seed-42 reference imported from `p2_utility_selection.json`;
+  caption caveat: at 48 h the storm grouping merges no units, so the grey
+  CI reproduces the unit bootstrap (E53).
 - The extreme-stratum cells in M2 are INCONCLUSIVE by design and marked as
   such in the caption; never pooled into a tail claim.

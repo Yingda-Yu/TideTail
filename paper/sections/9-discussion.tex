@@ -4,10 +4,16 @@
 \subsection{Why Flow Matching produces plausible samples}
 \label{subsec:disc-fm}
 
-Flow Matching is the only generator never \textsc{rejected} by the fidelity
-gate in any wave of this programme (Section~\ref{sec:fidelity-b}). Three
-structural differences explain its robustness, each a mechanism rather than
-an empirical coincidence.
+Within the corrected stratified benchmark (Section~\ref{sec:fidelity-b}),
+Flow Matching and tail-aware FM are the families with the fewest
+fidelity-gate rejections: never REJECTED in the moderate-tail stratum,
+INCONCLUSIVE in 9 of 10 background pools (one REJECTED cell), and 7
+INCONCLUSIVE / 3 REJECTED at the extreme stratum. The historical gates
+never rejected Flow Matching, but those gates used a different event
+selection; under the corrected assessment the non-rejection claim is
+confined to the moderate-tail stratum. Three
+structural differences explain this relative robustness, each a mechanism
+rather than an empirical coincidence.
 
 \begin{enumerate}
     \item \textbf{One regression, one ODE.} The training objective is a
@@ -28,11 +34,15 @@ an empirical coincidence.
     broadcast that crippled the VAE.
 \end{enumerate}
 
-This does not make Flow Matching \emph{sufficient}: every FM run is
-formally INCONCLUSIVE at the extreme stratum because peak-tail agreement is
-not established at available event counts. It makes it the only generator
-that is currently \emph{eligible} for a downstream test --- and, as Study C
-shows, eligibility still carries no utility guarantee.
+This does not make Flow Matching \emph{sufficient}: its extreme stratum is
+formally INCONCLUSIVE in 7 of 10 region--seed cells and REJECTED in the
+other 3, event-level fidelity is INCONCLUSIVE\_SMALL\_N everywhere at 2024
+event counts, and peak-tail agreement is not established at available
+event counts. What the corrected gate establishes is only that Flow
+Matching was never excluded from the moderate-tail regime --- which is why
+it, among the evaluated families, remained \emph{eligible} for a
+downstream test. Eligibility still carries no utility guarantee, as Study
+C shows.
 
 \subsection{Why the other implementations failed}
 \label{subsec:disc-others}
@@ -170,8 +180,12 @@ undeclared family. Third, \textbf{units are not storms}: the 180 regional
 event units are not 180 independent storms --- declustering is
 within-region and synoptic drivers can couple nearby regions --- so every
 $p$-value is a within-region paired statement, heterogeneity is tested on
-region-level estimates, and the storm-group CIs of Studies D and E are the
-sensitivity check where clustering is plausible.
+region-level estimates, and the storm-group sensitivity audit of Studies
+D and E is the granularity check where clustering is plausible --- with
+the honest finding that at 48\,h and 168\,h the rule merges no eligible
+units there, and only the 336\,h rule (9 and 5 clusters) actually merges,
+preserving every cell sign but marking cluster-level inference
+direction-only.
 
 \subsection{Limitations}
 \label{subsec:limitations}
