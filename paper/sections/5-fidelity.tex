@@ -1,69 +1,62 @@
 \section{Generator Fidelity and the Fidelity--Utility Question}
 \label{sec:fidelity}
 
-This section reports two studies on the generator side of the chain.
-Study B asks whether the frozen checkpoints used downstream are numerically
-reliable and how faithfully they reconstruct the real residual distribution.
-Study C asks the sharper question: does any evaluated fidelity metric
-predict downstream utility? The two answers feed one conclusion ---
-checkpoint acceptance is an engineering statement, not fidelity acceptance,
-and fidelity is not a utility certificate.
+Study B asks whether the frozen checkpoints used downstream are
+numerically reliable and how faithfully they reconstruct the real
+residual distribution; Study C asks the sharper question: does any
+evaluated fidelity metric predict downstream utility? Both answers feed
+one conclusion --- checkpoint acceptance is an engineering statement, not
+fidelity acceptance, and fidelity is not a utility certificate.
 
 \subsection{Study B: corrected generator fidelity on frozen checkpoints}
 \label{sec:fidelity-b}
 
 \paragraph{Design.} The fidelity evaluation runs on the \emph{frozen}
-70-checkpoint grid (seven configurations $\times$ five regions $\times$ two
-generator seeds) produced by the Wave 3.0 benchmark --- no retraining. Each
-checkpoint is re-loaded with a strict state-dict load, verified finite, and
-sampled deterministically (three draws per conditioning history; repeat
-calls reproduce identical outputs). The evaluation period is 2024 only ---
-the legitimate held-out year --- with corrected timeline row indexing.
-Season strata are declared per hemisphere; windows are scored on the full
-metric panel (scale/range ratios, Wasserstein-1, mean bias, q95/q99
-exceedance ratios, autocorrelation RMSE, power-spectral deviation, peak KS
-statistic, peak timing and duration, sample diversity, exact and
-near-duplicate ratios, nearest-neighbour distance to train).
+70-checkpoint grid (seven configurations $\times$ five regions $\times$
+two generator seeds) produced by the Wave 3.0 benchmark --- no retraining;
+each checkpoint is re-loaded with a strict state-dict load and verified
+finite. The evaluation period is 2024 only --- the legitimate held-out
+year --- with corrected timeline row indexing; season strata are declared
+per hemisphere, and windows are scored on the full fifteen-metric panel
+(distributional, spectral, peak-structure and diversity metrics;
+supplementary Section~S8).
 
 \paragraph{Numerical reliability.} Of the 70 frozen checkpoints,
 \textbf{67 are COMPATIBLE} (strict load, finite weights, correct sample
 shape, finite samples, deterministic repeat) and \textbf{3 are
 INCOMPATIBLE\_NAN\_OUTPUT}: Diffusion-TS in New York Bight (seed 42), US
-Gulf Coast (seed 42) and Southeast Australia (seed 99). These three are
-exactly the checkpoints whose historical Wave 3.0 cells carried NaN scale
-ratios --- the frozen artifact's verdicts are reproduced verbatim and no
-metric is fabricated for them. The incompatibility is a line-level defect
-of the Diffusion-TS implementation's terminal-step behaviour
-(supplementary Section~S2), not a family verdict.
+Gulf Coast (seed 42) and Southeast Australia (seed 99) --- exactly the
+checkpoints whose historical cells carried NaN scale ratios; no metric is
+fabricated for them. The incompatibility is a line-level defect of the
+Diffusion-TS terminal-step behaviour (supplementary
+Section~S2), not a family verdict.
 
 \paragraph{Fidelity status.} The historical hard gate (scale ratio in
 $[0.5, 2.0]$ plus warning resolution) is preserved per stratum exactly as
 evaluated in the frozen artifact; the corrected evaluation adds two
 disciplines. First, \emph{event-level} fidelity is computed by mapping
 scored windows to independent POT events: with 2--3 events per region at
-2024 event counts, every event-level stratum is
-\textsc{inconclusive\_small\_n} by rule ($n_{\text{events}} < 10$), so
-event-level fidelity acceptance is impossible at this sample size --- for
-any family. Second, pooled KS and Wasserstein diagnostics are declared
-descriptive only: draws conditioned on the same history are not independent
-events, so they are never evidence of equivalence and never an
-independence-valid rejection criterion.
+2024 counts, every event-level stratum is \textsc{inconclusive\_small\_n}
+by rule ($n_{\text{events}} < 10$), so event-level acceptance is
+impossible at this sample size, for any family. Second, pooled KS and
+Wasserstein diagnostics are descriptive only: draws conditioned on the
+same history are not independent events, so they are never evidence of
+equivalence and never an independence-valid rejection criterion.
 
 \paragraph{Stratified benchmark result.} Figure~\ref{fig:stratified}
 summarises the frozen stratified verdicts. Flow Matching and tail-aware FM
 are never REJECTED in the moderate-tail stratum (10/10 region--seed cells
-INCONCLUSIVE); their background pools are INCONCLUSIVE in 9 of 10 cells
-with one REJECTED cell (US Gulf), and their extreme pools split 7
-INCONCLUSIVE / 3 REJECTED (median pooled scale $\approx 0.8$, worst cells
-collapsing below the $0.5$ gate floor): bulk agreement with systematic
-under-dispersion at the extreme, and outright rejection in the worst
+INCONCLUSIVE); their background pools are INCONCLUSIVE in 9 of 10 cells,
+one REJECTED (US Gulf), and their extreme pools split
+7 INCONCLUSIVE / 3 REJECTED (median pooled scale $\approx 0.8$, worst
+cells collapsing below the $0.5$ gate floor): bulk agreement with
+systematic extreme under-dispersion, outright rejection in the worst
 cells. Every other family is REJECTED in at least one moderate-tail or
-background cell and at least three extreme cells (CVAE
-by background over-dispersion; TimeGrad by dispersion blow-up; DDPM by
-systematic over-dispersion; WGAN-GP by region-conditional collapse in
-Thames; Diffusion-TS by degenerate duplicate output where finite). The
-background--extreme discordance is family-dependent in \emph{direction}, so
-no single pooled fidelity score can summarise gate status.
+background cell and at least three extreme cells (CVAE, TimeGrad, DDPM,
+WGAN-GP and Diffusion-TS each fail by a distinct mechanism; details in
+the frozen artifact). The background--extreme discordance is
+family-dependent in \emph{direction}, so no single pooled fidelity score
+can summarise gate status.
 
 \begin{figure}[htbp]
 \centering
@@ -81,59 +74,53 @@ in the moderate-tail stratum; their background pools are INCONCLUSIVE in
 
 \paragraph{What acceptance means here.} The 67/70 compatibility result is
 an \emph{artifact and protocol acceptance}: the checkpoints are the
-pre-declared ones, loads are exact and sampling is reproducible. It is not
-a scientific fidelity acceptance --- the per-stratum gate statuses remain
-REJECTED or INCONCLUSIVE exactly as evaluated, no extreme pool of any
-residual-native family attains ACCEPTED, and Flow Matching's own extreme
-pools are REJECTED in 3 of 10 region--seed cells. Downstream augmentation
-results in this paper are therefore produced by generators whose
-\emph{tail} fidelity is unproven or locally failed, a fact the
-interpretation of every later section inherits.
+pre-declared ones, loads are exact and sampling is reproducible. It is
+not a scientific fidelity acceptance --- the per-stratum gate statuses
+remain REJECTED or INCONCLUSIVE exactly as evaluated, no extreme pool of
+any residual-native family attains ACCEPTED, and Flow Matching's own
+extreme pools are REJECTED in 3 of 10 region--seed cells. Downstream
+results are therefore produced by generators whose \emph{tail} fidelity
+is unproven or locally failed, a fact every later section's
+interpretation inherits.
 
 \subsection{Study C: the matched fidelity--utility matrix}
 \label{sec:fidelity-utility}
 
-\paragraph{Matched chain.} Study C pairs each \emph{fidelity-scored}
-Flow Matching checkpoint with the \emph{downstream predictions it actually
+\paragraph{Matched chain.} Study C pairs each \emph{fidelity-scored} Flow
+Matching checkpoint with the \emph{downstream predictions it actually
 produced} through the A3\_fm augmentation arm under the primary-2024
 protocol: per region, generator seed $\times$ augmentation ratio $\times$
 downstream architecture (GRU/TCN) $\times$ downstream seed --- 24 matched
 pairs per region, \textbf{120 pairs total}. The frozen 70 P2 fidelity
-checkpoints are excluded (no downstream model was trained from them; they
-are not pooled into the matrix). Fifteen fidelity summaries (scale ratio,
-Wasserstein-1, q95 exceedance ratio, peak KS statistic, peak timing MAE,
-each in the background, moderate-tail and extreme strata, on the test
-score) are crossed with four downstream endpoint deltas (EP-0 event span,
-EP-1A pre-onset, EP-2 at-peak, EP-3 all-window), giving \textbf{60
-evaluated rank associations} (Spearman $\rho$ across the five regions'
-pair-level values). No multiplicity correction applies to this matrix by
-design: it is a descriptive map, not an inferential family, and the only
-claim it supports is the failure of the evaluated panel to rank policies.
+checkpoints are excluded (no downstream model was trained from them).
+Fifteen fidelity summaries (scale ratio, Wasserstein-1, q95 exceedance
+ratio, peak KS statistic, peak timing MAE, each in the background,
+moderate-tail and extreme strata) are crossed with four downstream
+endpoint deltas (EP-0 event span, EP-1A pre-onset, EP-2 at-peak, EP-3
+all-window), giving \textbf{60 evaluated rank associations} (Spearman
+$\rho$ across the five regions' pair-level values). No multiplicity
+correction applies by design: this is a descriptive map, not an
+inferential family; the only claim it supports is the evaluated panel's
+failure to rank policies.
 
 \paragraph{Result.} The verdict split is decisive:
-\begin{itemize}
-    \item \textbf{27/60 SIGN\_INCONSISTENT\_ACROSS\_REGIONS} --- the sign
-    of the rank association flips depending on which regions are pooled, so
-    the association is not even directionally stable;
-    \item \textbf{27/60 ASSOCIATION\_INCONCLUSIVE\_SMALL\_N} --- five
-    regions supply too few rank pairs for any confident statement;
-    \item \textbf{6/60 SIGN\_CONSISTENT\_DESCRIPTIVE} --- all six have
-    $|\rho| \le 0.18$, involve the pre-onset (EP-1A) and at-peak (EP-2)
-    endpoints only (extreme-stratum Wasserstein-1 $\rho \approx +0.17$;
-    background q95 exceedance ratio $\rho \approx -0.17$; moderate-tail
-    Wasserstein-1 $\rho \approx +0.17$), and carry the explicit contract
-    \emph{descriptive only, no general claim}.
-\end{itemize}
+\textbf{27/60 SIGN\_INCONSISTENT\_ACROSS\_REGIONS} --- the rank
+association flips sign depending on which regions are pooled, so it is
+not even directionally stable; \textbf{27/60
+ASSOCIATION\_INCONCLUSIVE\_SMALL\_N} --- five regions supply too few rank
+pairs for any confident statement; \textbf{6/60
+SIGN\_CONSISTENT\_DESCRIPTIVE} --- all six have $|\rho| \le 0.18$,
+involve the pre-onset and at-peak endpoints only, and carry the explicit
+contract \emph{descriptive only, no general claim}.
 
 \paragraph{Interpretation.} In our experiments, the evaluated fidelity
 metrics did not reliably establish whether augmentation would improve
 downstream forecasting. This is the quantified form of the dissociation
-narrated qualitatively around Study A: a generator can be
-distributionally strong yet operationally useless (Thames), and
-distributionally imperfect yet regionally useful (Southeast Australia).
-The actionable alternative is not a better fidelity metric but a utility
-measurement --- validation-error-driven selection, which Study D tests
-directly (Section~\ref{sec:selection}). We draw no conclusion about
-fidelity metrics beyond the evaluated panel; a metric designed for
-event-level tail reconstruction might behave differently, but no such
-metric is evaluated here.
+narrated around Study A: a generator can be distributionally strong yet
+operationally useless (Thames), and distributionally imperfect yet
+regionally useful (Southeast Australia). The actionable alternative is
+not a better fidelity metric but a utility measurement ---
+validation-error-driven selection, which Study D tests directly
+(Section~\ref{sec:selection}). We draw no conclusion about fidelity
+metrics beyond the evaluated panel; a metric designed for event-level
+tail reconstruction might behave differently, but none is evaluated here.

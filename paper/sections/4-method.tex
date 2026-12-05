@@ -2,13 +2,13 @@
 \label{sec:method}
 
 \subsection{Pipeline}
-Figure~\ref{fig:pipeline} shows the comparison the paper is built around. A
-conditional generator consumes the 96~h history of the non-tidal residual;
-synthetic residuals are appended to the real training set under an
-\emph{exactly matched} augmentation budget (Section~\ref{subsec:strategies}),
-and a GRU or TCN forecaster is trained on a budget held fixed across arms.
-The real-only arm (S0) uses the identical budget, split and architecture, so
-the difference isolates the augmentation content.
+Figure~\ref{fig:pipeline} shows the comparison the paper is built around.
+A conditional generator consumes the 96~h history of the non-tidal
+residual; synthetic residuals are appended to the real training set under
+an \emph{exactly matched} augmentation budget (Section~\ref{subsec:strategies}),
+and a GRU or TCN forecaster is trained on a budget held fixed across
+arms. The real-only arm (S0) uses the identical budget, split and
+architecture, so differences isolate the augmentation content.
 
 \begin{figure}[htbp]
 \centering
@@ -23,68 +23,57 @@ target and the downstream budget; arms differ only in the content of the
 \label{subsec:generators}
 Seven conditional generator configurations are used across the programme,
 all consuming the 96\,h history of the non-tidal residual as conditioning:
+(1) \textbf{Flow Matching (standard)}, a velocity-field network (27{,}937
+parameters) regressing the conditional velocity on straight-line
+interpolants \citep{lipman2023flow}, sampled by fixed-step Euler
+integration; (2) \textbf{Tail-aware Flow Matching}, the same architecture
+with a re-weighted objective emphasising high-magnitude target windows;
+(3) \textbf{Conditional VAE} (63{,}273 parameters)
+\citep{kingma2014autoencoding} with a latent sampled from
+$\mathcal{N}(0,I)$; (4) \textbf{TimeGrad}, an autoregressive DDPM rolled
+out over the horizon (7{,}177-parameter denoiser)
+\citep{rasul2021timegrad}; (5) \textbf{Conditional DDPM}, single-shot
+denoising \citep{ho2020denoising}; (6) \textbf{Conditional WGAN-GP}, a
+generator (30{,}401 parameters) with a gradient-penalty critic (25{,}185
+parameters; 55{,}586 total, always reported separately)
+\citep{gulrajani2017wgangp}; (7) \textbf{Diffusion-TS}, trend/seasonal/
+residual decomposition with the residual diffused by a ResidualDenoiser
+(39{,}425 parameters) \citep{yuan2024diffusionts}. By design
+Diffusion-TS's decomposition is defined on the \emph{total} water level;
+residual-space scores are obtained via tide subtraction and are not
+directly comparable to the residual-native families
+(Section~\ref{sec:fidelity}).
 
-\begin{enumerate}
-    \item \textbf{Flow Matching (standard)}. A velocity-field network
-    (27{,}937 parameters) regresses the conditional velocity between a
-    Gaussian prior and the data distribution on straight-line interpolants
-    \citep{lipman2023flow}; samples are obtained by integrating the learned
-    field with a fixed-step Euler solver.
-    \item \textbf{Tail-aware Flow Matching}. The same architecture with a
-    re-weighted objective that emphasises high-magnitude target windows.
-    \item \textbf{Conditional VAE} (63{,}273 parameters encoder+decoder)
-    \citep{kingma2014autoencoding} with a latent sampled from
-    $\mathcal{N}(0,I)$.
-    \item \textbf{TimeGrad}. An autoregressive DDPM rolled out over the
-    horizon; the denoiser has 7{,}177 parameters \citep{rasul2021timegrad}.
-    \item \textbf{Conditional DDPM}. A single-shot denoising model with a
-    TemporalDenoiser backbone (27{,}937 parameters) \citep{ho2020denoising}.
-    \item \textbf{Conditional WGAN-GP}. A generator (30{,}401 parameters)
-    with a gradient-penalty critic (25{,}185 parameters; 55{,}586 total,
-    always reported separately) \citep{gulrajani2017wgangp}.
-    \item \textbf{Diffusion-TS}. Trend/seasonal/residual decomposition with
-    the residual diffused by a ResidualDenoiser (39{,}425 parameters)
-    \citep{yuan2024diffusionts}. By design its decomposition is defined on
-    the \emph{total} water level; residual-space scores are obtained by
-    reconstructing to residual space via tide subtraction and are not
-    directly comparable to the residual-native families
-    (Section~\ref{sec:fidelity}).
-\end{enumerate}
-
-\paragraph{Fairness contract.} Every family is trained with the same fixed
-defaults --- ten epochs, batch size 256, identical optimiser settings, two
-generator seeds (42, 99), zero hyperparameter search, and no model selection
-in the benchmark. The benchmark therefore measures \emph{implementations at
-a fixed budget}, not families at their best; parameter counts and realised
-optimiser steps are disclosed per cell, and generator-only versus auxiliary
-(e.g.\ critic) parameters are reported separately.
+\paragraph{Fairness contract.} Every family is trained with the same
+fixed defaults --- ten epochs, batch size 256, identical optimiser
+settings, two generator seeds (42, 99), zero hyperparameter search, no
+model selection. The benchmark therefore measures
+\emph{implementations at a fixed budget}, not families at their best;
+parameter counts and realised optimiser steps are disclosed per cell.
 
 \subsection{Forecasters}
 \label{subsec:forecasters}
-All forecasters consume 96 hours of hourly history and produce 72 hours of
-forecast under the same train-only normalization; missing-value masks are
-concatenated as an extra input channel.
-
-\paragraph{GRU encoder--decoder.} A 2-layer GRU encoder maps the 96-hour
-history into a hidden state; a GRU decoder autoregressively produces 72
-forecast steps, each step feeding its own output back as input. Hidden size
-keeps the total parameter count of the same order as the generator budgets.
-
-\paragraph{Temporal Convolutional Network.} A stack of dilated causal 1D
-convolutions (dilation $\{1,2,4,8\}$) with Chomp1d padding ensures
-causality and a receptive field covering the full 96-hour history. The
-final hidden state at the latest timestep is projected to all 72 horizons
-at once (non-autoregressive).
+All forecasters consume 96~h of hourly history and produce 72~h of
+forecast under the same train-only normalization; missing-value masks
+are concatenated as an extra input channel. The \textbf{GRU
+encoder--decoder} maps the history into a hidden state with a 2-layer GRU
+encoder and autoregressively produces 72 forecast steps; hidden size
+keeps the parameter count of the same order as the generator budgets. The
+\textbf{Temporal Convolutional Network} stacks dilated causal 1D
+convolutions (dilation $\{1,2,4,8\}$) with a receptive field covering the
+full 96-hour history and projects the final hidden state to all 72
+horizons at once (non-autoregressive).
 
 \paragraph{Stronger simple baselines (honesty bound).} Because a learned
 forecaster must beat simple baselines before augmentation deltas acquire
-meaning, Study D audits two simple models under the identical protocol and
-endpoint: a multi-output \textbf{linear ridge} (per-position ridge
-regression on the 96\,h history, train-only standardization, validation-only
-regularisation calibration) and \textbf{LightGBM} gradient-boosted trees
-with validation-only early stopping. Persistence is reported as a floor.
-These baselines receive no augmentation and bound the practical meaning of
-every augmentation effect (Section~\ref{sec:matched}).
+meaning, Study D audits two simple models under the identical protocol
+and endpoint: a multi-output \textbf{linear ridge} (per-position ridge
+regression on the 96\,h history, train-only standardization,
+validation-only regularisation calibration) and \textbf{LightGBM}
+gradient-boosted trees with validation-only early stopping; persistence
+is reported as a floor. They receive no augmentation and bound the
+practical meaning of every augmentation effect
+(Section~\ref{sec:matched}).
 
 \subsection{Augmentation strategies under an exactly matched budget}
 \label{subsec:strategies}
@@ -93,8 +82,8 @@ modify the training set only}; validation and test data are never
 augmented. The budget rule is exact: \emph{every augmented strategy adds
 precisely 25\% extra training windows} (e.g.\ $+17{,}492$ windows on
 Charleston's 69{,}970-window training set), so the selection criterion is
-isolated from training-set size and the strategy ranking cannot be
-confounded by budget.
+isolated from training-set size and rankings cannot be confounded by
+budget.
 
 \begin{enumerate}
     \item \textbf{S0 --- Real-only.} No augmentation; the baseline.
@@ -103,8 +92,8 @@ confounded by budget.
     \emph{with replacement} and appended
     (\texttt{rng.integers(0, n, k)} in
     \texttt{scripts/p2\_utility\_selection.py}); the training-set size grows
-    by exactly 25\% while the window distribution is unchanged. No
-    re-weighting, no extreme emphasis, and no synthetic data is applied.
+    by exactly 25\% while the window distribution is unchanged --- no
+    re-weighting, no extreme emphasis, no synthetic data.
     \item \textbf{S1e25 --- Extreme-only oversampling.} Only the windows
     whose targets exceed the train-only $q95_{\text{pos}}$ threshold are
     resampled (with replacement), again matched to the same exact 25\%
@@ -121,16 +110,11 @@ confounded by budget.
 
 S1u25/S1e25/S2n25 are non-generative controls: if the Flow Matching benefit
 were merely ``more data'' or ``more emphasis on extreme windows'', the
-matched controls should reproduce it. Downstream training uses the GRU forecaster with a
-fixed F1 budget (8{,}000 optimizer steps, batch 256, lr $10^{-3}$) and
-downstream seeds $\{42, 99\}$ per region--seed cell.
-
-\subsection{Relation to the historical augmentation arms}
-An earlier internal wave used arms A1/A2/A3 under an unmatched budget and a
-retired 8:1:1 split; that analysis (the historical candidate zoo) survives
-only in the supplementary information, explicitly labelled historical and
-never merged with the primary results. The historical seed-robustness
-comparison used a 100\% augmentation budget that violated the matched-budget
-rule; it is withdrawn and preserved as a labelled artifact
-(Section~\ref{sec:selection-seed}, supplementary
-Supplementary Section~S6).
+matched controls should reproduce it. Downstream training uses the GRU
+forecaster with a fixed F1 budget (8{,}000 optimizer steps, batch 256,
+lr $10^{-3}$) and downstream seeds $\{42, 99\}$ per region--seed cell.
+Earlier internal waves with unmatched budgets and a retired 8:1:1
+split (the historical candidate zoo and seed-robustness comparison)
+survive only in the supplementary information, labelled historical and
+never merged with the primary results
+(Section~\ref{sec:selection-seed}, supplementary Section~S6).

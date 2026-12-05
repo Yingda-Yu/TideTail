@@ -1,12 +1,12 @@
 # Fdb version 3
-["bibtex supplementary"] 1796454921 "supplementary.aux" "supplementary.bbl" "supplementary" 1796454921
+["bibtex supplementary"] 1796491955 "supplementary.aux" "supplementary.bbl" "supplementary" 1796491956
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
   "references.bib" 1795790925 28132 fe6d216310a3be7de00a096cf341444a ""
-  "supplementary.aux" 1796454921 11908 91b2c214f4521f54dcb9d10a7cb24b8f "pdflatex"
+  "supplementary.aux" 1796491956 12617 626708615b5141bc9f07817a499fa3b5 "pdflatex"
   (generated)
   "supplementary.bbl"
   "supplementary.blg"
-["pdflatex"] 1796454921 "supplementary.tex" "supplementary.pdf" "supplementary" 1796454921
+["pdflatex"] 1796491955 "supplementary.tex" "supplementary.pdf" "supplementary" 1796491956
   "/etc/texmf/web2c/texmf.cnf" 1781397932 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm" 1136768653 1536 74b7293ec3713bb7fdca8dd1bd1f469c ""
@@ -129,11 +129,11 @@
   "figures/W27_recovery.pdf" 1793890561 17875 913b0336994ef79a91d844d4ae70933b ""
   "figures/W32_representative_extremes.pdf" 1795800163 22826 9577c7ff4fac90bded9543a28d458789 ""
   "figures/W32_tail_calibration.pdf" 1795800164 19683 1fc0e8916ffac8fafa2349fafadbe6dc ""
-  "supplementary.aux" 1796454921 11908 91b2c214f4521f54dcb9d10a7cb24b8f "pdflatex"
-  "supplementary.bbl" 1796454921 275 de5ffaf5b665b622658d80bed97ba2a5 "bibtex supplementary"
-  "supplementary.out" 1796454921 6021 65ee2e8d16d01f7ff5b13aba4fbafef0 "pdflatex"
-  "supplementary.tex" 1796454833 36994 2725ba092686d0c3879318ad2bd0521c ""
-  "supplementary.toc" 1796454921 2475 90092ae99bcda323283423483e30d141 "pdflatex"
+  "supplementary.aux" 1796491956 12617 626708615b5141bc9f07817a499fa3b5 "pdflatex"
+  "supplementary.bbl" 1796491955 275 de5ffaf5b665b622658d80bed97ba2a5 "bibtex supplementary"
+  "supplementary.out" 1796491956 7155 060132e513ccf3783668cb815256ea3d "pdflatex"
+  "supplementary.tex" 1796491942 39722 dfcef224e1e4085dcb9fb8b88912732a ""
+  "supplementary.toc" 1796491956 2905 3ce9d23c8019149745192de2f4e30903 "pdflatex"
   (generated)
   "supplementary.aux"
   "supplementary.log"

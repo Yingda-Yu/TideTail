@@ -643,6 +643,53 @@ which are annotated, not deleted, so the error remains traceable.
     every granularity.
 \end{enumerate}
 
+\section{Material relocated from the main text (word-limit compression)}
+\label{sec:si-relocated}
+
+At first submission the main text was compressed to the MLST research-paper
+length norm (8,500 words). The following methodological detail was moved
+here verbatim in substance; every number is unchanged and traceable to the
+same immutable artifacts.
+
+\subsection{Fidelity metric panel (Study B)}
+
+Windows are scored on the full metric panel: generated/real scale and range
+ratios, Wasserstein-1 distance, mean bias, $q95$ and $q99$ exceedance
+ratios, autocorrelation RMSE, power-spectral deviation, peak KS statistic,
+peak timing and duration errors, sample diversity, exact and near-duplicate
+ratios, and nearest-neighbour distance to the training set. Each checkpoint
+is re-loaded with a strict state-dict load, verified finite, and sampled
+deterministically (three draws per conditioning history; repeat calls
+reproduce identical outputs).
+
+\subsection{Frozen-split window counts and embargo internals}
+
+The frozen calendar split (2015--2020 train / 2021 validation /
+2022--2024 test) yields 52{,}441 / 8{,}593 / 26{,}137 train/validation/test
+windows in the gap-free US regions (Charleston and New York Bight:
+$52{,}608 - 167 = 52{,}441$ training hours; 2021 gives 8{,}593; 2022--2024
+gives 26{,}137) and 35{,}832 / 7{,}693 / 19{,}863 in Thames, whose source
+series carries 24.7\% NaN gaps. \texttt{train\_val\_gap\_ok} and
+\texttt{val\_test\_gap\_ok} are verified per region. For forecast origin
+time $o$, lookback $L$ and horizon $H$, the full temporal support of one
+window is $[o-L, o+H)$; the embargo filter compares every index in an
+event group to every protected index and additionally enforces
+$o \geq \text{block\_start} + L$ and
+$o \leq \text{block\_end} - H$ per origin. Events are represented as
+\texttt{EventGroup(event\_id, start\_idx, end\_idx)} intervals with
+validated non-overlap and unique IDs. Window integrity checks: zero
+duplicate timestamps in every region, and no forecast-window overlap
+across the train/validation/test boundaries.
+
+\subsection{Census merge-rule sensitivity}
+
+Under a looser rule merging POT-cluster/TC pairs whose peaks lie within
+$\tau$ hours: $\tau = 24$\,h gives 676 union units ($-0.4\%$), $\tau =
+48$\,h gives 667 ($-1.8\%$), $\tau = 72$\,h gives 665 ($-2.1\%$). The
+frozen matching rule (strict interval overlap, greedy one-to-one,
+deterministic order, no tolerance parameter) is used for all reported
+results.
+
 \section{Provenance and reproduction}
 \label{sec:si-provenance}
 
@@ -658,7 +705,7 @@ import-by-reference for seed 42) and the four-correction list
 SHA256 seeds + storm-group cluster CIs). Reproduction commands:
 
 \begin{verbatim}
-python3 -m pytest tests/ -q                     # CPU PR gate (416 tests)
+python3 -m pytest tests/ -q                     # CPU PR gate (427 tests)
 python3 scripts/event_set_audit.py
 python3 scripts/paired_significance_test.py
 python3 scripts/verify_era5_readiness.py
@@ -674,9 +721,12 @@ Hardware: GPU0 prohibited throughout; recovery and physics work CPU-only
 with explicit thread caps (\texttt{torch.set\_num\_threads($\le 8$)},
 \texttt{CUDA\_VISIBLE\_DEVICES=""}); heavy jobs strictly serial after a
 recorded systemd-oomd kill during a three-way concurrency incident; the
-five-region recompute used a single spare GPU. Checkpoints are preserved
-locally and never committed; their SHA256 digests are recorded in the
-result artifacts.
+five-region recompute used a single spare GPU. The large Wave-3.0 and
+downstream checkpoints are preserved locally and not committed; their
+SHA256 digests are recorded in the result artifacts. Exception: the six
+owner-trained Flow Matching generator checkpoints required for exact Study
+E reproduction (\texttt{data/checkpoints/p3\_new/}, 132~KB each) are
+committed to the repository; they contain no third-party material.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

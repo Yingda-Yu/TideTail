@@ -32,7 +32,7 @@ def _run_family(fn) -> None:
         assert vmod.failures == [], vmod.failures
     finally:
         vmod.failures.clear()
-        assert vmod.counts != before or True  # checks were executed
+        assert vmod.counts != before  # checks were executed
 
 
 @pytest.mark.parametrize("fn", [vmod.study_a, vmod.fidelity_gate,

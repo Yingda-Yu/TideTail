@@ -2,60 +2,46 @@
 \label{sec:protocol}
 
 \subsection{Data source and admission}
-The dataset is an authorized owner-held copy of the project's primary
-processed archive (prime-formal-2015-2024), containing 350 files totaling
-451~MB. Six coastal regions are included, with 87,672 hourly UTC rows each
+The primary processed archive (prime-formal-2015-2024) contains 350 files
+totaling 451~MB: six coastal regions with 87,672 hourly UTC rows each
 spanning 2015-01-01 to 2024-12-31. Five regions are admitted to all formal
 experiments --- \texttt{ny\_bight}, \texttt{thames\_north\_sea},
 \texttt{southeast\_australia}, \texttt{us\_gulf\_coast} and
 \texttt{south\_atlantic\_charleston}. Hong Kong
-(\texttt{pearl\_river\_hong\_kong}) is excluded pending license, vertical
-datum confirmation and owner signoff; its admission status is recorded in
-\texttt{region\_availability.json}. The migration manifest
-(\texttt{MIGRATION\_MANIFEST.json}) exists one level above the release
-directory; file SHA256 and size checks confirm all inspected files match both
-release and migration inventory entries.
+(\texttt{pearl\_river\_hong\_kong}) is excluded pending licence, vertical
+datum confirmation and owner signoff. File-level SHA256 and size checks
+against the release and migration inventories pass; the provenance chain
+is in the supplementary information (Section~S1).
 
 \subsection{Target definition and vertical-datum audit}
 \label{subsec:target-datum}
-The release manifest \texttt{database\_manifest.json} defines:
-\begin{itemize}
-    \item \textbf{Total water level}: observed water level above local chart
-    datum (\texttt{observed\_total\_water\_level\_m}).
-    \item \textbf{Tide}: deterministic FES2022 tidal constituent forecast
-    (\texttt{tide\_level\_m}; no future uncertainty in this archival release).
-    \item \textbf{Residual}: $\texttt{water\_level\_m} =
-    \texttt{observed\_total\_water\_level\_m} - \texttt{tide\_level\_m}$.
-\end{itemize}
-The identity is verified to machine precision across all five regions
-($\texttt{residual} + \texttt{tide} = \texttt{total}$, MAE $=0.00000000$~m,
-$r=1.000000$; \texttt{tests/test\_target\_semantics\_contract.py}). The
-residual must therefore never be de-tided a second time; an earlier pipeline
-that computed \texttt{water\_level\_m} $-$ \texttt{tide\_level\_m} injected a
-spurious oscillatory component and its checkpoints are discarded
+The release manifest defines the total water level as the observed level
+above local chart datum, the tide as the deterministic FES2022 constituent
+forecast, and the residual as
+$\texttt{water\_level\_m} =
+\texttt{observed\_total\_water\_level\_m} - \texttt{tide\_level\_m}$. The
+identity is verified to machine precision across all five regions
+($\texttt{residual} + \texttt{tide} = \texttt{total}$, MAE
+$=0.00000000$~m). The residual is never de-tided a second time; an
+earlier pipeline that de-tided it injected a spurious oscillatory
+component and its checkpoints are discarded
 (Section~\ref{sec:fidelity}).
 
-The forecast target of every model in this paper is the non-tidal residual
-under a fixed 96\,h history $\rightarrow$ 72\,h forecast contract. Because
-all primary endpoints are event-span \emph{absolute} errors in metres, the
-vertical reference of the residual matters, and we audit it explicitly
-(Table~\ref{tab:datum-audit}). The residual series is not zero-mean across
-regions: the train-period mean offset ranges from $+0.108$~m (New York Bight)
-to $+3.105$~m (Thames/North Sea). The offsets are dominated by the
-uncalibrated FES2022 grid-to-gauge transfer --- the tidal prediction is
-evaluated at a FES2022 grid node (e.g.\ $51.5^\circ$N, $0.0^\circ$E for
-Thames) with no observed-target calibration
-(\texttt{no\_observed\_target\_calibration=true} in the audit artifact), not
-by storm dynamics.
+The forecast target of every model is the non-tidal residual under a fixed
+96\,h history $\rightarrow$ 72\,h forecast contract. Because all primary
+endpoints are event-span \emph{absolute} errors in metres, the vertical
+reference matters, and we audit it explicitly (Table~\ref{tab:datum-audit}).
+The residual is not zero-mean across regions: the train-period mean offset
+ranges from $+0.108$~m (New York Bight) to $+3.105$~m (Thames/North Sea),
+dominated by the uncalibrated FES2022 grid-to-gauge transfer (the tidal
+prediction is evaluated at a grid node), not by storm dynamics.
 
 \begin{table}[htbp]
 \centering
 \caption{Vertical-datum audit of the residual target (train period,
 2015--2020; artifact \texttt{p5\_4\_target\_datum\_audit.json}).
-Mean offset is the train-period residual mean; train $q95$ is the
-train-only 95th percentile of the raw residual; demeaned SD is the
-standard deviation after removing the regional mean. FES2022 is used
-uncalibrated (\texttt{no\_observed\_target\_calibration=true}).}
+FES2022 is used uncalibrated
+(\texttt{no\_observed\_target\_calibration=true}).}
 \small
 \begin{tabular}{l r r r}
 \toprule
@@ -71,72 +57,52 @@ US Gulf Coast        & $+0.200$ & 0.523 & 0.193 \\
 \label{tab:datum-audit}
 \end{table}
 
-Three consequences bound the interpretation of every absolute number in this
-paper. First, the Thames train-$q95$ of 3.911~m is dominated by the datum and
-reference offset, not by an $8\times$ higher local storm variability: once
-the regional mean is removed, the Thames residual SD (0.549~m) is
-$2.5\times$ the US regions' ($\approx$0.2~m), not $8\times$. Second,
-within-region augmentation contrasts (Studies A, D, E) are paired
-differences against the same-region baseline and are unaffected by the
-offset. Third, cross-region comparisons of \emph{absolute} error levels
-(e.g.\ Thames MAE $\approx$0.2~m versus Southeast Australia $\approx$0.06~m)
-mix regional variability with datum semantics and are never read as a
-difficulty ranking. The offsets are retained uncorrected throughout: every
-downstream model consumes the same target, so correcting them post hoc would
-change no within-region conclusion while invalidating all frozen
+Three consequences bound every absolute number in this paper. First, the
+Thames train-$q95$ of 3.911~m is dominated by the datum and reference
+offset, not $8\times$ higher local storm variability: demeaned, the
+Thames residual SD (0.549~m) is $2.5\times$ the US regions'
+($\approx$0.2~m), not $8\times$. Second, within-region contrasts (Studies
+A, D, E) are paired differences against the same-region baseline,
+unaffected by the offset. Third, cross-region comparisons of \emph{absolute} error levels mix regional
+variability with datum semantics and are never read as a difficulty
+ranking. The offsets are retained uncorrected: correcting them post hoc
+would change no within-region conclusion while invalidating all frozen
 checkpoints.
 
 \subsection{Leakage-safe splitting}
 \label{subsec:splits}
-The protocol enforces three hard gates before any window creation or
-normalization:
-
-\begin{enumerate}
-    \item \textbf{Event-group disjointness}: the same independent storm
-    event may not appear in two partitions. Events are represented as
-    \texttt{EventGroup(event\_id, start\_idx, end\_idx)} intervals; the
-    implementation validates non-overlapping intervals and unique IDs before
-    splitting.
-    \item \textbf{Chronological ordering}: the train row block must end
-    before the validation row block, which must end before the test row
-    block.
-    \item \textbf{Full-support embargo}: for forecast origin time $o$,
-    lookback $L$ and horizon $H$, the full temporal support of one forecast
-    window is $[o-L, o+H)$. Two partitions must not have overlapping
-    full-support intervals; the embargo filter compares every index in an
-    event group to every protected index, and additionally enforces
-    $o \geq \text{block\_start} + L$ and
-    $o \leq \text{block\_end} - H$ per origin.
-\end{enumerate}
-
-All scaler fitting, quantile threshold estimation and interpolation fitting
-are performed on \emph{train rows only} and applied to all partitions
-without re-fitting. Threshold-run events crossing the train boundary are
-removed in full before window creation.
-
-\paragraph{Frozen calendar split.} All primary results use one frozen
-protocol: 2015--2020 train / 2021 validation / 2022--2024 test,
-chronological with event grouping and a 168\,h full-support embargo at both
-boundaries (\texttt{train\_val\_gap\_ok} and \texttt{val\_test\_gap\_ok}
-verified per region). The expanded split yields 52{,}441 / 8{,}593 / 26{,}137
-train/validation/test windows in the gap-free US regions (Charleston and New
-York Bight: $52{,}608-167 = 52{,}441$ training hours; 2021 gives 8{,}593;
-2022--2024 gives 26{,}137) and 35{,}832 / 7{,}693 / 19{,}863 in Thames, whose
-source series carries 24.7\% NaN gaps. The 2022--2024 period partially
-informed earlier exploratory waves (split design, threshold conventions), so
-the test split is reported as a \emph{retrospective} test, never an untouched
+Three hard gates are enforced before any window creation or
+normalization: \textbf{event-group disjointness} (the same independent
+storm event may not appear in two partitions), \textbf{chronological
+ordering} (train ends before validation, validation before test), and a
+\textbf{full-support embargo} (the full support $[o-L, o+H)$ of one
+forecast window may not overlap across partitions). All scaler fitting,
+threshold estimation and interpolation fitting use \emph{train rows
+only}; threshold-run events crossing the train boundary
+are removed in full before window creation. All primary results use one
+frozen calendar split: 2015--2020 train / 2021 validation / 2022--2024
+test, chronological with event grouping and a 168\,h full-support embargo
+at both boundaries (window counts and per-region gap checks:
+supplementary Section~S8). The 2022--2024 period partially informed
+earlier exploratory waves (split design, threshold conventions), so the
+test split is reported as a \emph{retrospective} test, never an untouched
 confirmatory holdout (Section~\ref{sec:discussion}).
 
 \subsection{Independent-event census}
 \label{subsec:census}
-An independent event unit is either a POT cluster (per-calendar-year $q95$
-threshold over that year's own residuals --- a \emph{retrospective evaluation
-definition}, not a train-derived operational threshold --- with 168\,h
-declustering) or a canonical tropical cyclone, counted once. The union
-identity
-$|\text{POT} \cup \text{TC}| = |\text{POT}| + |\text{TC}| -
-|\text{POT} \cap \text{TC}|$ is checked per region and per period
-(Table~\ref{tab:census}).
+An independent event unit is either a POT cluster (per-calendar-year
+$q95$ threshold over that year's own residuals --- a \emph{retrospective
+evaluation definition}, not a train-derived operational threshold ---
+with 168\,h declustering) or a canonical tropical cyclone, counted once.
+A POT cluster and a TC track are the same event only when their time
+intervals strictly overlap (greedy one-to-one matching, frozen before any
+downstream testing as it introduces no tunable free parameter);
+Table~\ref{tab:census} reports the union. The earlier repository record
+reported $634+73=707$; that arithmetic double-counts the 28 TC peaks
+already exceeding $q95$ within their own POT cluster. The grand union is
+\textbf{679}. The two 168-hour rules are distinct: the
+\emph{declustering gap} defines event cohorts in raw time; the
+\emph{split embargo} constrains window full supports across partitions.
 
 \begin{table}[htbp]
 \centering
@@ -160,73 +126,40 @@ Total                 & 634 & 73 & 28 & \textbf{679} & \textbf{180} \\
 \label{tab:census}
 \end{table}
 
-The earlier repository record reported $634+73=707$; that arithmetic
-double-counts the 28 TC peaks already exceeding $q95$ within their own POT
-cluster. The grand union is \textbf{679}. Two distinct 168-hour rules are in
-force and kept nominally separate: the \emph{declustering gap} is a raw-time
-exceedance gap that defines event cohorts, while the \emph{split embargo} is
-a disjointness constraint on window full supports across partitions;
-within a partition, windows may lie arbitrarily close in time.
-
-\paragraph{Frozen matching protocol.} A POT cluster and a TC track are the
-same independent event only when their time intervals strictly overlap
-(greedy one-to-one matching, deterministic order; no tolerance parameter).
-The rule was frozen before any downstream significance testing because it
-introduces no tunable free parameter. Sensitivity under a looser rule
-merging cluster--track pairs peaking within $\tau$ hours: $\tau{=}24$\,h
-gives 676 ($-0.4\%$), $\tau{=}48$\,h gives 667 ($-1.8\%$), $\tau{=}72$\,h
-gives 665 ($-2.1\%$). Window integrity checks pass: zero duplicate
-timestamps in every region, and no forecast-window overlap across the
-train/validation/test boundaries.
-
 \subsection{Endpoints and inference machinery}
 \label{subsec:endpoints}
 \textbf{Primary endpoint (EP-0).} The headline metric is the
 \emph{event-span unit MAE}: every test window whose forecast origin lies
 inside a POT cluster's exceedance span is assigned to that unit, window
-errors are averaged per unit first, and unit errors are then averaged
-within region. Because POT clusters chain exceedances separated by less
-than the declustering gap, a unit's exceedance span can last many days and
-most of its windows lie after the peak has passed (the 72\,h target
-interval contains the cluster peak for only 6--29\% of event windows,
-region-dependent). EP-0 is therefore a \emph{per-event-span mean forecast
-error}, not a peak-forecasting error. Companion endpoints
-(EP-1A pre-onset, EP-1B pre-peak, EP-2 at-peak, EP-3 all-window,
-EP-4 lead-time, EP-5 exceedance detection) are reported in the selection
-study where the selection criterion's convention diverges from the headline
-(Section~\ref{sec:selection}) and in the supplementary information.
+errors are averaged per unit first, unit errors then within region.
+Because POT clusters chain exceedances separated by less
+than the declustering gap, most of a unit's windows lie after the peak
+(the 72\,h target interval contains the cluster peak for only 6--29\% of
+event windows, region-dependent). EP-0 is therefore a
+\emph{per-event-span mean forecast error}, not a peak-forecasting error;
+companion endpoints (pre-onset, pre-peak, at-peak, all-window, lead-time,
+exceedance detection) are in the supplementary information, as is the
+selection criterion's divergence from the headline
+(Section~\ref{sec:selection}).
 
-\textbf{Inference.} All primary tests are per-event-unit paired comparisons
-within region and architecture: seed-averaged per-unit deltas with
-sign-flip permutation $p$ (exact enumeration for $\le$16 units, otherwise
-Monte Carlo with resolution floor $(b+1)/(n_{\text{boot}}+1)$), paired
-bootstrap 95\% CIs resampling \emph{units} (never windows), and storm-group
-cluster-block CIs (single-linkage union of units whose eligible-window
-origins lie within 48\,h) wherever same-storm clustering is plausible
-(Studies D and E); a sensitivity audit
-(\texttt{p3\_storm\_group\_sensitivity.json}) showed that at 48\,h and
-168\,h this rule merges no eligible units in the Study D/E regions (so
-there the cluster CI coincides with the per-unit bootstrap) and only a
-336\,h rule produces actual merging, at which granularity cluster-level
-inference is direction-only (Thames falls to 5 clusters). The five
-multiple-testing families are declared before
-their tests and never pooled:
-\begin{enumerate}
-    \item \textbf{Primary augmentation family} (Study A): 20
-    augmentation-versus-baseline comparisons, Bonferroni
-    $\alpha = 0.05/20 = 0.0025$.
-    \item \textbf{Architecture interaction} (Study A): 10 paired
-    TCN-minus-GRU contrasts, Bonferroni $\alpha = 0.005$.
-    \item \textbf{Regional heterogeneity} (Study A): per-arm homogeneity
-    tests under a cluster-block bootstrap null (zero exceedances in
-    $10^5$ draws reported at the simulation floor).
-    \item \textbf{Severity dependence} (Study A): 20 Spearman correlations
-    (5 regions $\times$ 4 arms), Holm-corrected.
-    \item \textbf{Selection regret} (Study D): descriptive oracle-regret
-    diagnostics over 10 region--seed cells; no significance testing on the
-    regret itself.
-\end{enumerate}
-Every run records exact git commit SHA, data file hashes, split manifest
-hash, seed lists, optimizer parameters, checkpoint SHA and wall-clock time.
-Raw licensed datasets and checkpoints are never committed; only derived
-result artifacts are.
+\textbf{Inference.} All primary tests are per-event-unit paired
+comparisons within region and architecture: seed-averaged per-unit deltas
+with sign-flip permutation $p$, paired bootstrap 95\% CIs resampling
+\emph{units} (never windows), and storm-group cluster-block CIs
+(single-linkage union of units whose eligible-window origins lie within
+48\,h) wherever same-storm clustering is plausible (Studies D and E); a
+sensitivity audit (\texttt{p3\_storm\_group\_sensitivity.json}) showed
+that at 48\,h and 168\,h this rule merges no eligible units in the Study D/E regions, and only a 336\,h rule produces actual merging, at which
+granularity cluster-level inference is direction-only
+(Section~\ref{sec:selection-seed}). The five multiple-testing families
+are declared before their tests and never pooled: (1) primary
+augmentation, 20 comparisons, Bonferroni $\alpha = 0.0025$; (2)
+architecture interaction, 10 paired TCN-minus-GRU contrasts, Bonferroni
+$\alpha = 0.005$; (3) regional heterogeneity, per-arm homogeneity tests
+under a cluster-block bootstrap null; (4) severity dependence, 20
+Spearman correlations, Holm-corrected; (5) selection regret, descriptive
+oracle-regret diagnostics over 10 region--seed cells. Every run records
+commit SHA, data and split-manifest hashes, seed lists, optimizer
+parameters and checkpoint SHA. Raw licensed datasets are never committed;
+only derived artifacts are, plus the six owner-trained Study E generator
+checkpoints required for exact reproduction (supplementary Section~S8).

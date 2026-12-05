@@ -5,15 +5,15 @@
 \contentsline {subsection}{\numberline {2.1}The sampler is not the problem}{4}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Three defects, three outcomes}{4}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Early DDPM pilot: a genuine but historical failure}{5}{subsection.2.3}%
-\contentsline {subsection}{\numberline {2.4}Noise schedule and training objective (historical pilot)}{5}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.4}Noise schedule and training objective (historical pilot)}{6}{subsection.2.4}%
 \contentsline {subsection}{\numberline {2.5}Seven families under one matched budget: the historical pilot benchmark}{6}{subsection.2.5}%
-\contentsline {subsection}{\numberline {2.6}Four generators under the historical fidelity gate}{6}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.6}Four generators under the historical fidelity gate}{7}{subsection.2.6}%
 \contentsline {section}{\numberline {3}Historical candidate zoo under the retired split}{7}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Three defects in the earlier significance analysis}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.1}Three defects in the earlier significance analysis}{8}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}Historical aggregates}{8}{subsection.3.2}%
-\contentsline {section}{\numberline {4}Historical physics-prior studies}{8}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Physics-guided Flow Matching (two regions, corrected run)}{8}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Six-arm physics ablation}{10}{subsection.4.2}%
+\contentsline {section}{\numberline {4}Historical physics-prior studies}{10}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Physics-guided Flow Matching (two regions, corrected run)}{10}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Six-arm physics ablation}{11}{subsection.4.2}%
 \contentsline {section}{\numberline {5}Bounded tail-calibration extension (historical, exploratory)}{12}{section.5}%
 \contentsline {section}{\numberline {6}Withdrawn claim: 100\%-budget seed robustness}{13}{section.6}%
 \contentsline {paragraph}{What was claimed.}{13}{section*.2}%
@@ -22,4 +22,8 @@
 \contentsline {subsection}{\numberline {7.1}Endpoint convention divergence}{13}{subsection.7.1}%
 \contentsline {subsection}{\numberline {7.2}Census arithmetic and the 707 defect}{14}{subsection.7.2}%
 \contentsline {subsection}{\numberline {7.3}Known discrepancies retained}{14}{subsection.7.3}%
-\contentsline {section}{\numberline {8}Provenance and reproduction}{14}{section.8}%
+\contentsline {section}{\numberline {8}Material relocated from the main text (word-limit compression)}{15}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Fidelity metric panel (Study B)}{15}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Frozen-split window counts and embargo internals}{15}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Census merge-rule sensitivity}{15}{subsection.8.3}%
+\contentsline {section}{\numberline {9}Provenance and reproduction}{15}{section.9}%
