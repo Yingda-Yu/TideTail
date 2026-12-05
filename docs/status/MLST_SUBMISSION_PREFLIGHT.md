@@ -176,5 +176,9 @@ deferred to editorial judgment.
 
 ## Push record
 
-- Final commit SHA: `99b5d55` (patch branch `trae/global-data-generative-research-20261031`).
+- Patch content commit: `3ce64cf` (parent `6cfa547`, the verified P7 HEAD).
+- Final HEAD: the commit immediately following `3ce64cf` on
+  `trae/global-data-generative-research-20261031` (SHA-record commit; final
+  SHA reported in the delivery handoff, since a file cannot contain its own
+  commit hash).
 - PR #23 status: OPEN + DRAFT (unchanged). Main not merged. Nothing submitted.
