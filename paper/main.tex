@@ -1,0 +1,105 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[htt]{hyphenat}
+\usepackage{hyperref}
+\usepackage{natbib}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+\title{\textbf{Beyond Generative Fidelity: When Synthetic Data Helps
+Extreme-Event Forecasting in Scientific Machine Learning}\\[0.4em]
+\large Evidence from Five Coastal Regions}
+
+\author{Yingda Yu \and Tong Mengxue \and Rong Jia}
+\date{\today\\\textit{Preprint --- retrospective test split; see
+Section~\ref{sec:discussion} for scope and limitations}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Generative augmentation is the standard response to the scarcity of extreme
+events in scientific training data, yet its evaluations often rest on three
+unexamined assumptions: that sliding windows are independent samples, that
+generator fidelity predicts downstream value, and that single-seed,
+single-region results generalise. We report a five-region, event-resolved
+evaluation programme (New York Bight, US Gulf Coast, Charleston, Southeast
+Australia, Thames/North Sea; 2015--2024) for the 96\,h$\rightarrow$72\,h
+prediction of the non-tidal coastal water-level residual, organised as five
+studies with declared evidence status. \textbf{Study A}: across 180 regional
+event units and 20 pre-specified augmentation contrasts, 12 survive
+Bonferroni correction --- six improvements and six harms --- with regional
+heterogeneity confirmed by a cluster-block bootstrap and effects attenuating
+at high event severity. \textbf{Study B}: of 70 frozen generative
+checkpoints spanning seven configurations, 67 reconstruct faithfully and
+three carry invalid numerical state; event-level fidelity remains
+inconclusive at 2024 event counts, and checkpoint acceptance is not fidelity
+acceptance. \textbf{Study C}: across 120 matched generator/downstream pairs,
+evaluated fidelity metrics do not reliably establish downstream utility
+(27 sign-inconsistent, 27 inconclusive, 6 weak and directionally mixed, of
+60 associations). \textbf{Study D}: under an exactly matched 25\%
+augmentation budget on the 2024 retrospective test year, per-region
+selection by 2021 validation error alone is near-oracle in 9 of 10
+region--seed cells (regret $\le 0.0024$~m), with one instructive failure
+(US Gulf Coast, ${\sim}0.017$~m worse than Real-only), and stronger simple
+baselines bound the gains: a linear ridge beats the GRU anchor in
+Charleston while the reverse holds in Thames/North Sea. \textbf{Study E}:
+with the augmentation-budget defect repaired, the Flow Matching benefit in
+Charleston and the harm in Thames/North Sea are direction-robust across
+generator seeds (8/8 cells each), and downstream-initialisation variance
+dominates generator-seed variance where augmentation helps. The
+contribution is an event-aware, budget-matched, validation-driven
+evaluation and selection framework --- not a new generative architecture.
+\end{abstract}
+
+\input{sections/1-introduction}
+\input{sections/2-related-work}
+\input{sections/3-protocol}
+\input{sections/4-method}
+\input{sections/5-fidelity}
+\input{sections/6-regional-effects}
+\input{sections/7-matched-controls}
+\input{sections/8-selection-seed}
+\input{sections/9-discussion}
+\input{sections/10-conclusion}
+
+\section*{Data availability}
+All derived artifacts required to reproduce every number in this paper are
+committed to the public project repository
+(\url{https://github.com/Yingda-Yu/TideTail}): immutable result artifacts
+under \texttt{data/results/} (JSON/CSV, SHA256-referenced), frozen
+prediction arrays under \texttt{data/predictions/}, event-set audits and
+window/unit mappings, and the figure-generation scripts with their registry.
+These are \emph{derived} products (result statistics, model predictions,
+per-event mappings), not raw observations. The raw observed water-level
+records are subject to the licensing terms of their original providers and
+are not redistributable here; Hong Kong records were excluded from the
+programme pending licence confirmation. The FES2022 tidal solution is
+available from AVISO under its own licence, and the ERA5 reanalysis (used
+only in the supplementary physics studies) is available from the Copernicus
+Climate Data Store. No versioned external archive (DOI) of the repository
+exists at submission time; depositing a snapshot with a DOI at acceptance
+is a designated owner decision. Researchers can therefore access all code,
+derived artifacts and reproduction pipelines publicly, but must obtain the
+raw gauge records directly from the original providers under their
+respective licences.
+
+\section*{Code availability}
+All code --- data preparation, generator and forecaster implementations,
+evaluation endpoints, statistical audits, the storm-grouping sensitivity
+check, figure scripts and the full regression test suite --- is contained
+in the same public repository
+(\url{https://github.com/Yingda-Yu/TideTail}), pinned at the submission
+commit. Every result artifact records its producing script, git commit SHA
+and SHA256 provenance; the regression suite
+(\texttt{python3 -m pytest tests/}) guards the artifact--manuscript
+consistency checks, including the persisted numerical-verification script
+\texttt{scripts/verify\_manuscript\_numbers.py}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
