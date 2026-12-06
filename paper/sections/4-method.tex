@@ -1,28 +1,17 @@
 \section{Method: Generators, Forecasters and Augmentation Strategies}
 \label{sec:method}
 
-\subsection{Pipeline}
-Figure~\ref{fig:pipeline} shows the comparison the paper is built around.
-A conditional generator consumes the 96~h history of the non-tidal
-residual; synthetic residuals are appended to the real training set under
-an \emph{exactly matched} augmentation budget (Section~\ref{subsec:strategies}),
-and a GRU or TCN forecaster is trained on a budget held fixed across
-arms. The real-only arm (S0) uses the identical budget, split and
-architecture, so differences isolate the augmentation content.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/W27_schematic.pdf}
-\caption{Evaluation pipeline. All arms share the frozen split, the residual
-target and the downstream budget; arms differ only in the content of the
-25\% augmentation budget.}
-\label{fig:pipeline}
-\end{figure}
+A conditional generator consumes the 96\,h history of the non-tidal residual;
+synthetic residuals are appended to the real training set under an
+\emph{exactly matched} augmentation budget (Section~\ref{subsec:strategies});
+and a GRU or TCN forecaster is trained on a budget held fixed across arms.
+The real-only arm (S0) uses the identical budget, split and architecture,
+so differences isolate the augmentation content.
 
 \subsection{Generators}
 \label{subsec:generators}
 Seven conditional generator configurations are used across the programme,
-all consuming the 96\,h history of the non-tidal residual as conditioning:
+all conditioned on the 96\,h history of the non-tidal residual:
 (1) \textbf{Flow Matching (standard)}, a velocity-field network (27{,}937
 parameters) regressing the conditional velocity on straight-line
 interpolants \citep{lipman2023flow}, sampled by fixed-step Euler
@@ -48,17 +37,15 @@ directly comparable to the residual-native families
 fixed defaults --- ten epochs, batch size 256, identical optimiser
 settings, two generator seeds (42, 99), zero hyperparameter search, no
 model selection. The benchmark therefore measures
-\emph{implementations at a fixed budget}, not families at their best;
-parameter counts and realised optimiser steps are disclosed per cell.
+\emph{implementations at a fixed budget}, not families at their best.
 
 \subsection{Forecasters}
 \label{subsec:forecasters}
-All forecasters consume 96~h of hourly history and produce 72~h of
+All forecasters consume 96\,h of hourly history and produce 72\,h of
 forecast under the same train-only normalization; missing-value masks
 are concatenated as an extra input channel. The \textbf{GRU
 encoder--decoder} maps the history into a hidden state with a 2-layer GRU
-encoder and autoregressively produces 72 forecast steps; hidden size
-keeps the parameter count of the same order as the generator budgets. The
+encoder and autoregressively produces 72 forecast steps. The
 \textbf{Temporal Convolutional Network} stacks dilated causal 1D
 convolutions (dilation $\{1,2,4,8\}$) with a receptive field covering the
 full 96-hour history and projects the final hidden state to all 72
@@ -66,24 +53,21 @@ horizons at once (non-autoregressive).
 
 \paragraph{Stronger simple baselines (honesty bound).} Because a learned
 forecaster must beat simple baselines before augmentation deltas acquire
-meaning, Study D audits two simple models under the identical protocol
-and endpoint: a multi-output \textbf{linear ridge} (per-position ridge
-regression on the 96\,h history, train-only standardization,
-validation-only regularisation calibration) and \textbf{LightGBM}
-gradient-boosted trees with validation-only early stopping; persistence
-is reported as a floor. They receive no augmentation and bound the
-practical meaning of every augmentation effect
+meaning, the matched-budget study audits a multi-output \textbf{linear
+ridge} (per-position ridge regression on the 96\,h history,
+validation-only regularisation calibration) and \textbf{LightGBM} with
+validation-only early stopping, under the identical protocol and endpoint;
+persistence is reported as a floor. They receive no
+augmentation and bound the practical meaning of every augmentation effect
 (Section~\ref{sec:matched}).
 
 \subsection{Augmentation strategies under an exactly matched budget}
 \label{subsec:strategies}
-Five strategies are compared in Studies D and E. \emph{All augmentations
-modify the training set only}; validation and test data are never
-augmented. The budget rule is exact: \emph{every augmented strategy adds
-precisely 25\% extra training windows} (e.g.\ $+17{,}492$ windows on
-Charleston's 69{,}970-window training set), so the selection criterion is
-isolated from training-set size and rankings cannot be confounded by
-budget.
+Five strategies are compared in the matched-budget and seed-robustness
+studies. \emph{All augmentations modify the training set only}; validation
+and test data are never augmented. The budget rule is exact: \emph{every
+augmented strategy adds precisely 25\% extra training windows}, so
+rankings cannot be confounded by budget.
 
 \begin{enumerate}
     \item \textbf{S0 --- Real-only.} No augmentation; the baseline.
@@ -111,10 +95,39 @@ budget.
 S1u25/S1e25/S2n25 are non-generative controls: if the Flow Matching benefit
 were merely ``more data'' or ``more emphasis on extreme windows'', the
 matched controls should reproduce it. Downstream training uses the GRU
-forecaster with a fixed F1 budget (8{,}000 optimizer steps, batch 256,
+forecaster with a fixed budget (8{,}000 optimizer steps, batch 256,
 lr $10^{-3}$) and downstream seeds $\{42, 99\}$ per region--seed cell.
-Earlier internal waves with unmatched budgets and a retired 8:1:1
-split (the historical candidate zoo and seed-robustness comparison)
-survive only in the supplementary information, labelled historical and
-never merged with the primary results
+Earlier internal comparisons with unmatched budgets and a retired 8:1:1
+split survive only in the supplementary information, labelled
+historical and never merged with the primary results
 (Section~\ref{sec:selection-seed}, supplementary Section~S6).
+
+\subsection{Endpoints and statistical procedures}
+\label{subsec:endpoints}
+\textbf{Primary endpoint (EP-0).} The headline metric is the
+\emph{event-span unit MAE}: every test window whose forecast origin lies
+inside a POT cluster's exceedance span is assigned to that unit, window
+errors are averaged per unit first, unit errors then within region.
+Because POT clusters chain exceedances, most of a unit's windows lie
+after the peak
+(the 72\,h target interval contains the cluster peak for only 6--29\% of
+event windows, region-dependent). EP-0 is therefore a
+\emph{per-event-span mean forecast error}, not a peak-forecasting error;
+companion endpoints and the selection criterion's divergence from the
+headline are in the supplementary information and
+Section~\ref{sec:selection}.
+
+\textbf{Inference.} All primary tests are per-event-unit paired
+comparisons within region and architecture: seed-averaged per-unit deltas
+with sign-flip permutation $p$, paired bootstrap 95\% CIs resampling
+\emph{units} (never windows), and storm-group cluster-block CIs wherever
+same-storm clustering is plausible
+(Section~\ref{subsec:census}). The five multiple-testing families
+are declared before their tests and never pooled: 20 primary augmentation
+contrasts (Bonferroni $\alpha = 0.0025$); 10 architecture-interaction
+contrasts (Bonferroni $\alpha = 0.005$); per-arm regional-homogeneity
+tests under a cluster-block bootstrap null; 20 severity Spearman
+correlations (Holm-corrected); and descriptive selection-regret
+diagnostics over 10 region--seed cells. Every run records
+commit SHA, data and split-manifest hashes, seed lists, optimizer
+parameters and checkpoint SHA.

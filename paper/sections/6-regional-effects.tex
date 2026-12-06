@@ -1,39 +1,40 @@
-\section{Study A: Regional, Architectural and Severity Effects}
+\section{Regional forecasting effects of augmentation}
 \label{sec:regional}
 
-Study A is the expanded retrospective evaluation: five regions, 180
-regional event units (Table~\ref{tab:census}), the frozen calendar split
-of Section~\ref{sec:protocol}, and the pre-specified primary family of 20
-augmentation-versus-baseline comparisons: $\{\text{standard-FM},
+RQ1 asks whether generative augmentation improves extreme-event
+forecasting. The primary evaluation is deliberately narrow: five regions,
+180 regional event units (Table~\ref{tab:census}), the frozen calendar
+split of Section~\ref{sec:protocol}, and a pre-specified family of 20
+augmentation-versus-baseline contrasts: $\{\text{standard-FM},
 \text{tail-aware-FM}\} \times \{\text{GRU}, \text{TCN}\}$ against
-real-only A0, per region, generator seeds $\{42, 99\}$ and
-three downstream seeds averaged per cell. All deltas are per-event-unit
-paired changes in EP-0 event-span MAE (Section~\ref{subsec:endpoints}).
+real-only A0, per region, generator seeds $\{42, 99\}$ and three
+downstream seeds averaged per cell. All deltas are per-event-unit paired
+changes in EP-0 event-span MAE (Section~\ref{subsec:endpoints}).
 
-\subsection{Primary family: 12 of 20 survive, splitting exactly 6/6}
+\subsection{Primary contrasts: 12 of 20 survive, splitting exactly 6/6}
 \label{subsec:regional-primary}
 
 \textbf{12 of the 20 pre-specified comparisons survive Bonferroni
 correction at $\alpha = 0.0025$ --- six beneficial and six harmful.}
 Table~\ref{tab:five-region} reports the full family;
-Figure~\ref{fig:five-region} visualises it. Augmentation
-\emph{helps} in Southeast Australia (all four
-cells improve, $-1.29\%$ to $-3.02\%$, $p \le 0.0005$, seed-robust) and for
-the Gulf Coast TCN ($-1.29\%$ and $-1.11\%$, $p = 0.0001$); it is
-seed-robustly \emph{harmful} in Thames/North Sea (all four cells
-$+3.44\%$ to $+4.31\%$, $p = 0.0001$) and in Charleston TCN ($+1.55\%$ and
-$+1.56\%$, $p = 0.0001$); New York Bight is null-to-mixed (GRU null; TCN
-$-0.71\%$ at $p = 0.0095$, below the correction threshold). Thames is the
+Figure~\ref{fig:forest} displays every contrast in absolute millimetres.
+Augmentation \emph{helps} in Southeast Australia (all four cells improve,
+$-1.29\%$ to $-3.02\%$, $p \le 0.0005$, seed-robust) and for the Gulf
+Coast TCN ($-1.29\%$ and $-1.11\%$, $p = 0.0001$); it is seed-robustly
+\emph{harmful} in Thames/North Sea (all four cells $+3.44\%$ to $+4.31\%$,
+$p = 0.0001$) and in Charleston TCN ($+1.55\%$ and $+1.56\%$,
+$p = 0.0001$); New York Bight is null-to-mixed (GRU null; TCN $-0.71\%$ at
+$p = 0.0095$, below the correction threshold). Thames is the
 architecture-pattern exception: GRU harm ($+4.31\%$) exceeds TCN harm
 ($+3.44\%$).
 
 \begin{table}[t]
 \centering
-\caption{Study A: five-region expanded evaluation. EP-0 event-span MAE
-delta vs.\ real-only A0 (\%), seed-averaged over generator seeds
-$\{42, 99\}$ and downstream seeds, with sign-flip permutation $p$ on
-seed-averaged per-event-unit paired deltas. Units = independent POT event
-units in 2022--2024. All generators are fidelity-INCONCLUSIVE at the tail
+\caption{Regional evaluation (RQ1): EP-0 event-span MAE delta vs.\ real-only
+A0 (\%), seed-averaged over generator seeds $\{42, 99\}$ and downstream
+seeds, with sign-flip permutation $p$ on seed-averaged per-event-unit
+paired deltas. Units = independent POT event units in 2022--2024. All
+generators are fidelity-INCONCLUSIVE at the tail
 (Section~\ref{sec:fidelity-b}). Positive $\Delta$ = harm; Bonferroni
 $\alpha = 0.0025$ over 20 comparisons. A0 columns are absolute EP-0 unit
 MAE in metres (datum caveat, Table~\ref{tab:datum-audit}); absolute levels
@@ -55,17 +56,26 @@ Thames/N.\ Sea & 32 & 0.239 & 0.229 & $+4.31^{*}$ & $+3.44^{*}$ & $+4.30^{*}$ & 
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/W32_five_region_effects.pdf}
-\caption{The 20 primary five-region comparisons (mean EP-0 event-span MAE
-change vs.\ no augmentation, \%; error bars are generator-seed standard
-deviations). Filled markers survive Bonferroni $\alpha=0.0025$; open
-markers do not. Blue = augmentation improves, red = augmentation harms.
-The dominant pattern is regional: all four cells improve in Southeast
-Australia, all four harm in Thames/North Sea, the Gulf TCN pair improves,
-the Charleston TCN pair harms, and NY Bight is null throughout.}
-\label{fig:five-region}
+\includegraphics[width=\textwidth]{figures/W33_fig4_forest.pdf}
+\caption{Forest plot of the 20 pre-specified augmentation contrasts (RQ1).
+(a) Mean change in EP-0 extreme-event unit MAE versus Real-only training,
+in absolute millimetres with 95\% CIs (negative = augmentation improves),
+for standard and tail-aware Flow Matching augmentation crossed with GRU
+(circles) and TCN (squares), seed-averaged; the number of independent
+event units per contrast is annotated beside each row label; filled
+markers survive Bonferroni correction ($\alpha = 0.0025$ over 20
+contrasts, 168\,h event grouping), open markers do not. The pattern is
+regional: all four Southeast Australia cells improve, all four
+Thames/North Sea cells harm, the Gulf Coast TCN pair improves, the
+Charleston TCN pair harms, New York Bight is null throughout. (b)
+Storm-group clustered sensitivity for the Flow Matching GRU arm in
+Charleston and Thames/North Sea: deltas versus Real-only with 168\,h
+(filled) and 336\,h (open) storm-group cluster-block CIs, per downstream
+seed; every cell keeps the sign of its regional effect at both
+cluster granularities.}
+\label{fig:forest}
 \end{figure}
 
 The 6/6 split is the paper's central empirical fact: \emph{generative
@@ -76,49 +86,79 @@ overall generator fidelity status does not predict which
 over-generates tails ($q95$ exceedance $2.6\times$, $q99$ $6.0\times$)
 yet improves forecasts there, while the under-dispersed Thames generator
 (scale $0.82$--$0.86$) harms: bulk dispersion fidelity alone is a poor
-predictor of downstream value, the pattern Study C quantifies. One
-reading discipline applies throughout: the deltas are relative
-percentages of each region's own A0 error, and regional variability
-differs by roughly $5\times$ (Table~\ref{tab:datum-audit}), so equal
-percentages are not equal absolute magnitudes across regions.
+predictor of downstream value, the pattern Section~\ref{sec:matched}
+quantifies. A reading discipline applies: deltas are
+percentages of each region's own A0 error, and regional
+variability differs by roughly $5\times$ (Table~\ref{tab:datum-audit}), so
+equal percentages are not equal absolute magnitudes --- hence the
+millimetre scale of Figure~\ref{fig:forest}.
 
-\subsection{Architecture interaction: significant only where augmentation helps}
+\subsection{Architecture and severity dependence}
 \label{subsec:regional-interaction}
 
-A direct paired interaction test on matched event units (TCN effect minus
-GRU effect, seed-averaged, same POT units; 10 comparisons, Bonferroni
+RQ2 asks how architecture and severity moderate these outcomes. A paired
+interaction test on matched event units (TCN effect minus GRU
+effect, seed-averaged; 10 comparisons, Bonferroni
 $\alpha = 0.005$) shows \textbf{4 of 10 comparisons surviving, all in
-beneficial regions} (Figure~\ref{fig:arch-interaction}): US Gulf
-(standard arm $-2.09$~mm,
-$p_{\text{bonf}} = 0.001$, CI $[-2.98,-1.27]$; tail-aware arm $-2.06$~mm,
-$p_{\text{bonf}} = 0.001$) and Southeast Australia (standard arm
-$-1.29$~mm, $p_{\text{bonf}} = 0.004$; tail-aware arm $-1.22$~mm,
-$p_{\text{bonf}} = 0.008$). Eight of ten interactions are negative (TCN
-benefits more or suffers less), but in the two harm-dominated regions the
-direction either reverses (Charleston: TCN harmed more, $+0.76$~mm,
-$p = 0.014$ uncorrected) or is drowned by event variance (Thames:
-$-2.41$~mm, $p = 0.18$, CI $[-5.92, +0.83]$).
+beneficial regions} (Figure~\ref{fig:arch-severity}a): US Gulf (standard
+arm $-2.09$~mm, $p_{\text{bonf}} = 0.001$, CI $[-2.98,-1.27]$; tail-aware
+arm $-2.06$~mm, $p_{\text{bonf}} = 0.001$) and Southeast Australia
+(standard arm $-1.29$~mm, $p_{\text{bonf}} = 0.004$; tail-aware arm
+$-1.22$~mm, $p_{\text{bonf}} = 0.008$). Eight of ten interactions are
+negative (TCN benefits more or suffers less), but in the two
+harm-dominated regions the direction either reverses (Charleston: TCN
+harmed more, $+0.76$~mm, $p = 0.014$ uncorrected) or is drowned by event
+variance (Thames: $-2.41$~mm, $p = 0.18$, CI $[-5.92, +0.83]$).
 
 The supported statement is deliberately narrow: \emph{where augmentation
 helps, TCN extracts a significantly larger benefit than GRU; where
 augmentation harms, the two architectures differ insignificantly and the
 sign varies}. ``TCN responds more to augmentation'' is not a law;
 mechanistic accounts are hypotheses, not findings
-(Section~\ref{subsec:disc-arch}). Tail-awareness never changes the
+(Section~\ref{sec:discussion}). Tail-awareness never changes the
 qualitative conclusion (paired cells differ by $\le 0.3$ percentage
 points).
 
-\begin{figure}[t]
+Per-event severity analysis (Spearman $\rho$ between per-event effect and
+event peak residual, 20 region--arm cells, Holm-corrected;
+Figure~\ref{fig:arch-severity}b) sharpens the regional picture. In
+Southeast Australia the benefit \emph{shrinks} as events grow more severe
+($\rho = +0.60$ to $+0.74$ across arms, Holm-significant for three arms;
+median split $-2.14\%$ low-severity versus $-0.42\%$ high-severity). In
+Thames and Charleston the harm shrinks with severity ($\rho = -0.34$ to
+$-0.68$, Holm-significant for five region--arm cells; Thames median split
+$+10.09\%$ versus $+1.81\%$). Gulf Coast and NY Bight show no severity
+gradient ($|\rho| \le 0.11$). No seasonal moderation survives Holm
+correction anywhere (adjusted $p > 0.15$; 2--15 events per season cell).
+The mechanism statement is symmetric:
+augmentation acts mainly on low-to-moderate severity events, in beneficial
+and harmful regions alike --- the single most operationally relevant
+finding of the regional analysis, and the opposite of what tail-motivated
+augmentation is asked to deliver.
+\label{subsec:regional-severity}
+
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.9\textwidth]{figures/W32_arch_interaction.pdf}
-\caption{Paired architecture interaction contrasts (TCN augmentation effect
-minus GRU augmentation effect, matched event units, seed-averaged, mm).
-Black edges mark the 4 of 10 comparisons surviving Bonferroni correction at
-the family-wise $\alpha=0.05$ (raw threshold $\alpha/n=0.005$): US Gulf
-standard and tail-aware, Southeast Australia standard and tail-aware. Where
-augmentation helps, TCN extracts a significantly larger benefit; where it
-harms, the architecture difference is insignificant and mixed in sign.}
-\label{fig:arch-interaction}
+\includegraphics[width=\textwidth]{figures/W33_fig7_arch_severity.pdf}
+\caption{Architecture and severity dependence of augmentation effects, with
+the generator-seed check (RQ2). (a) Paired architecture interaction
+contrasts: TCN augmentation effect minus GRU augmentation effect on
+matched event units, in millimetres (positive = TCN harmed more), for the
+standard (circles) and tail-aware (squares) Flow Matching arms, with 95\%
+CIs; filled markers survive Bonferroni correction ($\alpha = 0.005$ over
+10 contrasts) --- the two Gulf Coast and two Southeast Australia
+contrasts. (b) Spearman $\rho$ between the per-event augmentation effect
+and event severity (peak residual) for all four arms and five regions;
+boxed cells are Holm-significant ($p < 0.05$); positive $\rho$ (red) means
+harm grows with severity, negative $\rho$ (blue) means harm concentrates
+in weak events. (c) Generator-seed robustness, evaluated only in
+Charleston and Thames/North Sea: EP-0 delta versus Real-only for generator
+seeds GS2/GS3/GS5 (circles) per downstream seed, with unit-bootstrap 95\%
+CIs (thin lines) and storm-group cluster-block CIs (thick translucent
+lines); grey squares mark the primary generator seed (GS42) reference
+deltas. Both regional effects are direction-robust across all four
+generator seeds (Section~\ref{sec:selection-seed}).}
+\label{fig:arch-severity}
 \end{figure}
 
 \subsection{Regional heterogeneity is a tested finding}
@@ -143,46 +183,14 @@ to within-region clustering while across-region dependence is not
 modelled. Region identity is a tested moderator of the augmentation
 effect, not a descriptive pattern.
 
-\subsection{Severity dependence: effects attenuate where it matters most}
-\label{subsec:regional-severity}
-
-Per-event severity analysis (Spearman $\rho$ between per-event effect and
-event peak residual, 20 region--arm cells, Holm-corrected;
-Figure~\ref{fig:heterogeneity}) sharpens the regional picture. In Southeast
-Australia the benefit \emph{shrinks} as events grow more severe
-($\rho = +0.60$ to $+0.74$ across arms, Holm-significant for three arms;
-median split $-2.14\%$ low-severity versus $-0.42\%$ high-severity). In
-Thames and Charleston the harm shrinks with severity ($\rho = -0.34$ to
-$-0.68$, Holm-significant for five region--arm cells; Thames median split
-$+10.09\%$ versus $+1.81\%$). Gulf Coast and NY Bight show no severity
-gradient ($|\rho| \le 0.11$). No seasonal moderation survives Holm
-correction anywhere (adjusted $p > 0.15$; 2--15 events per season cell)
---- a null reported as such. The mechanism statement is symmetric:
-augmentation acts mainly on low-to-moderate severity events, in
-beneficial and harmful regions alike --- the single most operationally
-relevant finding of Study A, and the opposite of what tail-motivated
-augmentation is asked to deliver.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{figures/W32_heterogeneity_severity.pdf}
-\caption{Spearman correlation between the per-event augmentation effect and
-event severity (peak residual), for all four augmentation arms and five
-regions. Boxed cells are Holm-significant ($p<0.05$). Positive $\rho$ (red):
-harm grows with severity (Southeast Australia, where the benefit erodes
-toward the most severe events). Negative $\rho$ (blue): harm concentrates
-in weak events (Thames, Charleston).}
-\label{fig:heterogeneity}
-\end{figure}
-
-\subsection{Scope of Study A}
-All 2022--2024 inference is retrospective (Section~\ref{subsec:splits});
-per-unit $p$-values are read as conditional on the storm-group clustering
-audit (supplementary Section~S7), and the 180 regional event units are
-not 180 independent storms --- declustering is within-region, so every
-$p$-value is a within-region paired statement and heterogeneity is tested
-on region-level estimates, never pooled units. Study A's effect map is
-the quantity Studies C--E interrogate: what predicts it (nothing in the
-fidelity panel, Section~\ref{sec:fidelity-utility}), what contains it
-(stronger simple baselines, Section~\ref{sec:matched}), and what selects
-it (validation utility, Section~\ref{sec:selection}).
+\paragraph{Scope.} All 2022--2024 inference is retrospective
+(Section~\ref{subsec:splits}); per-unit $p$-values are conditional
+on the storm-group clustering audit (supplementary Section~S7), and the
+180 regional event units are not 180 independent storms --- declustering
+is within-region, so every $p$-value is a within-region paired statement
+and heterogeneity is tested on region-level estimates, never pooled units.
+This effect map is the quantity the remaining sections interrogate: what
+predicts it (nothing in the fidelity panel,
+Section~\ref{sec:fidelity-utility}), what contains it (stronger simple
+baselines, Section~\ref{subsec:stronger-baselines}), and what selects it
+(validation utility, Section~\ref{sec:selection}).

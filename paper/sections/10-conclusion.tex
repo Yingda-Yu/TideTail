@@ -1,66 +1,42 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We asked when generative augmentation helps extreme coastal water-level
-forecasting. The answer assembled across five studies is not ``yes'' or
-``no'' but a measured map of dependence, together with a decision
-procedure: the effect is region- and architecture-dependent, moderated by
-event severity, poorly predicted by the generator's global distributional
-fidelity --- and nonetheless selectable by validation utility alone, with
-a quantified failure mode.
+We asked when generative augmentation helps extreme-event forecasting of
+the coastal water-level residual, across five regions with event-resolved,
+budget-matched, multiplicity-controlled evaluation. The answer is a
+measured map of dependence with a decision procedure attached. Of 20
+pre-specified augmentation-versus-baseline
+contrasts, 12 survive Bonferroni correction, splitting exactly six
+beneficial and six harmful: augmentation improves all four cells in
+Southeast Australia and the Gulf Coast TCN pair, harms all four cells in
+Thames/North Sea and the Charleston TCN pair, and leaves New York Bight
+null-to-mixed. Effects attenuate at high event severity wherever a
+severity gradient exists --- the opposite of what tail-motivated
+augmentation is asked to deliver.
 
-\textbf{What is established (Studies A--E, one frozen protocol, one
-audited census).} Of 20 pre-specified augmentation-versus-baseline
-comparisons, 12 survive Bonferroni correction, splitting exactly six
-beneficial and six harmful (Study A): all four augmentation cells improve
-in Southeast Australia, all four harm in Thames/North Sea, the Gulf Coast
-TCN pair improves, the Charleston TCN pair harms, and New York Bight is
-null-to-mixed. Regional heterogeneity is a tested finding, architecture
-interaction survives correction only where augmentation helps, and
-effects attenuate at high severity wherever a severity gradient exists
---- the opposite of what tail-motivated augmentation is asked to deliver.
-Of 70 frozen generator checkpoints, 67 reconstruct faithfully and three
-carry invalid numerical state; event-level fidelity is inconclusive at
-2024 event counts; checkpoint acceptance is an engineering statement, not
-fidelity acceptance (Study B). Across 60 matched fidelity--utility rank
-associations, 27 are sign-inconsistent, 27 inconclusive, and 6 weak and
-directionally mixed: evaluated fidelity metrics did not reliably
-establish downstream utility (Study C).
+Fidelity does not certify utility. Of 70 frozen generator checkpoints, 67
+are numerically compatible and three carry invalid numerical state;
+event-level fidelity is inconclusive at 2024 event counts; and across 60
+matched rank associations the evaluated fidelity metrics are 27 times
+sign-inconsistent, 27 inconclusive, and 6 weak and directionally mixed.
+What did discriminate is measurement of the task itself: selecting the
+augmentation strategy by 2021 validation error alone is near-oracle in 9
+of 10 region--seed cells, with one instructive failure reported in full,
+while a linear ridge versus GRU reversal across regions shows that model
+class and augmentation are both regional choices. With a budget defect
+repaired, the Charleston benefit and the Thames harm are direction-robust
+across four generator seeds, and downstream-initialisation variance
+dominates generator-seed variance exactly where augmentation helps.
 
-\textbf{What the decision procedure adds (Studies D--E).} Under an exact
-25\% matched budget across five strategies, non-generative controls do
-not reproduce the Flow Matching benefit, and the Thames harm survives
-budget matching --- content, not quantity, drives both. A validation-only
-selection rule is near-oracle in 9 of 10 region--seed cells with one
-instructive failure (US Gulf Coast, selected policy worse than Real-only
-on the retrospective test), reported in full. Stronger simple baselines
-bound the gains: a linear ridge beats the learned GRU anchor in
-Charleston while the reverse holds in Thames --- model class and
-augmentation are both regional choices. With the budget defect repaired,
-the Charleston benefit is direction-robust across four generator seeds,
-the Thames harm direction-robust and magnitude-stable, and
-downstream-initialisation variance dominates generator-seed variance
-exactly where augmentation helps (Study E).
-
-\textbf{What is preserved as negative, and corrected in public.} The
-historical 100\%-budget seed-robustness claim is withdrawn rather than
-reinterpreted; the historical candidate zoo yields zero seed-robust
-findings; the bounded tail-calibration extension does not rescue the
-harmful region; the six-arm physics ablation is bounded and negative with
-its only surviving contrasts harmful; two of three attempted generator
-repairs made sampling worse. Reporting these plainly is part of the
-contribution: the alternative --- re-tuning until the number moves --- is
-precisely how this literature acquires effects that do not replicate.
-
-\textbf{What would strengthen the answer.} An untouched confirmatory test
-period beyond 2024 with 30--40 independent units per region; more
-generator seeds and regions in the seed-robustness design; fidelity
-metrics designed for event-level tail reconstruction rather than bulk
-distribution; a receptive-field ablation to test the
-architecture-interaction account; and a physics arm that encodes
-governing equations rather than statistical regularisation. The
-infrastructure for all of these exists in this repository, and every
-number in this paper traces to an immutable artifact. We do not claim
-universal benefit, a new generative architecture, prospective validation,
-or operational storm-surge forecasting; we claim a protocol for deciding,
-region by region, whether the augmentation is worth its risk.
+The central message is methodological. Synthetic-data quality should be
+evaluated relative to the scientific prediction task it is intended to
+improve --- not by distributional scores alone, and not by global
+averages that hide regional sign structure. What would strengthen the
+evidence: an untouched confirmatory test period beyond 2024 with 30--40
+independent units per region; more generator seeds and regions in the
+seed-robustness design; fidelity metrics designed for event-level tail
+reconstruction; and a receptive-field ablation for the architecture
+account. We do not claim universal benefit, a new generative
+architecture, prospective validation or operational storm-surge
+forecasting; we claim a protocol for deciding, region by region, whether
+the augmentation is worth its risk.

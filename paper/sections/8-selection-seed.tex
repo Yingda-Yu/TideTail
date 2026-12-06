@@ -1,26 +1,27 @@
-\section{Utility-Aware Selection and Seed Robustness}
+\section{Validation-based selection and seed robustness}
 \label{sec:selection}
 
-\subsection{Selection by validation error alone}
+\subsection{Selecting augmentation by validation error alone}
 \label{subsec:selection-rule}
 
-Study C showed that fidelity does not rank augmentation policies. The
-operational alternative is to \emph{measure} utility where it can be
-measured honestly: on validation data, before the test period is touched.
-Per (region, downstream seed), the rule chooses the strategy minimising
-the \textbf{2021 validation all-window MAE}; the decision is written down
+The matched matrix showed that fidelity does not rank augmentation
+policies (Section~\ref{sec:fidelity-utility}). The operational alternative
+is to \emph{measure} utility where it can be measured honestly: on
+validation data, before the test period is touched. Per (region,
+downstream seed), the rule chooses the strategy minimising the
+\textbf{2021 validation all-window MAE}; the decision is written down
 before any test evaluation is inspected; the diagnostic is the oracle
 regret, $|\text{EP-0(test, selected)} - \text{EP-0(test, best-on-test)}|$.
 One convention divergence: the \emph{selection criterion} is validation
 \textbf{all-window} error, the \emph{headline} endpoint retrospective
 \textbf{event-span} (EP-0) error --- intentional, because all-window
-validation error is the only pre-test quantity, and its consequences are
-exactly what the regret quantifies.
+validation error is the only pre-test quantity, and the regret quantifies
+its consequences.
 
 \subsection{Result: near-oracle in 9 of 10 cells, one instructive failure}
 \label{subsec:selection-result}
 
-Figure~\ref{fig:utility-selection} overlays the selection decisions on
+Figure~\ref{fig:selection} overlays the selection decisions on
 the 50 matched cells (6--15 EP-0 units per region--seed cell,
 Section~\ref{subsec:matched-design}). \textbf{In 9 of 10 region--seed
 cells the validation-only rule selects a policy whose retrospective EP-0
@@ -34,15 +35,20 @@ so.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/P5_utility_selection.pdf}
-\caption{Study D selection overlay. Per region and downstream seed (light
-and dark bars): the 2021 validation all-window MAE of each strategy --- the
-selection criterion. Black edges mark the strategy chosen by validation
-error alone; the panel annotation gives the maximum oracle regret (gap
-between the selected policy's retrospective EP-0 error and the best-on-test
-policy's) over the two downstream seeds. Nine of ten panels show regret
-$\le 0.0024$~m; the US Gulf panel shows the $+0.0170$~m failure.}
-\label{fig:utility-selection}
+\includegraphics[width=\textwidth]{figures/W33_fig6_selection.pdf}
+\caption{Validation-based selection over the 50 matched cells (RQ4). Rows
+are the ten region--seed cells; columns are the five strategies.
+(a) 2021 validation all-window MAE (m) --- the selection criterion --- with
+the validation-selected policy boxed in each row. (b) Retrospective test
+EP-0 event-span unit MAE (mm) with the validation-selected policy boxed
+(solid) and the test-oracle policy marked (teal dashed); agreement of the
+two boxes in a row means zero regret. (c) Oracle regret of the
+validation-selected policy in millimetres against the 2.4\,mm reference
+line: nine cells fall at or below the line, and the one failure --- US
+Gulf Coast downstream seed 42, where validation selected S3fm25 while
+real-only S0 was best on test --- is highlighted. Regret values are
+descriptive diagnostics on 6--15 event units per cell.}
+\label{fig:selection}
 \end{figure}
 
 \paragraph{The tenth cell.} US Gulf Coast ds42 is the failure: validation
@@ -53,39 +59,39 @@ of $+0.0170$~m, \emph{worse than not augmenting at all}. The validation
 signal was not noisy; it was \emph{wrong}: the synthetic windows fit the
 2021 validation distribution well while degrading event-span accuracy on
 2022--2024 events. Validation-driven selection recovers the right policy
-almost always, \emph{not} always --- in our experiments a stronger, more
-transferable statement than any fidelity ranking in Study C.
+almost always, \emph{not} always --- a stronger, more transferable
+statement than any fidelity ranking in Section~\ref{sec:fidelity-utility}.
 
-\subsection{Study E: corrected seed robustness}
+\subsection{Corrected seed robustness}
 \label{sec:selection-seed}
 
 \paragraph{What was wrong before.} The earlier seed-robustness comparison
-(historical P3) trained generators under a \textbf{100\% augmentation
-budget}: the synthetic arm saw twice the real training data of the S0
-baseline, confounding augmentation \emph{content} with training-set
-\emph{size}. The historical result --- a Thames harm of
-${\sim}+0.059$~m mean across seeds --- is \textbf{withdrawn as a seed-robustness claim}:
-with the budget defect repaired, the Thames harm shrinks to
+trained generators under a \textbf{100\% augmentation budget}: the
+synthetic arm saw twice the real training data of the S0 baseline,
+confounding augmentation \emph{content} with training-set \emph{size}.
+The historical result --- a Thames harm of ${\sim}+0.059$~m mean across
+seeds --- is \textbf{withdrawn as a seed-robustness claim}: with the
+budget defect repaired, the Thames harm shrinks to
 ${\sim}+0.006$--$0.011$~m; the earlier comparison mostly measured the
 unmatched budget, not seed sensitivity. The historical artifact is
 preserved and labelled; supplementary Section~S6 records the withdrawal.
 
-\paragraph{Corrected design.} The corrected comparison (P3.1) uses the
-exact 25\% matched budget of Study D and \textbf{four generator seeds}:
-the existing seed 42 (imported from Study D's frozen
-predictions, SHA-traced) plus three new predetermined seeds
+\paragraph{Corrected design.} The corrected comparison uses the exact
+25\% matched budget of Section~\ref{subsec:matched-design} and \textbf{four
+generator seeds}: the existing seed 42 (imported from the matched-budget
+study's frozen predictions, SHA-traced) plus three new predetermined seeds
 $\{2, 3, 5\}$, each trained with the \emph{same} two-epoch, batch-256,
-lr-$10^{-3}$ recipe that produced the A3 seed-42 lineage
-(``A3-faithful''; SHA256-recorded) --- recipe-homogeneous, though not the
-benchmark's ten-epoch fairness contract (Section~\ref{subsec:generators});
-per-seed generator scale metrics are artifact diagnostics, not acceptance
-criteria. Each generator seed is crossed with
-downstream seeds $\{42, 99\}$: six new cells per region plus the two
-Study D seed-42 references. Inference adds a storm-group cluster-block CI
-alongside the per-unit bootstrap CI. A grouping-level caveat: at
-48\,h the rule merges \emph{no} units (group counts equal the eligible
-unit counts, 13 in Charleston, 8 in Thames), so the 48\,h cluster CI
-merely re-runs the per-unit bootstrap under a different RNG stream and is
+lr-$10^{-3}$ recipe that produced the seed-42 lineage
+(SHA256-recorded) --- recipe-homogeneous, though not the
+benchmark's ten-epoch fairness contract (Section~\ref{subsec:generators}).
+Each generator seed is crossed with downstream seeds $\{42,
+99\}$: six new cells per region plus the two seed-42 references,
+evaluated in Charleston (beneficial) and Thames/North Sea (harmful).
+Inference adds a storm-group
+cluster-block CI alongside the per-unit bootstrap CI. A grouping-level
+caveat: at 48\,h the rule merges \emph{no} units (group counts equal the
+eligible unit counts, 13 in Charleston, 8 in Thames), so the 48\,h
+cluster CI merely re-runs the per-unit bootstrap and is
 not independent cluster-robustness evidence. A post-hoc
 sensitivity check on the same frozen per-event differences
 (\texttt{p3\_storm\_group\_sensitivity.json}) shows that a 168\,h rule
@@ -101,7 +107,7 @@ merged.
 
 \paragraph{Result 1: direction robustness.} Both regional effects are
 \textbf{direction-robust across all four generator seeds and both
-downstream seeds} (Figure~\ref{fig:seed-robustness}):
+downstream seeds} (Figure~\ref{fig:arch-severity}c):
 \textbf{Charleston: 8/8 cells negative} --- the six new cells give deltas
 $-0.0063$ to $-0.0228$~m, five of six with unit-bootstrap CIs excluding
 zero; at the 336\,h grouping (9 clusters) 4/6 new cells remain
@@ -112,22 +118,6 @@ grouping (5 clusters, at the estimability floor) 5/6 new cells still
 exclude zero and every cell keeps its sign, but cluster-level inference
 at this granularity is marked inconclusive. The Thames harm is small
 under the matched budget but direction-stable in every cell.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/P5_seed_robustness.pdf}
-\caption{Study E: EP-0 delta vs.\ S0 (mm) per generator seed and downstream
-seed (light/dark offsets), Charleston (left) and Thames (right). Grey
-squares mark the seed-42 reference imported from Study D; circles mark the
-newly trained seeds GS2/3/5. Each cell shows the unit-bootstrap 95\% CI
-(coloured); the grey interval is the 48\,h storm-group cluster-block CI,
-which merges no units at this granularity and therefore reproduces the
-unit bootstrap. Panel annotations give the generator-seed versus
-downstream-initialisation variance decomposition. Both effects are
-direction-robust across all four generator seeds; the 336\,h sensitivity
-check (9 and 5 merged groups) preserves every cell sign.}
-\label{fig:seed-robustness}
-\end{figure}
 
 \paragraph{Result 2: variance decomposition.} Where the effect is
 beneficial (Charleston), \textbf{downstream-initialisation variance
@@ -141,10 +131,9 @@ single-generator-seed augmentation studies are uninterpretable exactly
 where augmentation helps; where it harms, the sign is not a seed artefact
 and will not be re-tuned away.
 
-\paragraph{Scope.} Study E covers one generator family (standard Flow
-Matching, two-epoch A3-faithful recipe) in the two declared contrasting
-regions at the 25\% budget, on the 2024 retrospective test year;
-seed-robustness of the \emph{beneficial} Southeast Australia effect and
-of the tail-aware arm is untested, and the variance decomposition is
-per-region descriptive. All inference is retrospective; the
-budget-matching correction applies to every number here.
+\paragraph{Scope.} The seed-robustness design covers one generator family
+(standard Flow Matching, two-epoch recipe) in Charleston and Thames at the
+25\% budget on the 2024 retrospective test year; the Southeast Australia
+benefit and the tail-aware arm are untested across seeds, and the variance
+decomposition is per-region descriptive. All inference is retrospective;
+the budget-matching correction applies to every number here.

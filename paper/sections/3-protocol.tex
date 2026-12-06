@@ -1,17 +1,47 @@
 \section{Data, Target Semantics and Frozen Protocol}
 \label{sec:protocol}
 
+Figure~\ref{fig:framework} summarises the evaluation programme. Historical
+water-level observations are split chronologically into training
+(2015--2020), validation (2021) and a retrospective test (2022--2024), and
+every downstream quantity is keyed to independent storm events. Two
+evaluation lanes are kept separate: a \emph{generative-fidelity} lane,
+applying stratified statistical gates to generator outputs alone, and a
+\emph{downstream-utility} lane, in which synthetic windows augment the real
+training set under an exactly matched budget before forecasters are
+trained, scored on event-resolved endpoints, selected on 2021 validation
+error and reported on the 2022--2024 retrospective test. Whether the first
+lane predicts the second is the empirical question this paper answers.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W33_fig1_framework.pdf}
+\caption{Research framework. Observations of the non-tidal residual from
+five coastal regions (2015--2024) are split into training (2015--2020),
+validation (2021) and retrospective test (2022--2024); conditional
+generative models are trained on the training split only. The dotted
+divider separates two evaluation lanes that are kept independent: the
+generative-fidelity lane applies stratified statistical gates to generator
+outputs alone, while the downstream-utility lane appends synthetic windows
+to the real training set under an exactly matched 25\% budget (uniform
+duplication, extreme-only oversampling, history-noise perturbation or Flow
+Matching), trains GRU/TCN forecasters with the 96\,h $\rightarrow$ 72\,h
+contract on identical budgets, selects augmentation policies on 2021
+validation error and reports on the 2022--2024 retrospective test. The
+paper tests whether the fidelity lane predicts the utility lane.}
+\label{fig:framework}
+\end{figure}
+
 \subsection{Data source and admission}
-The primary processed archive (prime-formal-2015-2024) contains 350 files
-totaling 451~MB: six coastal regions with 87,672 hourly UTC rows each
-spanning 2015-01-01 to 2024-12-31. Five regions are admitted to all formal
-experiments --- \texttt{ny\_bight}, \texttt{thames\_north\_sea},
-\texttt{southeast\_australia}, \texttt{us\_gulf\_coast} and
-\texttt{south\_atlantic\_charleston}. Hong Kong
-(\texttt{pearl\_river\_hong\_kong}) is excluded pending licence, vertical
-datum confirmation and owner signoff. File-level SHA256 and size checks
-against the release and migration inventories pass; the provenance chain
-is in the supplementary information (Section~S1).
+The primary processed archive contains six coastal regions with 87,672
+hourly UTC rows each, spanning 2015-01-01 to 2024-12-31. Five regions are
+admitted to all formal experiments --- \texttt{ny\_bight},
+\texttt{thames\_north\_sea}, \texttt{southeast\_australia},
+\texttt{us\_gulf\_coast} and \texttt{south\_atlantic\_charleston}. Hong
+Kong (\texttt{pearl\_river\_hong\_kong}) is excluded pending licence,
+vertical datum confirmation and owner signoff. File-level SHA256 and size
+checks against the release and migration inventories pass; the provenance
+chain is in supplementary Section~S1.
 
 \subsection{Target definition and vertical-datum audit}
 \label{subsec:target-datum}
@@ -22,10 +52,9 @@ $\texttt{water\_level\_m} =
 \texttt{observed\_total\_water\_level\_m} - \texttt{tide\_level\_m}$. The
 identity is verified to machine precision across all five regions
 ($\texttt{residual} + \texttt{tide} = \texttt{total}$, MAE
-$=0.00000000$~m). The residual is never de-tided a second time; an
-earlier pipeline that de-tided it injected a spurious oscillatory
-component and its checkpoints are discarded
-(Section~\ref{sec:fidelity}).
+$=0.00000000$~m). The residual is never de-tided a second time (an
+earlier pipeline that did so injected a spurious oscillatory component;
+its checkpoints are discarded, Section~\ref{sec:fidelity}).
 
 The forecast target of every model is the non-tidal residual under a fixed
 96\,h history $\rightarrow$ 72\,h forecast contract. Because all primary
@@ -61,13 +90,13 @@ Three consequences bound every absolute number in this paper. First, the
 Thames train-$q95$ of 3.911~m is dominated by the datum and reference
 offset, not $8\times$ higher local storm variability: demeaned, the
 Thames residual SD (0.549~m) is $2.5\times$ the US regions'
-($\approx$0.2~m), not $8\times$. Second, within-region contrasts (Studies
-A, D, E) are paired differences against the same-region baseline,
-unaffected by the offset. Third, cross-region comparisons of \emph{absolute} error levels mix regional
-variability with datum semantics and are never read as a difficulty
-ranking. The offsets are retained uncorrected: correcting them post hoc
-would change no within-region conclusion while invalidating all frozen
-checkpoints.
+($\approx$0.2~m), not $8\times$. Second, within-region contrasts are paired
+differences against the same-region baseline, unaffected by the offset.
+Third, cross-region comparisons of \emph{absolute} error levels mix
+regional variability with datum semantics and are never read as a
+difficulty ranking. The offsets are retained uncorrected: correcting them
+post hoc would change no within-region conclusion while invalidating all
+frozen checkpoints.
 
 \subsection{Leakage-safe splitting}
 \label{subsec:splits}
@@ -104,11 +133,37 @@ already exceeding $q95$ within their own POT cluster. The grand union is
 \emph{declustering gap} defines event cohorts in raw time; the
 \emph{split embargo} constrains window full supports across partitions.
 
+Figure~\ref{fig:regions} maps the five regions with their verified gauge
+anchors and event counts. Not every test-window event is endpoint-eligible:
+the map counts raw detected events (190 in
+2022--2024), while the paired analyses use the 180 window-eligible EP-0
+event units of Table~\ref{tab:census}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W33_fig2_regions.pdf}
+\caption{Five-region study design. The world map marks each region's
+bounding box and verified gauge anchor (stars, labelled (a)--(e)): New York
+Bight --- The Battery, New York City (NOAA 8518750); US Gulf Coast ---
+New Orleans, Lake Pontchartrain (NOAA 8761724); Charleston, SC (NOAA
+8665530); Southeast Australia --- Sydney region anchor (BOM;
+34.5$^\circ$S, 150.9$^\circ$E); Thames/North Sea --- Southend-on-Sea,
+Thames Estuary (0160192). Regional panels give detected independent
+events: New York Bight 178 events over 2015--2024 with 51 in the
+2022--2024 test window; US Gulf Coast 138/44; Charleston 143/41;
+Southeast Australia 101/20; Thames/North Sea 119/34. All regions share
+the identical 96\,h $\rightarrow$ 72\,h residual-forecast contract, and
+the bottom strip shows the chronological split: training 2015--2020,
+validation 2021, retrospective test 2022--2024. Endpoint-eligible event
+units per region are listed in Table~\ref{tab:census}.}
+\label{fig:regions}
+\end{figure}
+
 \begin{table}[htbp]
 \centering
-\caption{Independent event units, 2015--2024, and the retrospective
-2022--2024 test units used by Study A. Union is computed by one-to-one
-peak matching, not by addition.}
+\caption{Independent event units, 2015--2024, and the window-eligible
+2022--2024 test units used by the regional analyses. Union is computed by
+one-to-one peak matching, not by addition.}
 \small
 \begin{tabular}{l r r r r r}
 \toprule
@@ -126,40 +181,13 @@ Total                 & 634 & 73 & 28 & \textbf{679} & \textbf{180} \\
 \label{tab:census}
 \end{table}
 
-\subsection{Endpoints and inference machinery}
-\label{subsec:endpoints}
-\textbf{Primary endpoint (EP-0).} The headline metric is the
-\emph{event-span unit MAE}: every test window whose forecast origin lies
-inside a POT cluster's exceedance span is assigned to that unit, window
-errors are averaged per unit first, unit errors then within region.
-Because POT clusters chain exceedances separated by less
-than the declustering gap, most of a unit's windows lie after the peak
-(the 72\,h target interval contains the cluster peak for only 6--29\% of
-event windows, region-dependent). EP-0 is therefore a
-\emph{per-event-span mean forecast error}, not a peak-forecasting error;
-companion endpoints (pre-onset, pre-peak, at-peak, all-window, lead-time,
-exceedance detection) are in the supplementary information, as is the
-selection criterion's divergence from the headline
-(Section~\ref{sec:selection}).
-
-\textbf{Inference.} All primary tests are per-event-unit paired
-comparisons within region and architecture: seed-averaged per-unit deltas
-with sign-flip permutation $p$, paired bootstrap 95\% CIs resampling
-\emph{units} (never windows), and storm-group cluster-block CIs
-(single-linkage union of units whose eligible-window origins lie within
-48\,h) wherever same-storm clustering is plausible (Studies D and E); a
-sensitivity audit (\texttt{p3\_storm\_group\_sensitivity.json}) showed
-that at 48\,h and 168\,h this rule merges no eligible units in the Study D/E regions, and only a 336\,h rule produces actual merging, at which
-granularity cluster-level inference is direction-only
-(Section~\ref{sec:selection-seed}). The five multiple-testing families
-are declared before their tests and never pooled: (1) primary
-augmentation, 20 comparisons, Bonferroni $\alpha = 0.0025$; (2)
-architecture interaction, 10 paired TCN-minus-GRU contrasts, Bonferroni
-$\alpha = 0.005$; (3) regional heterogeneity, per-arm homogeneity tests
-under a cluster-block bootstrap null; (4) severity dependence, 20
-Spearman correlations, Holm-corrected; (5) selection regret, descriptive
-oracle-regret diagnostics over 10 region--seed cells. Every run records
-commit SHA, data and split-manifest hashes, seed lists, optimizer
-parameters and checkpoint SHA. Raw licensed datasets are never committed;
-only derived artifacts are, plus the six owner-trained Study E generator
-checkpoints required for exact reproduction (supplementary Section~S8).
+\paragraph{Storm-group granularity.} Cluster-robust sensitivity checks use
+storm-group cluster blocks (single-linkage union of units whose
+eligible-window origins lie within a grouping gap). At the 48\,h default
+this rule merges no eligible units in the regions where the check is
+applied, and a 168\,h rule merges nothing either; only a 336\,h rule
+produces actual merging, at which granularity cluster-level inference is
+direction-only (Section~\ref{sec:selection-seed}). Raw licensed datasets
+are never committed; only derived artifacts are, plus the six owner-trained
+seed-robustness generator checkpoints required for exact reproduction
+(supplementary Section~S8).

@@ -20,6 +20,7 @@ numbers trace to immutable artifacts in \texttt{data/results/}.}}
 
 \begin{document}
 \maketitle
+\renewcommand{\thefigure}{S\arabic{figure}}
 \tableofcontents
 
 \section{Historical audit evidence table}
@@ -46,7 +47,7 @@ Each claim maps to its artifact. All result artifacts live in
 \begin{itemize}
   \item \textbf{Union $=679$; 2024 units $=59$.}
   \texttt{wave27\_event\_set\_audit.json}; guarded by
-  \texttt{test\_event\_set\_arithmetic.py}.
+  \texttt{test\_event\_set\_arithmetic.py} (Figure~\ref{fig:si-census}).
   \item \textbf{Frozen matching protocol: strict temporal overlap.}
   Same artifact, fields \texttt{primary\_strict} and
   \texttt{tolerance\_sensitivity} (24\,h: 676, 48\,h: 667, 72\,h: 665).
@@ -116,6 +117,19 @@ Each claim maps to its artifact. All result artifacts live in
   statistical-audit disclosure in the project repository.
 \end{itemize}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W33S1_event_census.pdf}
+\caption{Event-set census across the five regions, from the committed
+event-set audit artifact. (a)~Decade coverage (2015--2024): independent
+POT clusters and tropical-cyclone events per region (stacked bars) against
+the deduplicated union (markers); the union, not the component sum, is the
+denominator of every decade-level statement. (b)~2024 test-year extreme
+event units (59 in total across regions), the evaluation cohort of the
+retrospective test protocol.}
+\label{fig:si-census}
+\end{figure}
+
 \section{Historical generator diagnosis and the early DDPM pilot}
 \label{sec:si-recovery}
 
@@ -172,10 +186,13 @@ prohibited and every other GPU was occupied by other users).
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{figures/W27_recovery.pdf}
-\caption{Legacy versus repaired configurations against the fidelity band.
-Two of the three proposed repairs make sampling worse; one is partially
-better and still far outside the gate.}
+\includegraphics[width=0.78\textwidth]{figures/W33S6_numerical_failures.pdf}
+\caption{Generator numerical state at the historical Charleston pilot
+budget (20k windows): generated-to-real scale ratio per configuration on a
+log axis, against the $[0.5, 2.0]$ acceptance band. Configurations in the
+band are shown in grey; out-of-band and NaN-producing configurations in
+vermilion. Two of the three proposed repairs make sampling worse; one is
+partially better and still far outside the band.}
 \label{fig:si-recovery}
 \end{figure}
 
@@ -274,16 +291,6 @@ RMSE $\le 0.15$, q95 exceedance ratio $\in[0.5,2.5]$, peak KS $p \ge
 0.01$) is a distribution-level screen: a non-significant KS must never be
 read as evidence of equivalence.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.82\textwidth]{figures/W27_fidelity_gate.pdf}
-\caption{Historical: generated-to-real scale ratio for each production run
-(10 per generator), log axis; shaded band is the accepted gate; red bar is
-the median. Flow Matching is the only generator whose median lies inside
-the band.}
-\label{fig:si-fidelity-gate}
-\end{figure}
-
 Checkpoint verification: every checkpoint of the 70-cell stratified
 benchmark was verified by a strict validator enforcing exact set equality
 over the pre-declared grid, SHA256 against the run manifest, and
@@ -291,6 +298,22 @@ parameter audits through the real architectures' \texttt{named\_parameters}
 (WGAN-GP 55{,}586 total split into generator 30{,}401 / critic 25{,}185,
 never conflated): \textbf{70/70 present, 70 OK, 0 failures}. This is an
 artifact and protocol acceptance, not a scientific fidelity acceptance.
+The complete per-season fidelity detail behind the main text's aggregated
+matrix is shown in Figure~\ref{fig:si-fidelity-full}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W33S4_fidelity_matrix_full.pdf}
+\caption{Complete per-season fidelity record for all 70 frozen checkpoints
+(5 regions $\times$ 7 generator configurations $\times$ 2 generator
+seeds), from the committed corrected-fidelity artifact. Each row carries a
+numerical-compatibility cell and the eight season-stratified gate cells;
+\textsc{inconclusive} cells include small-$n$ strata evaluated at fewer
+than two windows (hatched). No extreme-tail pool is \textsc{accepted};
+checkpoint acceptance (compatibility) must not be read as fidelity
+acceptance.}
+\label{fig:si-fidelity-full}
+\end{figure}
 
 \section{Historical candidate zoo under the retired split}
 \label{sec:si-zoo}
@@ -353,7 +376,7 @@ Thames / North Sea   & $+9.78$  & $+4.88$  \\
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/W27_architecture_region.pdf}
+\includegraphics[width=0.95\textwidth]{figures/W33S3_architecture_region.pdf}
 \caption{Historical candidate-zoo aggregate: mean extreme-window MAE change
 versus the same-architecture A0 baseline, averaged over all candidate
 configurations within each region (2022 test year, retired 8:1:1 split,
@@ -363,10 +386,11 @@ descriptive only). Negative values mean augmentation helps.}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/W27_baseline_seed.pdf}
-\caption{Historical: A0 extreme-window MAE for the two baseline seeds of
-the identical recipe. The spread bounds how large an augmentation effect
-would have to be before it could be distinguished from seed noise.}
+\includegraphics[width=0.90\textwidth]{figures/W33S10_baseline_seed_variance.pdf}
+\caption{Historical: real-only (A0) extreme-window MAE for the two baseline
+forecaster training seeds of the identical recipe, paired per region and
+architecture. The spread bounds how large an augmentation effect would have
+to be before it could be distinguished from seed noise.}
 \label{fig:si-seedvar}
 \end{figure}
 
@@ -380,10 +404,10 @@ comparisons, all in beneficial regions).
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/W32_representative_extremes.pdf}
+\includegraphics[width=0.95\textwidth]{figures/W33S5_representative_extremes.pdf}
 \caption{Representative extreme-event forecasts from the historical
 candidate-zoo archives (retired 8:1:1 split, 2022 test year):
-highest-peak independent event unit per region, A0 real-only GRU versus A3
+highest-peak independent event unit per region, real-only GRU versus
 FM-augmented GRU (generator seed 42). Illustrative only --- all
 quantitative claims rest on the paired event-unit statistics of the main
 text. The Thames and Southeast Australia residual series carry regional
@@ -521,11 +545,11 @@ $\alpha=0.0042$.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/W32_tail_calibration.pdf}
+\includegraphics[width=\textwidth]{figures/W33S7_physics_ablation.pdf}
 \caption{Bounded tail-calibration study (exploratory extension; GRU
-downstream; bars show mean change in extreme-event MAE vs.\ A0 over
-generator seeds, whiskers the per-seed range; shaded bars are the
-non-generative controls). Validation-frozen adoptions were marginal
+downstream; bars show mean change in extreme-event MAE vs.\ the real-only
+baseline over generator seeds, whiskers the per-seed range; lighter bars
+are the non-generative controls). Validation-frozen adoptions were marginal
 (fidelity-selected FM in Southeast Australia seed 99; quantile-calibrated
 FM in Thames seed 99), and neither escapes the regional pattern.}
 \label{fig:si-tail-calibration}
@@ -576,6 +600,21 @@ deletion was performed. The Charleston side of the historical run
 ($-0.0041$ to $-0.0169$~m, direction-robust) agrees with the corrected
 Study E result and is retained as corroboration only, never as primary
 evidence.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W33S8_seed_robustness_detail.pdf}
+\caption{Corrected 25\%-budget generator-seed robustness diagnostics,
+evaluated only in Charleston and Thames/North Sea (the two configurations
+tested). For each generator seed (GS2/GS3/GS5, plus the primary generator
+seed 42 by reference, squares) and downstream seed (42/99): change in EP-0
+event-span unit MAE against the real-only baseline. Thin lines are
+unit-bootstrap 95\% CIs; thick translucent lines are storm-group-clustered
+95\% CIs. In Charleston every seed-row is negative (benefit); in Thames
+every seed-row is positive (harm); downstream-initialisation variance
+dominates generator-seed variance where augmentation helps.}
+\label{fig:si-seed-robust}
+\end{figure}
 
 \section{Endpoint conventions and census arithmetic}
 \label{sec:si-endpoints}
@@ -642,6 +681,19 @@ which are annotated, not deleted, so the error remains traceable.
     pre-specified granularity; all 2022--2024 inference is retrospective at
     every granularity.
 \end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W33S9_storm_group_sensitivity.pdf}
+\caption{Storm-group clustered sensitivity for the Flow-Matching
+augmentation arm (GRU downstream), recomputed from the frozen per-event
+differences only. Points show the change in EP-0 event-span unit MAE
+against the real-only baseline; solid lines are 168\,h-cluster 95\% CIs,
+dashed lines the 336\,h sensitivity grouping. Declustering at 48/168/336\,h
+yields 13/13/9 storm groups in Charleston and 8/8/5 in Thames; no
+cluster is split into multiple eligible units at any granularity.}
+\label{fig:si-storm-groups}
+\end{figure}
 
 \section{Material relocated from the main text (word-limit compression)}
 \label{sec:si-relocated}
@@ -714,6 +766,8 @@ python3 scripts/wave27_physics_fm.py
 python3 scripts/wave27_expanded_eval.py
 python3 scripts/make_wave27_figures.py
 python3 scripts/make_p5_figures.py              # Study D/E figures
+python3 scripts/make_wave33_figures.py          # redesigned main-text figures
+python3 scripts/make_wave33_si_figures.py       # supplementary figures S1--S9
 cd paper && latexmk -pdf main.tex && latexmk -pdf supplementary.tex
 \end{verbatim}
 

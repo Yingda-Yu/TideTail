@@ -7,6 +7,11 @@
 \usepackage[htt]{hyphenat}
 \usepackage{hyperref}
 \usepackage{natbib}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{6}
 \hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
 
 \title{\textbf{Beyond Generative Fidelity: When Synthetic Data Helps
@@ -21,46 +26,44 @@ Section~\ref{sec:discussion} for scope and limitations}}
 \maketitle
 
 \begin{abstract}
-Generative augmentation is the standard response to scarce extreme events
-in scientific training data, yet its evaluations often rest on three
-unexamined assumptions: that sliding windows are independent samples, that
-generator fidelity predicts downstream value, and that single-seed,
-single-region results generalise. We report a five-region, event-resolved
-evaluation programme (New York Bight, US Gulf Coast, Charleston, Southeast
-Australia, Thames/North Sea; 2015--2024) for the 96\,h$\rightarrow$72\,h
-prediction of the non-tidal coastal water-level residual, as five studies
-with declared evidence status. \textbf{Study A}: across 180 regional
-event units and 20 pre-specified augmentation contrasts, 12 survive
-Bonferroni correction: six improvements, six harms, with regional
-heterogeneity confirmed by a cluster-block bootstrap and effects attenuating
-at high severity. \textbf{Study B}: of 70 frozen generative
-checkpoints spanning seven configurations, 67 reconstruct faithfully and
-three carry invalid numerical state; event-level fidelity remains
-inconclusive at 2024 event counts, and checkpoint acceptance is not fidelity
-acceptance. \textbf{Study C}: across 120 matched generator/downstream pairs,
-evaluated fidelity metrics do not reliably establish downstream utility
-(27 sign-inconsistent, 27 inconclusive, 6 weak and directionally mixed of
-60 associations). \textbf{Study D}: under an exactly matched 25\%
-augmentation budget on the 2024 retrospective test year, per-region
-selection by 2021 validation error alone is near-oracle in 9 of 10
-region--seed cells (regret $\le 0.0024$~m), with one instructive failure
-(US Gulf Coast, ${\sim}0.017$~m worse than Real-only); stronger simple
-baselines bound the gains: a linear ridge beats the GRU anchor in
-Charleston, the reverse holds in Thames/North Sea. \textbf{Study E}:
-with the budget defect repaired, the Flow Matching benefit in
-Charleston and the harm in Thames are direction-robust across
-generator seeds (8/8 cells each), and downstream-initialisation variance
-dominates generator-seed variance where augmentation helps. The
-contribution is an event-aware, budget-matched, validation-driven
-evaluation and selection framework --- not a new generative architecture.
+Generative data augmentation is increasingly used to address the scarcity
+of extreme events in scientific datasets. However, the statistical fidelity
+of synthetic observations does not necessarily indicate whether they
+provide useful information for downstream scientific prediction. We present
+a five-region, event-resolved evaluation of generative augmentation for
+forecasting the non-tidal coastal water-level residual over a
+96\,h$\rightarrow$72\,h horizon (2015--2024): New York Bight, the US Gulf
+Coast, Charleston, Southeast Australia and Thames/North Sea, with all
+inference keyed to independent storm events. Of 20 pre-specified
+augmentation-versus-baseline contrasts evaluated on 180 regional event
+units, 12 survive Bonferroni correction --- six improvements and six harms.
+Effects are regionally heterogeneous: all four augmentation cells improve
+in Southeast Australia and harm in Thames/North Sea, and effects attenuate
+at high event severity. On the fidelity side, of 70 frozen generator
+checkpoints, 67 are numerically compatible and three emit invalid NaN
+outputs; event-level fidelity remains inconclusive at 2024 event counts and
+no extreme-tail stratum is accepted, so checkpoint compatibility is not
+fidelity acceptance. Fidelity and utility dissociate: of 60 evaluated
+metric--utility associations, 27 are sign-inconsistent across regions, 27
+are inconclusive at the available sample size, and 6 are weak and
+directionally mixed. Because fidelity cannot rank policies, we test
+selection by 2021 validation error alone: it is near-oracle in 9 of 10
+region--seed cells (regret $\le 0.0024$~m), with one instructive failure on
+the US Gulf Coast (${\sim}0.017$~m worse than no augmentation). Corrected
+for an augmentation-budget defect, seed-robustness analysis shows the
+regional benefit and harm are direction-stable across generator seeds, with
+downstream-initialisation variance dominating where augmentation helps. The
+contribution is an event-aware, budget-matched, validation-driven framework
+showing that synthetic-data quality must be judged relative to the
+prediction task it is meant to improve.
 \end{abstract}
 
 \input{sections/1-introduction}
 \input{sections/2-related-work}
 \input{sections/3-protocol}
 \input{sections/4-method}
-\input{sections/5-fidelity}
 \input{sections/6-regional-effects}
+\input{sections/5-fidelity}
 \input{sections/7-matched-controls}
 \input{sections/8-selection-seed}
 \input{sections/9-discussion}

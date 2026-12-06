@@ -51,6 +51,7 @@ NOT published — owner approval required).
 | ERA5 reanalysis (supplementary physics studies only) | Meteorological conditioning / physics-prior arms | Copernicus CDS licence (free, registration + `~/.cdsapirc`) | **NO** (obtain from CDS) | CDS request specs recorded in supplementary §S1 |
 | Owner-trained generator checkpoints (`data/checkpoints/p3_new/`, 6 files) | Exact Study E reproduction | Owner-generated; no third-party IP | **YES** (committed) | — |
 | Derived result artifacts (`data/results/` JSON/CSV), frozen predictions (`data/predictions/`), event census & window/unit mappings | All numbers in the paper | Owner-generated | **YES** (committed, SHA256-referenced) | — |
+| Natural Earth 1:10m Admin 0 Countries (`data/geo/ne_10m_admin_0_countries/`, v5.1.1, source passport committed) | Coastline context in the study-region figure (Fig. 2) | Public domain (Natural Earth Terms of Use; passport JSON in the same directory) | **YES** (committed with provenance passport) | — |
 | Source code, tests, experiment configs, figure scripts | Reproduction pipeline | Owner-generated | **YES** (committed) | `python3 -m pytest tests/`; supplementary §S8 commands |
 
 ## 5. Zenodo / DOI workflow (PREPARED — DO NOT PUBLISH without owner approval)

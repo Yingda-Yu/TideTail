@@ -1,12 +1,12 @@
 # Fdb version 3
-["bibtex supplementary"] 1796491955 "supplementary.aux" "supplementary.bbl" "supplementary" 1796491956
+["bibtex supplementary"] 1796558554 "supplementary.aux" "supplementary.bbl" "supplementary" 1796558555
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
   "references.bib" 1795790925 28132 fe6d216310a3be7de00a096cf341444a ""
-  "supplementary.aux" 1796491956 12617 626708615b5141bc9f07817a499fa3b5 "pdflatex"
+  "supplementary.aux" 1796558555 17465 527057ccac33e9cb7a7596a34b79cd59 "pdflatex"
   (generated)
   "supplementary.bbl"
   "supplementary.blg"
-["pdflatex"] 1796491955 "supplementary.tex" "supplementary.pdf" "supplementary" 1796491956
+["pdflatex"] 1796558554 "supplementary.tex" "supplementary.pdf" "supplementary" 1796558555
   "/etc/texmf/web2c/texmf.cnf" 1781397932 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm" 1136768653 1536 74b7293ec3713bb7fdca8dd1bd1f469c ""
@@ -123,17 +123,20 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1644012257 39432 7155514e09a3d69036fac785183a21c2 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1795763003 4358330 acdc487a900ae994dd3662620555a577 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1781511007 1533151 b5c4bab6fd12c310471540732460d058 ""
-  "figures/W27_architecture_region.pdf" 1793890561 20044 0c39065e3e516320e95425b6142aa54b ""
-  "figures/W27_baseline_seed.pdf" 1793890562 20230 d4b3bf3efb6fb844c8b558dcf17482ed ""
-  "figures/W27_fidelity_gate.pdf" 1793890560 17643 f618c4f30f8764b9087db0b452f3f3a3 ""
-  "figures/W27_recovery.pdf" 1793890561 17875 913b0336994ef79a91d844d4ae70933b ""
-  "figures/W32_representative_extremes.pdf" 1795800163 22826 9577c7ff4fac90bded9543a28d458789 ""
-  "figures/W32_tail_calibration.pdf" 1795800164 19683 1fc0e8916ffac8fafa2349fafadbe6dc ""
-  "supplementary.aux" 1796491956 12617 626708615b5141bc9f07817a499fa3b5 "pdflatex"
-  "supplementary.bbl" 1796491955 275 de5ffaf5b665b622658d80bed97ba2a5 "bibtex supplementary"
-  "supplementary.out" 1796491956 7155 060132e513ccf3783668cb815256ea3d "pdflatex"
-  "supplementary.tex" 1796491942 39722 dfcef224e1e4085dcb9fb8b88912732a ""
-  "supplementary.toc" 1796491956 2905 3ce9d23c8019149745192de2f4e30903 "pdflatex"
+  "figures/W33S10_baseline_seed_variance.pdf" 1796558357 26243 a5df1b0783636ba5387c61433f0bef7b ""
+  "figures/W33S1_event_census.pdf" 1796558350 23945 357dd0194f8059984cf1c559050fc81e ""
+  "figures/W33S3_architecture_region.pdf" 1796558350 24033 326312b110dc7be69f5342bf19ab9779 ""
+  "figures/W33S4_fidelity_matrix_full.pdf" 1796558351 35167 e44abff5ec7c58cfbb50aaafcca3eb62 ""
+  "figures/W33S5_representative_extremes.pdf" 1796558353 23997 a2749b2b5fd03f39bf707f86cede19ac ""
+  "figures/W33S6_numerical_failures.pdf" 1796558354 25095 567814bac0aebab61c69f1132427dddc ""
+  "figures/W33S7_physics_ablation.pdf" 1796558355 23816 0fb67a210ff39a99760bfe76e5c2b1dd ""
+  "figures/W33S8_seed_robustness_detail.pdf" 1796558355 24794 fc423cd5a3495f6efd85466d8da4774a ""
+  "figures/W33S9_storm_group_sensitivity.pdf" 1796558356 26322 89f7b3107c7f346dd3d4c9861a824757 ""
+  "supplementary.aux" 1796558555 17465 527057ccac33e9cb7a7596a34b79cd59 "pdflatex"
+  "supplementary.bbl" 1796558554 275 de5ffaf5b665b622658d80bed97ba2a5 "bibtex supplementary"
+  "supplementary.out" 1796558555 7155 060132e513ccf3783668cb815256ea3d "pdflatex"
+  "supplementary.tex" 1796557622 42735 0fa7729a055e82605b42ce9935ac5935 ""
+  "supplementary.toc" 1796558555 2905 f79de7d66c5d8acc0d397eb1e189f5d8 "pdflatex"
   (generated)
   "supplementary.aux"
   "supplementary.log"

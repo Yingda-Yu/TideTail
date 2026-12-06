@@ -23,7 +23,9 @@ all owner-only decisions are collected in
 - Method: LaTeX-stripped word count (comments, floats, labels/refs/cites,
   markup removed; abstract included; figures/tables/bibliography
   excluded). Baseline under the stricter rendered-text counter: 11,368.
-- **Final count: 8,496 words (abstract 299 + body 8,197) — ≤8,500.**
+- **Final count: 8,187 words (abstract 285 + body 7,902) after the Wave 3.3
+  editorial rewrite — ≤8,500 and within the 7,800–8,200 safety target.
+  (Pre-rewrite record: 8,496 / 299 / 8,197.)**
 - Per-section final counts: intro 744, related 535, protocol 954, method
   795, fidelity 878, regional 921, matched 808, selection 999, discussion
   1025, conclusion 552.
@@ -66,15 +68,17 @@ placeholders.
 
 Verified 2026-12-06 from official IOP Publishing Support pages:
 - Article length: research papers "normally not more than 8,500 words" →
-  **8,496** (compliant under the stricter rendered-text counter; the
-  conventional stripped counter reads lower).
-- Abstract: ≤300 words → **299**.
+  **8,187** after the Wave 3.3 editorial rewrite (abstract 285 + body
+  7,902; the conventional stripped counter reads lower).
+- Abstract: ≤300 words → **285**.
 - Reviewer-readable formatting: documentclass 12 pt on main + supplementary;
   12.0 pt body spans verified in both PDFs (pymupdf font inspection).
 - Figures/tables: embedded (IOP-preferred); 7 vector figures included
-  (W27_schematic, W32_fidelity_stratified, W32_five_region_effects,
-  W32_arch_interaction, W32_heterogeneity_severity, P5_utility_selection,
-  P5_seed_robustness); tables readable at \small/\scriptsize.
+  after the Wave 3.3 redesign (framework, five-region study design,
+  20-contrast forest, architecture×severity×seed, 70-checkpoint fidelity
+  matrix, fidelity–utility, validation-based selection — see
+  `paper/FIGURE_REGISTRY.md` for the artifact provenance of each);
+  tables readable at \small/\scriptsize.
 - References: consistent author–year (plainnat + references.bib), no
   undefined citations.
 - Data availability + Code availability statements: present in main.tex;

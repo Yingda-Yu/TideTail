@@ -1,106 +1,100 @@
 \section{Introduction}
 \label{sec:intro}
 
-Scientific machine learning promises models that transfer to the events that
-matter, but the events that matter are precisely the ones a fixed training
-record contains least. Coastal water-level forecasting is a clean testbed for
-this tension: ten years of hourly gauge observations supply hundreds of
-thousands of benign-condition windows and only tens of independent storm
-events per region. Generative augmentation --- synthesising additional
-training windows with a conditional generative model --- is the standard
-response, and the question this paper asks decides whether it is
-warranted: \emph{when} does generative augmentation improve scientific
-forecasting under rare-event data scarcity, and can \emph{downstream
-validation utility} guide augmentation decisions more reliably than
-distributional fidelity alone?
+Scientific datasets are structurally asymmetric: benign conditions dominate
+the record, while the events that matter most are exactly the ones it
+contains least. Coastal water-level forecasting is a clean instance of this
+scarcity problem. Ten years of hourly gauge observations supply hundreds of
+thousands of calm-condition windows and only tens of independent storm
+events per region, and the operationally critical signal is the non-tidal
+water-level residual --- observed level minus the deterministic tidal
+prediction --- which concentrates storm surge and other atmospherically
+driven deviations. Forecasting this residual from a 96\,h history over a
+72\,h horizon is the task every model in this paper performs.
 
-We began with the standard hypothesis, stated in its original form so the
-reader can see what the evidence did to it:
+Generative data augmentation is the standard response to such scarcity. If
+a conditional generative model can reproduce the distribution of the
+observed residual, appending its samples to the real training set should
+teach a forecaster more about rare regimes than the raw record alone. The
+premise is plausible but rarely tested against the decision the
+augmentation is meant to improve, and evaluations often rest on unexamined
+assumptions: that sliding windows are independent samples, that generator
+fidelity predicts downstream value, and that single-seed, single-region
+results generalise.
 
-\begin{quote}
-\textbf{H1}: Tail-aware conditional generative augmentation, applied under a
-matched forecaster training budget, improves prediction accuracy on
-\emph{independent held-out real storm events} relative to real-only training,
-standard oversampling, perturbation augmentation, and standard conditional
-diffusion.
-\end{quote}
+Conventional fidelity metrics are an imperfect proxy for that decision:
+they compare generated against observed distributions, usually over the
+bulk of the data, and say little about how synthetic windows change what a
+downstream model learns about the events of interest. A generator can
+match the bulk yet under-disperse the tail, or over-generate extremes yet
+still degrade event-span forecasting.
+Whether fidelity predicts utility is therefore an empirical question, and
+in scientific prediction it decides whether augmentation is worth its
+risk.
 
-The evidence supports neither a blanket acceptance nor a blanket rejection.
-Augmentation effects on event-span error are \emph{region-dependent} and
-\emph{architecture-dependent}, moderated by event severity, direction-robust
-but magnitude-sensitive to generator-seed choice, and \emph{not} reliably
-predicted by global distributional fidelity --- whereas a simple per-region
-validation-only selection rule recovers the better augmentation policy in
-almost every region tested, with one instructive failure. The contribution
-is less a verdict on H1 than a measured map of that dependence, obtained
-under controls published evaluations of time-series augmentation
-frequently omit: event-level pairing, within-architecture baselines,
-matched augmentation budgets, declared multiple-testing families, verified
-generator checkpoints, and an explicit fairness contract for the generator
-comparison.
+Published evaluations of generative time-series augmentation seldom
+connect the two sides directly, and four gaps recur. (i) Sliding windows
+are treated as independent samples,
+inflating confidence when one storm supplies hundreds of windows; the unit
+of inference must be the \emph{event}. (ii) Augmentation budgets are
+unmatched, so an arm seeing more optimiser steps cannot attribute its
+effect to synthetic \emph{content}. (iii) Generator checkpoints are
+consumed without verifying numerical reliability, so family-level verdicts
+absorb line-level implementation defects. (iv) Effects are read as global
+averages, so a null mean hides large, opposite-sign, individually
+significant regional effects.
 
-Four problems recur in published and internal evaluations of generative
-augmentation for time series, and all four were present in our own earlier
-work: (i) sliding windows treated as independent samples, inflating
-confidence intervals when one storm supplies hundreds of windows --- the
-unit of inference must be the \emph{event}; (ii) unmatched augmentation
-budgets, so an arm seeing more optimizer steps cannot attribute its
-effect to synthetic \emph{content}; (iii) generator failures attributed
-to model families when they are line-level implementation
-defects; and (iv) effects read globally, so a zero average hides
-large, opposite-sign, individually significant regional effects.
+We therefore ask four questions about generative augmentation for
+extreme-event coastal forecasting. \textbf{RQ1}: Does generative
+augmentation improve extreme-event forecasting? \textbf{RQ2}: How do
+regional characteristics, model architecture and event severity influence
+augmentation outcomes? \textbf{RQ3}: Do generative fidelity metrics predict
+downstream scientific utility? \textbf{RQ4}: Can validation-utility-based
+selection reduce harmful augmentation decisions?
 
-\subsection{Evidence structure: five studies}
+The setting is the 96\,h $\rightarrow$ 72\,h residual-forecast contract in
+five contrasting coastal regions (Section~\ref{sec:protocol}), under one
+frozen calendar split and one audited census of independent events (679
+units; 180 in the 2022--2024 retrospective test window).
+Section~\ref{sec:method} specifies the generators, forecasters, exactly
+budget-matched augmentation strategies and statistical procedures. RQ1 and
+RQ2 are answered by the regional analysis of forecasting effects
+(Section~\ref{sec:regional}); RQ3 by the fidelity evaluation
+(Section~\ref{sec:fidelity}) and the matched fidelity--utility analysis
+(Section~\ref{sec:matched}); RQ4 by validation-based selection and
+corrected seed robustness (Section~\ref{sec:selection});
+Section~\ref{sec:discussion} discusses why the effects take this shape and
+what remains unproven.
 
-The programme is organised as five studies with distinct protocols and
-declared evidence status; each claim is located in one study.
-\textbf{Study A} (Section~\ref{sec:regional}): five regions, 180 regional
-event units, 20 pre-specified augmentation contrasts, 12 surviving
-Bonferroni correction --- exactly six improvements and six harms --- on a
-retrospective 2022--2024 test disclosed as such throughout. \textbf{Study
-B} (Section~\ref{sec:fidelity}): 70 frozen generator checkpoints, 67
-faithfully reconstructing, three with invalid numerical state;
-event-level fidelity inconclusive at 2024 counts. \textbf{Study C}
-(Section~\ref{sec:fidelity-utility}): 60 matched fidelity--utility rank
-associations --- 27 sign-inconsistent, 27 inconclusive, 6 weak and
-directionally mixed. \textbf{Study D} (Sections~\ref{sec:matched}
-and~\ref{sec:selection}): five strategies under an exactly matched 25\%
-budget; validation-only selection is near-oracle in 9 of 10 region--seed
-cells with one failure reported in full. \textbf{Study E}
-(Section~\ref{sec:selection-seed}): with the budget defect repaired, the
-Charleston benefit and the Thames/North Sea harm are direction-robust
-across four generator seeds, and downstream-initialisation variance
-dominates generator-seed variance where augmentation helps.
-
-\subsection{Contributions}
-
+\subsection*{Contributions}
 \begin{enumerate}
-    \item \textbf{A verified event census and frozen event-level
-    inference.} The 2015--2024 independent-event union for five regions is
-    recomputed from raw cluster artefacts (679 units;
-    Table~\ref{tab:census}); every primary test is a per-event-unit paired
-    comparison within region and architecture, and regional event-unit
-    sets (20--51 units) are never pooled as independent storms.
-    \item \textbf{An event-aware evaluation and selection framework.}
-    Matched augmentation budgets isolating
-    content from size, declared multiple-testing families, cluster-aware
-    inference, and a per-region selection rule driven by validation
-    utility alone --- near-oracle in 9 of 10 cells.
-    \item \textbf{A fidelity--utility dissociation demonstrated, not
-    asserted.} Quantified by Study C and made actionable by Study D:
-    distributional fidelity did not reliably rank augmentation policies,
-    but validation error did.
-    \item \textbf{Negative results preserved and defects corrected in
-    public.} A cross-architecture pairing error, a
-    ${\approx}5{,}000\times$ bootstrap p-value inflation, a Monte-Carlo
-    resolution defect, a Bonferroni flag comparing raw rather than
-    adjusted p-values, and an augmentation-budget mismatch are fixed and
-    documented --- withdrawing the affected claim rather than
-    reinterpreting it.
+    \item \textbf{An event-resolved evaluation of generative augmentation
+    for a scientific forecasting task.} Twenty pre-specified contrasts on
+    180 regional event units, under matched budgets and declared
+    multiple-testing families, split exactly: 12 of 20 survive Bonferroni
+    correction, six beneficial and six harmful, with regional heterogeneity
+    confirmed by a cluster-block bootstrap and attenuation at high
+    severity.
+    \item \textbf{A quantified fidelity--utility dissociation.} Of 70
+    frozen checkpoints, 67 reconstruct faithfully and three carry invalid
+    numerical state; across 60 matched rank associations the evaluated
+    fidelity panel fails to rank downstream utility (27 sign-inconsistent,
+    27 inconclusive, 6 weak and directionally mixed).
+    \item \textbf{A validation-utility-based selection procedure with a
+    quantified failure mode.} Selecting the augmentation strategy by 2021
+    validation error alone is near-oracle in 9 of 10 region--seed cells
+    (regret $\le 0.0024$~m) with one instructive failure; corrected
+    seed-robustness results show the regional benefit and harm are
+    direction-stable across four generator seeds, and
+    downstream-initialisation variance dominates where augmentation helps.
+    \item \textbf{Stronger baselines and preserved negative results.} A
+    linear ridge beats the GRU anchor in Charleston while the reverse holds
+    in Thames/North Sea, bounding what augmentation gains can mean; a
+    historical seed-robustness claim is withdrawn once its budget defect is
+    repaired; and all negative results are reported in full.
 \end{enumerate}
 
-We do not claim H1 is universally supported, a new Flow Matching
-architecture, prospective validation, or operational storm-surge
-forecasting. The 2022--2024 test period partially informed earlier
-exploratory waves; every downstream claim carries that disclosure.
-Historical audit material is in the supplementary information.
+We do not claim universal benefit, a new generative architecture,
+prospective validation or operational storm-surge forecasting. The
+2022--2024 test period partially informed earlier exploratory work; every
+downstream claim carries that disclosure.

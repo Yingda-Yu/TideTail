@@ -1,60 +1,24 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\subsection{Why Flow Matching produces plausible samples}
-\label{subsec:disc-fm}
-
-Within the corrected stratified benchmark (Section~\ref{sec:fidelity-b}),
-Flow Matching and tail-aware FM have the fewest fidelity-gate rejections:
-never REJECTED in the moderate-tail stratum. The advantage is structural: one velocity-regression loss with a
-fixed-step Euler solver has no chain of 64 conditional updates compounding
-errors (the failure mode dominating DDPM), and conditioning enters as a
-feature consumed by the velocity network, not an additive bias lost
-through the rank deficiency that crippled the VAE.
-
-This does not make Flow Matching \emph{sufficient}: its extreme stratum
-is INCONCLUSIVE in 7 of 10 region--seed cells and REJECTED in the other
-3, event-level fidelity is INCONCLUSIVE\_SMALL\_N at 2024
-counts, and peak-tail agreement is not established. The corrected gate
-establishes only that Flow Matching was never excluded from the
-moderate-tail regime --- why it remained \emph{eligible} for a downstream
-test; eligibility carries no utility guarantee (Study C). The
-three principal implementation failures (VAE, TimeGrad, Diffusion-TS)
-were line-level defects, not family properties; two of three repairs
-made sampling worse, and the Diffusion-TS terminal-step defect explains
-Study B's three INCOMPATIBLE\_NAN\_OUTPUT checkpoints --- that gate tests
-the sampling path, not just the loss (supplementary Section~S2).
-
-\subsection{Why GRU and TCN respond differently}
-\label{subsec:disc-arch}
-
-The paired interaction test bounds what may be claimed: 4 of 10
-interactions survive correction, all in beneficial regions; we can state
-the comparison, not prove the mechanism. The most plausible account is
-capacity allocation --- the TCN's dilated receptive field exploits the
-high-frequency variability of synthetic windows as regularisation while
-the GRU's gating saturates --- or a GRU near its error floor;
-discriminating needs an ablation we did not run, so these are hypotheses,
-not findings. Where a linear ridge beats the GRU anchor
-outright (Charleston, Section~\ref{subsec:stronger-baselines}),
-``architecture response to augmentation'' describes second-order
-differences on a suboptimal anchor.
-
-\subsection{Why some regions benefit and others do not}
+\subsection{Why augmentation benefits some regions and harms others}
 \label{subsec:disc-region}
 
 The five-region result is structured and statistically confirmed (zero
 cluster-block exceedances in $10^5$ draws;
-Section~\ref{subsec:regional-heterogeneity}). A physical reading of the
-extremes is plausible but not established: Thames/North Sea, where all
+Section~\ref{subsec:regional-heterogeneity}). A descriptive account of the
+extremes is available but not established: Thames/North Sea, where all
 four cells harm, is macrotidal ($\pm 3.3$~m from FES2022) with surge at
 only 20--30\% of total variance and 24.7\% NaN gaps; Southeast Australia,
 where all four cells improve, is microtidal with a short, clean residual
 record. A single cross-region correlation (tidal range versus effect,
 $N=5$) cannot separate tidal regime from storm climatology, series length
-or data quality --- a claim we do not make; the regional reading
-rests on within-region contrasts, never cross-region absolute levels
-(Table~\ref{tab:datum-audit}).
+or data quality --- a claim we do not make; the regional reading rests on
+within-region contrasts, never cross-region absolute levels
+(Table~\ref{tab:datum-audit}). What the data do establish is that the
+differences are real, large, and attached to region identity, and that
+neither the beneficial nor the harmful effect is a generator-seed accident
+(Section~\ref{sec:selection-seed}).
 
 Wherever a severity gradient exists, augmentation effects --- beneficial
 and harmful alike --- concentrate in low-to-moderate severity events and
@@ -63,50 +27,84 @@ This is the programme's most operationally relevant finding: generative
 augmentation as implemented here informs the \emph{frequent} regime's
 structure, not the \emph{rare} regime's dynamics --- a high burden of
 proof for tail-targeted generator variants (post-hoc tail calibration
-did not rescue the Thames harm, supplementary), and a caution against
-reading bulk-distribution improvements as extreme-event value.
+did not rescue the Thames harm, supplementary Section~S5), and a caution
+against reading bulk-distribution improvements as extreme-event value.
 
-\subsection{Fidelity, utility and the disciplines that changed our conclusions}
+\subsection{Why fidelity and utility can diverge}
 \label{subsec:disc-fidelity-utility}
 
-The programme's cleanest lesson is a disconnection between the two
-qualities the augmentation literature optimises, quantified on both
-sides. On the fidelity side (Studies B and C): checkpoint acceptance is
-numerical, not scientific; event-level fidelity is inconclusive at 2024
-counts; and across 60 matched rank associations the metrics are
-27 times sign-inconsistent, 27 inconclusive, and 6 weak and directionally
-mixed ($|\rho| \le 0.18$). On the utility side (Study D): a
-validation-only selection rule recovers the best augmentation policy in
-9 of 10 region--seed cells, with one instructive failure (US Gulf
-ds42, selected policy worse than Real-only by ${\sim}0.017$~m). Fidelity
-evaluation \emph{alone} cannot drive policy; what matters is what the
-synthetic windows teach the forecaster about the regimes it errs on ---
-which the severity analysis locates in the low-to-moderate range, not
-the tail.
+Within the corrected stratified benchmark (Section~\ref{sec:fidelity-b}),
+Flow Matching and tail-aware FM have the fewest fidelity-gate rejections:
+never REJECTED in the moderate-tail stratum. This does not make Flow
+Matching \emph{sufficient}: its extreme stratum is INCONCLUSIVE in 7 of 10
+region--seed cells and REJECTED in the other 3, event-level fidelity is
+INCONCLUSIVE\_SMALL\_N at 2024 counts, and peak-tail agreement is not
+established. The corrected gate establishes only that Flow Matching was
+never excluded from the moderate-tail regime --- why it remained
+\emph{eligible} for a downstream test; eligibility carries no utility
+guarantee. The three principal implementation failures (VAE, TimeGrad,
+Diffusion-TS) were line-level defects, not family properties; two of
+three repairs made sampling worse, and the Diffusion-TS terminal-step
+defect explains the three INCOMPATIBLE\_NAN\_OUTPUT checkpoints
+(supplementary Section~S2).
 
-Two design disciplines changed our conclusions and, we expect, others'.
-\textbf{Budget matching} (Studies D/E): any comparison without an exact
-budget rule confounds content with quantity --- the historical
-100\%-budget comparison overstated the Thames harm roughly
-five-to-eight-fold. \textbf{Stronger baselines}: the ridge-versus-GRU gap
-in Charleston ($+0.0227$~m, CI excluding zero) exceeds the FM augmentation
-benefit there, so model-class choice dominates augmentation choice in
-that region.
+The deeper reason fidelity and utility diverge is structural: fidelity
+gates score the \emph{marginal} distribution of generator outputs per
+stratum, while utility is a property of the \emph{interaction} between
+synthetic windows and the forecaster's error surface on real events ---
+Southeast Australia's over-generating generator improves forecasts there
+while the under-dispersed Thames generator harms. The matched matrix
+quantifies the consequence: across 60 rank associations
+the evaluated panel is 27 times sign-inconsistent, 27 times
+inconclusive, and 6 times weak and directionally mixed
+($|\rho| \le 0.18$). What matters is
+what the synthetic windows teach the forecaster about the regimes it
+errs on --- which the severity analysis locates in the low-to-moderate
+range, not the tail.
 
-Three things change when inference is keyed to independent events, all
-conservative. First, \textbf{effective sample size collapses}: 20--51
+Two design disciplines sharpened this conclusion.
+\textbf{Budget matching}: any comparison without an exact budget rule
+confounds content with quantity --- the historical 100\%-budget comparison
+overstated the Thames harm roughly five-to-eight-fold
+(Section~\ref{sec:selection-seed}). \textbf{Stronger baselines}: the
+ridge-versus-GRU gap in Charleston ($+0.0227$~m, CI excluding zero)
+exceeds the FM augmentation benefit there, so model-class choice dominates
+augmentation choice in that region
+(Section~\ref{subsec:stronger-baselines}).
+
+Three consequences of event-keyed inference follow, all conservative.
+First, \textbf{effective sample size collapses}: 20--51
 event units per regional test set, so standard errors are an order of
 magnitude larger than window-level analysis implies. Second,
 \textbf{multiplicity becomes binding}: each pre-specified family carries
 its own correction (Section~\ref{subsec:endpoints}); no result is
 reported from an undeclared family. Third, \textbf{units are not storms}:
 declustering is within-region, so every $p$-value is a within-region
-paired statement --- the
-storm-group sensitivity audit (Sections~\ref{subsec:endpoints}
-and~\ref{sec:selection-seed}) is the granularity check, and cluster-level
-inference is direction-only.
+paired statement --- the storm-group sensitivity audit
+(Sections~\ref{subsec:census} and~\ref{sec:selection-seed}) is the
+granularity check, and cluster-level inference is direction-only.
 
-\subsection{Limitations}
+\subsection{Why validation-based selection helps, and when it fails}
+\label{subsec:disc-selection}
+
+Validation error, unlike fidelity, is measured on the same region, task
+and pipeline as deployment --- a direct, if imperfect, sample of utility.
+The validation-only rule is therefore near-oracle in 9 of 10 region--seed
+cells (Section~\ref{subsec:selection-result}), and its one failure is
+instructive rather than mysterious: in US Gulf Coast ds42 the validation
+signal was confident and wrong, because the selection criterion
+(all-window 2021 error) and the reported endpoint (retrospective
+event-span error) can diverge when synthetic windows fit the validation
+year's distribution while degrading event-span accuracy. The regret
+diagnostics are descriptive --- 6--15 event units per cell --- so the
+failure is a documented boundary of the rule.
+The seed-robustness results add an asymmetry:
+downstream-initialisation variance dominates generator-seed variance
+exactly where augmentation helps, so single-seed studies are
+uninterpretable precisely where the method works; where it harms, the
+sign is stable and will not be re-tuned away.
+
+\subsection{What remains unproven}
 \label{subsec:limitations}
 
 \begin{itemize}
@@ -131,9 +129,9 @@ inference is direction-only.
     \item \textbf{Endpoint semantics.} EP-0 is a per-event-span mean
     error, not a peak-forecasting error; peak windows are a minority of
     event spans (6--29\%, region-dependent).
-    \item \textbf{Fidelity panel.} Study C evaluates one fifteen-metric
-    panel on one generator family's matched chain; a metric designed for
-    event-level tail reconstruction is untested.
+    \item \textbf{Fidelity panel.} The matched matrix evaluates one
+    fifteen-metric panel on one generator family's matched chain; a
+    metric designed for event-level tail reconstruction is untested.
     \item \textbf{Thames data quality.} 24.7\% NaN gaps reduce its unit
     count and weaken any generator fitted to it.
     \item \textbf{Compute and priors.} Most work is CPU-only; the

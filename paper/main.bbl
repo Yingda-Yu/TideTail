@@ -1,9 +1,17 @@
-\begin{thebibliography}{38}
+\begin{thebibliography}{40}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Albergo et~al.(2025)Albergo, Boffi, and
+  Vanden-Eijnden]{albergo2025stochastic}
+Michael~S. Albergo, Nicholas~M. Boffi, and Eric Vanden-Eijnden.
+\newblock Stochastic interpolants: A unifying framework for flows and
+  diffusions.
+\newblock \emph{Journal of Machine Learning Research}, 26\penalty0
+  (209):\penalty0 1--80, 2025.
 
 \bibitem[Arjovsky and Bottou(2017)]{arjovsky2017towards}
 Martin Arjovsky and L{\'e}on Bottou.
@@ -257,6 +265,15 @@ Timothy Tiggeloven, Ana{\"i}s Couasnon, Chiem van Straaten, Sanne Muis, and
   areas.
 \newblock \emph{Scientific Reports}, 11\penalty0 (1):\penalty0 17224, 2021.
 \newblock \doi{10.1038/s41598-021-96674-0}.
+
+\bibitem[Tong et~al.(2024)Tong, Fatras, Malkin, Huguet, Zhang, Rector-Brooks,
+  Wolf, and Bengio]{tong2024improving}
+Alexander Tong, Kilian Fatras, Nikolay Malkin, Guillaume Huguet, Yanlei Zhang,
+  Jarrid Rector-Brooks, Guy Wolf, and Yoshua Bengio.
+\newblock Improving and generalizing flow-based generative models with
+  minibatch optimal transport.
+\newblock \emph{Transactions on Machine Learning Research}, 2024.
+\newblock arXiv:2302.00482.
 
 \bibitem[Um et~al.(2017)Um, Pfister, Pichler, Endo, Lang, Hirche, Fietzek, and
   Kuli{\'c}]{um2017data}
