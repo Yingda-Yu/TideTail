@@ -1,6 +1,6 @@
-# FIGURE_VISUAL_AUDIT.md — Wave 3.3 P0 (pre-redesign baseline)
+# FIGURE_VISUAL_AUDIT.md — Wave 3.3 P0 (pre-redesign baseline) + post-redesign verification
 
-Date: 2026-12-06 · Baseline commit: `18c8185`
+Date: 2026-12-06 · Baseline commit: `18c8185` · Redesign commit: `ab988f0`
 Method: every PDF listed below was **actually rendered** with PyMuPDF at
 ~200 dpi (`page.get_pixmap`), the raster previews were **individually
 inspected as images**, and the composed contact sheet
@@ -269,3 +269,39 @@ Verdict: **REPLACE** by the new Fig. 2 five-region geographic figure
 | W32_representative_extremes | SI | REFINE → S5 |
 | W32_tail_calibration | SI | REFINE → S7 |
 | F1_study_regions | unused legacy | REPLACE → new Fig 2 |
+
+---
+
+## Part 5 — Post-redesign verification (after `ab988f0`)
+
+Deliverables produced by the redesign, all actually rendered and inspected:
+
+- [FIGURE_CONTACT_SHEET_BEFORE.pdf](FIGURE_CONTACT_SHEET_BEFORE.pdf) /
+  [.png](FIGURE_CONTACT_SHEET_BEFORE.png) — the 14 audited legacy figures
+  (Part 1–3 above), i.e. the "before" state at baseline `18c8185`.
+- [FIGURE_CONTACT_SHEET_AFTER.pdf](FIGURE_CONTACT_SHEET_AFTER.pdf) /
+  [.png](FIGURE_CONTACT_SHEET_AFTER.png) — the 16 redesigned figures
+  (7 main + 9 supplementary) as committed.
+- [BEFORE_AFTER_COMPARISON.pdf](BEFORE_AFTER_COMPARISON.pdf) /
+  [.png](BEFORE_AFTER_COMPARISON.png) — the 7 main-text figures paired
+  old-vs-new on one sheet.
+
+Resolution of the Part-4 set-wide findings:
+
+| Finding | Resolution in the redesign |
+|---|---|
+| No unified palette | `scripts/plot_style.py` semantic system used by every new figure |
+| Colour as the only encoding | direction colour paired with marker shape (forest), fill-vs-open (Bonferroni), printed values (matrices, heatmaps), hatches (not-evaluated, NaN) |
+| In-figure titles with jargon | removed; captions carry definitions; "A0/A3/P2 ref/Stage A/legacy" replaced by manuscript terminology |
+| Microtext footnotes | eliminated; footnote content moved to self-contained captions |
+| Dead whitespace / aspect mismatch | every figure sized to content (largest now 7.1×5.4 in natural size) |
+| Inconsistent region ordering | fixed NY Bight → Gulf → Charleston → SE Australia → Thames everywhere |
+| Missing panel letters | (a)(b)(c) labels on all multi-panel figures |
+| Silent Thames CI gap (M3) | explicit CI rendering; storm-cluster panel (b) covers Charleston/Thames |
+| Gulf selection failure buried in text (M6) | dedicated regret panel with vermilion highlight and 2.4 mm reference line |
+| Unsupported causal headline (M1) | removed; framework figure now states the fidelity-vs-utility question without causal claims |
+
+Verification gate at `ab988f0`: ruff clean · 427 tests PASS · 116/116
+numerical assertions PASS · main.pdf 32 pp and supplementary.pdf 20 pp
+page-inspected. The complete mapping of figure files to caption numbers
+and source artifacts is in [`paper/FIGURE_REGISTRY.md`](../FIGURE_REGISTRY.md).
