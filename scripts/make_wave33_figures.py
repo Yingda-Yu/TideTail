@@ -82,14 +82,8 @@ def fig1_framework() -> None:
          ec=PS.HARM)
     # row 2
     node(2, 52, 26, 26, "B. Historical water-level\nobservations",
-         "5 coastal regions, non-tidal residual\n2015\u20132024, event-unit evaluation",
+         "5 coastal regions\nnon-tidal residual, 2015\u20132024",
          fs=7.4)
-    for x0, x1, c, t in ((4, 10.4, C_DATA, "train\n2015\u201320"),
-                         (10.8, 14.6, C_VAL, "val\n2021"),
-                         (15.0, 23.0, C_TEST, "retro. test\n2022\u201324")):
-        ax.add_patch(Rectangle((x0, 53.2), x1 - x0, 5.6, facecolor=c,
-                               edgecolor="#8A8A8A", lw=0.6))
-        ax.text((x0 + x1) / 2, 56.0, t, ha="center", va="center", fontsize=5.8)
     node(36, 52, 26, 26, "C. Conditional\ngenerative models",
          "7 configurations, trained\non the training split only")
     node(68, 54, 30, 22, "E. Synthetic-data\naugmentation",
@@ -100,11 +94,11 @@ def fig1_framework() -> None:
     node(68, 16, 30, 24, "F. GRU / TCN forecasters",
          "96 h history \u2192 72 h forecast,\ntrained real-only or\naugmented")
     # row 4
-    node(2, 2, 26, 14, "H. Validation-based selection",
-         "select on 2021 validation error;\nquantify regret vs test oracle",
+    node(2, 2, 26, 16, "H. Validation selection",
+         "choose using 2021 validation;\nreport retrospective test regret",
          fs=7.2)
-    node(36, 2, 26, 19, "G. Downstream utility\nevaluation",
-         "event-resolved endpoints; selection on\n2021 validation, reporting on 2022\u201324 test",
+    node(36, 2, 26, 19, "G. Test-set utility",
+         "event-resolved endpoints;\n2022\u201324 retrospective evaluation",
          ec=PS.BENEFIT, fs=7.2)
 
     # arrows
@@ -479,41 +473,52 @@ def fig5_fid_utility() -> None:
               ncol=1, fontsize=6.0, frameon=False)
     PS.panel_label(ax, "a", dx=-0.42)
 
-    # panel b: region-faceted scatter, extreme-tail scale ratio vs EP-0 delta
+    # panel b: actual common x-scale, not arbitrary region offsets.
+    # Each point is a matched generator/downstream pair; x is the observed
+    # extreme-stratum scale ratio and y is its EP-0 utility delta.
     pairs_by_reg = {r: d["regions"][r]["pairs"] for r in REGIONS}
     ntot = sum(len(v) for v in pairs_by_reg.values())
     assert ntot == 120
     ax2 = fig.add_subplot(gs[1])
-    for i, reg in enumerate(REGIONS):
-        x0 = i  # facet offset
+    region_colors = {
+        "ny_bight": "#0072B2",
+        "us_gulf_coast": "#D55E00",
+        "south_atlantic_charleston": "#009E73",
+        "southeast_australia": "#CC79A7",
+        "thames_north_sea": "#E69F00",
+    }
+    for reg in REGIONS:
         pts = pairs_by_reg[reg]
         for p in pts:
             sr = p["fidelity_test"]["all_extreme"]["scale_ratio"]
             u = p["utility_test"]["EP-0"]
+            if not np.isfinite(sr) or sr <= 0:
+                continue
             dy_ = u["delta_m"] * 1000
             lo, hi = u["ci95_low_m"] * 1000, u["ci95_high_m"] * 1000
             mk = "o" if p["downstream_arch"] == "gru" else "s"
-            ax2.plot(x0 + (sr - 1.15) * 0.9, dy_, mk, ms=3.2,
-                     color=PS.NEUTRAL, alpha=0.75, markeredgewidth=0)
-            ax2.plot([x0 + (sr - 1.15) * 0.9, x0 + (sr - 1.15) * 0.9],
-                     [lo, hi], color="#BBBBBB", lw=0.5, zorder=0)
-        n = len(pts)
-        ax2.axhline(0, color="black", lw=0.7, zorder=1)
-        ax2.text(i + 0.5, 31.5, RLAB_SHORT[i], ha="center", fontsize=6.0,
-                 fontweight="bold")
-        ax2.text(i + 0.5, -27, f"n={n}", ha="center", fontsize=6.2,
-                 color="#555555")
-    ax2.set_xlim(-0.15, 4.9)
-    ax2.set_xticks([])
-    ax2.set_ylabel("\u0394 EP-0 event-span unit MAE (mm)")
-    ax2.set_xlabel("extreme-tail scale ratio (facet-rescaled)")
-    ax2.spines["bottom"].set_visible(False)
-    handles = [plt.Line2D([], [], marker="o", ls="", color=PS.NEUTRAL,
-                          label="GRU"),
-               plt.Line2D([], [], marker="s", ls="", color=PS.NEUTRAL,
-                          label="TCN"),
-               plt.Line2D([], [], color="#BBBBBB", lw=1.0, label="pair-level 95% CI")]
-    ax2.legend(handles=handles, loc="upper right", fontsize=6.2)
+            ax2.errorbar(sr, dy_, yerr=[[dy_ - lo], [hi - dy_]],
+                         fmt=mk, ms=3.0, color=region_colors[reg],
+                         alpha=0.72, elinewidth=0.45, capsize=0,
+                         markeredgewidth=0, zorder=2)
+    ax2.axhline(0, color="black", lw=0.7, zorder=1)
+    ax2.axvline(1.0, color="#555555", lw=0.8, ls="--", zorder=1)
+    ax2.set_xlim(0.32, 1.22)
+    ax2.set_xticks([0.4, 0.6, 0.8, 1.0, 1.2])
+    ax2.set_xlabel("Extreme-stratum scale ratio")
+    ax2.set_ylabel("\u0394 EP-0 event-span MAE (mm)")
+    region_handles = [
+        plt.Line2D([], [], marker="o", ls="", color=region_colors[r],
+                   label=PS.REGION_LABELS[r]) for r in REGIONS
+    ]
+    arch_handles = [
+        plt.Line2D([], [], marker="o", ls="", color=PS.NEUTRAL,
+                   label="GRU"),
+        plt.Line2D([], [], marker="s", ls="", color=PS.NEUTRAL,
+                   label="TCN"),
+    ]
+    ax2.legend(handles=region_handles + arch_handles, loc="upper right",
+               fontsize=5.3, ncol=2, columnspacing=0.7, handletextpad=0.3)
     PS.panel_label(ax2, "b", dx=-0.10)
     PS.save_fig(fig, "W33_fig5_fid_utility")
 
@@ -541,8 +546,8 @@ def fig6_selection() -> None:
         regrets.append(ro[r]["oracle_regret"][ds]["regret_m"] * 1000)
 
     fig, axes = plt.subplots(
-        1, 3, figsize=(6.5, 3.4), gridspec_kw={"width_ratios": [1.25, 1.25, 0.9],
-                                               "wspace": 0.95})
+        1, 3, figsize=(7.0, 3.8), gridspec_kw={"width_ratios": [1.25, 1.25, 0.9],
+                                               "wspace": 0.78})
     titles = ["(a) 2021 validation all-window MAE (m)\nblack box = selected policy",
               ("(b) 2024 test EP-0 unit MAE (mm)\nblack box = validation-selected;"
                " teal dashed = test oracle")]
@@ -551,15 +556,15 @@ def fig6_selection() -> None:
         ax.imshow(M, cmap="Greys", aspect="auto",
                   vmin=M.min() * 0.9, vmax=M.max())
         ax.set_xticks(range(5))
-        ax.set_xticklabels([PS.STRATEGY_LABELS[s].replace("\n", " ") for s in SS],
-                           rotation=32, ha="right", fontsize=6.0)
+        short_labels = ["Real", "Uniform\ndup.", "Extreme\nover.", "History\nnoise", "Flow\nMatching"]
+        ax.set_xticklabels(short_labels, rotation=0, ha="center", fontsize=6.2)
         ax.set_yticks(range(10))
         ax.set_yticklabels([f"{RLAB[i // 2]} ds{rows[i][1]}" for i in range(10)],
                            fontsize=6.2)
         for i in range(10):
             for j in range(5):
                 ax.text(j, i, fmt.format(M[i, j]), ha="center", va="center",
-                        fontsize=5.4,
+                        fontsize=6.0,
                         color="white" if M[i, j] > M.max() * 0.62 else "black")
         if k == 0:
             for i in range(10):

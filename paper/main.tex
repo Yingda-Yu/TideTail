@@ -26,36 +26,43 @@ Section~\ref{sec:discussion} for scope and limitations}}
 \maketitle
 
 \begin{abstract}
-Generative data augmentation is increasingly used to address the scarcity
-of extreme events in scientific datasets. However, the statistical fidelity
-of synthetic observations does not necessarily indicate whether they
-provide useful information for downstream scientific prediction. We present
-a five-region, event-resolved evaluation of generative augmentation for
-forecasting the non-tidal coastal water-level residual over a
-96\,h$\rightarrow$72\,h horizon (2015--2024): New York Bight, the US Gulf
-Coast, Charleston, Southeast Australia and Thames/North Sea, with all
-inference keyed to independent storm events. Of 20 pre-specified
-augmentation-versus-baseline contrasts evaluated on 180 regional event
-units, 12 survive Bonferroni correction --- six improvements and six harms.
-Effects are regionally heterogeneous: all four augmentation cells improve
-in Southeast Australia and harm in Thames/North Sea, and effects attenuate
-at high event severity. On the fidelity side, of 70 frozen generator
-checkpoints, 67 are numerically compatible and three emit invalid NaN
-outputs; event-level fidelity remains inconclusive at 2024 event counts and
-no extreme-tail stratum is accepted, so checkpoint compatibility is not
-fidelity acceptance. Fidelity and utility dissociate: of 60 evaluated
-metric--utility associations, 27 are sign-inconsistent across regions, 27
-are inconclusive at the available sample size, and 6 are weak and
-directionally mixed. Because fidelity cannot rank policies, we test
-selection by 2021 validation error alone: it is near-oracle in 9 of 10
-region--seed cells (regret $\le 0.0024$~m), with one instructive failure on
-the US Gulf Coast (${\sim}0.017$~m worse than no augmentation). Corrected
-for an augmentation-budget defect, seed-robustness analysis shows the
-regional benefit and harm are direction-stable across generator seeds, with
-downstream-initialisation variance dominating where augmentation helps. The
-contribution is an event-aware, budget-matched, validation-driven framework
-showing that synthetic-data quality must be judged relative to the
-prediction task it is meant to improve.
+Generative data augmentation is often proposed as a response to the scarcity
+of extreme events in scientific datasets. Yet a generator that reproduces
+selected features of an observed distribution need not provide information
+that improves a scientific predictor. We examine this distinction in hourly
+non-tidal coastal water-level forecasting across five regions, using a
+96\,h history to predict a 72\,h horizon. Under a frozen 2015--2020 training,
+2021 validation and 2022--2024 retrospective test protocol, we compare
+conditional generators, budget-matched augmentation controls and two
+downstream forecasting architectures.
+
+Across 180 region-specific event units, 12 of 20 pre-specified
+augmentation contrasts survive Bonferroni correction under the primary
+within-region event grouping: six improve event-span error and six worsen
+it. The direction is strongly regional: all four evaluated augmentation
+cells improve in Southeast Australia, whereas all four worsen in
+Thames/North Sea. These are regional event-unit results, not 180 globally
+independent storms; cross-region storm dependence remains a limitation.
+The effects also vary with forecasting architecture and, where detectable,
+attenuate at higher event severity.
+
+Of 70 frozen generator checkpoints, 67 are numerically compatible and
+three contain invalid NaN state. Numerical compatibility does not establish
+scientific fidelity: the corrected extreme-stratum gate rejects three of
+ten cells for each Flow Matching variant, while the remaining cells are
+inconclusive; event-level extreme-tail fidelity is underpowered. Across 60
+matched fidelity--utility assessments, the evaluated metrics do not provide
+a consistent ranking of downstream outcomes. A validation-error selection
+rule is within 2.4\,mm of the test-set oracle in nine of ten region--seed
+cells, but fails by approximately 17\,mm in US Gulf Coast seed 42.
+Corrected seed-robustness evidence is limited to Charleston and
+Thames/North Sea.
+
+The results do not establish a universally beneficial generator. They
+support a narrower methodological conclusion: synthetic data should be
+judged by its value for a specified scientific prediction task, with
+region-specific validation and event-aware uncertainty, rather than by
+distributional fidelity alone.
 \end{abstract}
 
 \input{sections/1-introduction}

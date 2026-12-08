@@ -1,42 +1,35 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We asked when generative augmentation helps extreme-event forecasting of
-the coastal water-level residual, across five regions with event-resolved,
-budget-matched, multiplicity-controlled evaluation. The answer is a
-measured map of dependence with a decision procedure attached. Of 20
-pre-specified augmentation-versus-baseline
-contrasts, 12 survive Bonferroni correction, splitting exactly six
-beneficial and six harmful: augmentation improves all four cells in
-Southeast Australia and the Gulf Coast TCN pair, harms all four cells in
-Thames/North Sea and the Charleston TCN pair, and leaves New York Bight
-null-to-mixed. Effects attenuate at high event severity wherever a
-severity gradient exists --- the opposite of what tail-motivated
-augmentation is asked to deliver.
+This study examined whether conditional generative augmentation improves
+extreme-event forecasting of the non-tidal coastal water-level residual.
+Across five regions, two forecasting architectures and a matched
+augmentation design, the answer is conditional rather than universal.
+Twelve of 20 pre-specified contrasts survive Bonferroni correction under
+the primary within-region event-unit analysis, with six improvements and
+six degradations. The strongest regional contrast is between Southeast
+Australia, where all four evaluated cells improve, and Thames/North Sea,
+where all four worsen. These results describe region-specific event units;
+they do not establish independence across meteorological storms affecting
+multiple regions.
 
-Fidelity does not certify utility. Of 70 frozen generator checkpoints, 67
-are numerically compatible and three carry invalid numerical state;
-event-level fidelity is inconclusive at 2024 event counts; and across 60
-matched rank associations the evaluated fidelity metrics are 27 times
-sign-inconsistent, 27 inconclusive, and 6 weak and directionally mixed.
-What did discriminate is measurement of the task itself: selecting the
-augmentation strategy by 2021 validation error alone is near-oracle in 9
-of 10 region--seed cells, with one instructive failure reported in full,
-while a linear ridge versus GRU reversal across regions shows that model
-class and augmentation are both regional choices. With a budget defect
-repaired, the Charleston benefit and the Thames harm are direction-robust
-across four generator seeds, and downstream-initialisation variance
-dominates generator-seed variance exactly where augmentation helps.
+The evaluated generator-fidelity metrics do not reliably rank downstream
+predictive utility in this experimental programme. Numerical checkpoint
+compatibility is not scientific fidelity, and the extreme-stratum results
+remain partly rejected and largely inconclusive. Validation-error-based
+selection is close to the retrospective test-set oracle in nine of ten
+region--seed cells, but the Gulf Coast seed-42 failure demonstrates that
+validation selection is fallible, particularly when its all-window
+objective differs from the event-span test endpoint.
 
-The central message is methodological. Synthetic-data quality should be
-evaluated relative to the scientific prediction task it is intended to
-improve --- not by distributional scores alone, and not by global
-averages that hide regional sign structure. What would strengthen the
-evidence: an untouched confirmatory test period beyond 2024 with 30--40
-independent units per region; more generator seeds and regions in the
-seed-robustness design; fidelity metrics designed for event-level tail
-reconstruction; and a receptive-field ablation for the architecture
-account. We do not claim universal benefit, a new generative
-architecture, prospective validation or operational storm-surge
-forecasting; we claim a protocol for deciding, region by region, whether
-the augmentation is worth its risk.
+The contribution is an event-aware, budget-matched evaluation and a
+validation-driven analysis of when synthetic data should be used in a
+scientific forecasting pipeline. The evidence supports evaluating
+augmentation by its downstream task value rather than by distributional
+scores alone. It does not establish a new generative architecture,
+universal augmentation benefit, a causal physical explanation,
+prospective validation or operational storm-surge forecasting. An
+untouched future-period evaluation, broader generator-seed coverage and
+more powerful event-level tail diagnostics are necessary next steps before
+these findings can be generalised beyond the five regions and protocols
+studied here.
