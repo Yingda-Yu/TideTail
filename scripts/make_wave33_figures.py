@@ -60,8 +60,6 @@ def fig1_framework() -> None:
     ax.set_axis_off()
 
     C_DATA = "#EDEDED"    # train tint
-    C_VAL = "#F9E3C8"     # validation tint
-    C_TEST = "#D2E3F2"    # retrospective test tint
     EC = "#4A4A4A"
 
     def node(x, y, w, h, head, body, fc="#FFFFFF", ec=EC, fs=7.6):
@@ -94,11 +92,11 @@ def fig1_framework() -> None:
     node(68, 16, 30, 24, "F. GRU / TCN forecasters",
          "96 h history \u2192 72 h forecast,\ntrained real-only or\naugmented")
     # row 4
-    node(2, 2, 26, 16, "H. Validation selection",
-         "choose using 2021 validation;\nreport retrospective test regret",
+    node(2, 2, 26, 18, "H. Validation selection",
+         "choose using 2021\nvalidation; report\nretrospective test regret",
          fs=7.2)
     node(36, 2, 26, 19, "G. Test-set utility",
-         "event-resolved endpoints;\n2022\u201324 retrospective evaluation",
+         "event-resolved endpoints;\n2022\u201324 retrospective\nevaluation",
          ec=PS.BENEFIT, fs=7.2)
 
     # arrows
@@ -111,12 +109,13 @@ def fig1_framework() -> None:
     arrow(ax, 83, 54, 83, 40)      # E -> F
     arrow(ax, 68, 26, 62, 9, ls="--", lw=1.0)   # F -> G
     arrow(ax, 36, 8, 28, 8)        # G -> H
-    # deployment decision (dashed, routed through the corridor above real-only)
-    ax.plot([15, 33, 66], [16, 44, 51.5], ls="--", color="#4A4A4A", lw=0.9)
-    ax.add_patch(FancyArrowPatch((66, 51.5), (68, 54), arrowstyle="-|>",
+    # deployment decision (dashed, routed through the corridor above
+    # real-only; starts at H's top edge, never inside a box or over text)
+    ax.plot([15, 33, 66], [18, 44, 50], ls="--", color="#4A4A4A", lw=0.9)
+    ax.add_patch(FancyArrowPatch((66, 50), (68, 56), arrowstyle="-|>",
                                  mutation_scale=11, color="#4A4A4A", lw=0.9))
-    ax.text(24, 40.5, "choose whether to deploy", fontsize=6.0,
-            color="#777777", style="italic")
+    ax.text(3, 37, "choose whether to deploy", fontsize=6.0,
+            color="#777777", style="italic", ha="left")
 
     # fidelity vs utility conceptual divider
     ax.plot([66, 66], [8, 98], ls=":", color="#8A8A8A", lw=1.0)
@@ -665,7 +664,7 @@ def fig7_arch_severity() -> None:
     for ai in range(4):
         for ri in range(5):
             ax.text(ri, ai, f"{Z[ai, ri]:+.2f}", ha="center", va="center",
-                    fontsize=5.8,
+                    fontsize=4.6,
                     fontweight="bold" if HOLM[ai, ri] else "normal",
                     color="black")
             if HOLM[ai, ri]:
@@ -684,6 +683,7 @@ def fig7_arch_severity() -> None:
     regs2 = ["south_atlantic_charleston", "thames_north_sea"]
     yy, ylab = 0, []
     for reg in regs2:
+        reg_first = True
         ref = ro[reg]["p2_reference_GS42"]
         for gsk in ("GS2", "GS3", "GS5"):
             for dsk in ("42", "99"):
@@ -698,28 +698,27 @@ def fig7_arch_severity() -> None:
                 ax.plot([clo, chi], [yy, yy], color=col, lw=2.6, alpha=0.25)
                 ax.plot(dmm, yy, marker="o", ms=4.2, color=col,
                         markeredgewidth=0)
-                ylab.append(f"{PS.REGION_LABELS[reg].replace('/N. Sea', '')}\n"
-                            f"GS{gsk[2:]} ds{dsk}")
+                ylab.append(f"{PS.REGION_LABELS[reg].replace('/N. Sea', '')}"
+                            f"\nGS{gsk[2:]} ds{dsk}" if reg_first
+                            else f"GS{gsk[2:]} ds{dsk}")
+                reg_first = False
                 yy += 1
-        # reference generator seed (GS42) deltas vs the same S0 baseline
+        # reference generator seed (GS42) deltas vs the same S0 baseline,
+        # on a dedicated labelled row so the squares are unambiguous
         p2 = load("p2_utility_selection.json")
         for dsk in ("42", "99"):
             s0 = p2["regions_out"][reg]["strategies"][dsk]["S0"]["test"][
                 "EP-0_event_span_unit_mae"]["unit_mae_m"]
             dmm = (ref[dsk]["ep0_unit_mae_m"] - s0) * 1000
-            ax.plot(dmm, yy - 0.6, marker="s", ms=4.5, color=PS.NEUTRAL,
+            ax.plot(dmm, yy, marker="s", ms=4.5, color=PS.NEUTRAL,
                     markeredgewidth=0)
+        ylab.append("GS42 (primary)")
         yy += 1.2
     ax.axvline(0, color="black", lw=0.9)
     ax.set_yticks(range(len(ylab)))
-    ax.set_yticklabels([l.split("\n")[-1] for l in ylab], fontsize=6.0)
+    ax.set_yticklabels(ylab, fontsize=6.0)
     ax.invert_yaxis()
-    trans3 = matplotlib.transforms.blended_transform_factory(
-        ax.transAxes, ax.transData)
-    ax.text(-0.26, 2.5, "Charleston", transform=trans3, fontsize=7,
-            fontweight="bold", va="center", ha="center")
-    ax.text(-0.26, 9.7, "Thames", transform=trans3, fontsize=7,
-            fontweight="bold", va="center", ha="center")
+    # group separator midway between the two 7-row region blocks
     ax.axhline(6.6, color="0.88", lw=0.6)
     ax.set_xlabel("\u0394 EP-0 unit MAE vs Real-only (mm)")
     ax.set_title("(c) generator-seed robustness\n(evaluated only in these two "

@@ -305,3 +305,30 @@ Verification gate at `ab988f0`: ruff clean · 427 tests PASS · 116/116
 numerical assertions PASS · main.pdf 32 pp and supplementary.pdf 20 pp
 page-inspected. The complete mapping of figure files to caption numbers
 and source artifacts is in [`paper/FIGURE_REGISTRY.md`](../FIGURE_REGISTRY.md).
+
+## Part 6 — Post-ChatGPT re-render audit (HEAD `9aa498e`, this round)
+
+After pulling the editorial agent's direct commits (`7e1f43f`,
+`9aa498e`), all figures were regenerated from the updated script and the
+three priority figures were re-inspected at full resolution:
+
+| Figure | ChatGPT change | Finding on re-render | Action |
+|---|---|---|---|
+| Fig 1 | simplified B/H/G text, removed split-band strip, renamed G/H | G and H body text **overflowed their boxes**; the deployment dashed line started **inside** box H and struck through the "choose whether to deploy" label | rewrapped body lines to fit; dashed path now starts at H's top edge and routes through the clear corridor; label moved off the line; verified clean |
+| Fig 5 | panel (b) redesigned to a true common x-axis (observed extreme-stratum scale ratio) with region colours | legend colours correct (5 regions + GRU/TCN), no crowding, no clipping | accepted as-is |
+| Fig 7 | panel encodings kept | (b) cell values **overlapped cell borders** (5.8 pt in narrow cells); (c) region labels **collided with row tick labels** (hiding "GS3 ds42"), GS42 reference squares unlabelled | (b) cell font → 4.6 pt (values fit inside cells); (c) region names folded into first-row tick labels and GS42 reference given a dedicated labelled row per region; verified clean |
+
+Also repaired by this round: the editorial rewrite had paraphrased the
+pinned fidelity claim in §9 discussion ("less frequently rejected"),
+which both broke the M-family verification pin and understated the
+artifact finding (the moderate-tail stratum is 10/10 INCONCLUSIVE, i.e.
+never rejected). Restored the exact scoped sentence; gate re-run:
+**ruff clean · 427/427 tests PASS · 116/116 assertions PASS**; both PDFs
+rebuilt (main 32 pp, supplementary 20 pp); AFTER contact sheet and
+BEFORE/AFTER comparison regenerated from the new renders.
+
+Artifact-consistency check: every figure script pins its artifact sizes
+(120 pairs, 60 verdicts, 70 checkpoints, 20 contrasts, 50 selection
+cells, storm-group counts 13/13/9 and 8/8/5) and `verify_manuscript_
+numbers.py` re-derives all caption/table numbers from the JSONs — all
+pass, so no figure value diverges from the committed artifacts.
