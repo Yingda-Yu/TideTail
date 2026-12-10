@@ -1,0 +1,135 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[htt]{hyphenat}
+\usepackage{hyperref}
+\usepackage{natbib}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{6}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+\title{\textbf{Beyond Generative Fidelity: When Synthetic Data Helps
+Extreme-Event Forecasting in Scientific Machine Learning}\\[0.4em]
+\large Evidence from Five Coastal Regions}
+
+\author{Yingda Yu \and Tong Mengxue \and Rong Jia}
+\date{\today\\\textit{Preprint --- retrospective test split; see
+Section~\ref{sec:discussion} for scope and limitations}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Generative augmentation is often proposed for scarce extreme events, but
+distributional fidelity need not improve scientific prediction. We examine
+this distinction in hourly non-tidal coastal water-level forecasting across
+five regions (96\,h history, 72\,h horizon) under a frozen 2015--2020 train,
+2021 validation and 2022--2024 retrospective test protocol, comparing
+conditional generators, budget-matched controls and two architectures.
+
+Among 20 protocol-frozen contrasts over 180 region-specific event units,
+12 survive Bonferroni correction under the primary unit-level analysis: six
+improve event-span error and six worsen it. All four evaluated cells improve
+in Southeast Australia and all four worsen in Thames/North Sea. The 168\,h
+grouping merges almost no units; at 336\,h, only 8 of 20 survive, and
+Thames significance is structurally unattainable because seven groups give
+an exact-test resolution of 0.0078 above the 0.0025 threshold. Regional dependence and retrospective testing bound inference.
+
+At 2024 event level, all 20 Flow Matching cells are inconclusive by the
+small-$n$ rule (2--3 events), though the historical gate labels 4/10
+rejected per variant; non-rejection is not equivalence.
+Across 60 assessments, evaluated legacy metrics
+do not consistently rank outcomes; only two fidelity vectors enter
+each region's 24 pairs. A frozen validation rule has mean oracle regret
+2.07\,mm versus 9.10\,mm for expected random selection and 3.63\,mm for
+always-FM, but only 9 of 10 cells are within 2.5\,mm and US Gulf seed 42
+fails by 17\,mm. In the existing matched artifact, augmentation dose
+(10/25/50\%) amplifies the signed effect in 8 of 10 region--architecture
+series, with two GRU exceptions. Seed robustness covers only Charleston and
+Thames/North Sea.
+
+Synthetic data should therefore be judged by task value under matched
+budgets and event-aware uncertainty, not by fidelity alone or a single
+operating dose.
+\end{abstract}
+
+\input{sections/1-introduction}
+\input{sections/2-related-work}
+\input{sections/3-protocol}
+\input{sections/4-method}
+\input{sections/6-regional-effects}
+\input{sections/5-fidelity}
+\input{sections/7-matched-controls}
+\input{sections/8-selection-seed}
+\input{sections/9-discussion}
+\input{sections/10-conclusion}
+
+\section*{Data availability}
+All derived artifacts required to reproduce every number in this paper are
+committed to the public project repository
+(\url{https://github.com/Yingda-Yu/TideTail}): immutable result artifacts
+under \texttt{data/results/} (JSON/CSV, SHA256-referenced), frozen
+prediction arrays under \texttt{data/predictions/}, event-set audits and
+window/unit mappings, and the figure-generation scripts with their registry.
+These are \emph{derived} products (result statistics, model predictions,
+per-event mappings), not raw observations. The raw observed water-level
+records are subject to the licensing terms of their original providers and
+are not redistributable here; Hong Kong records were excluded from the
+programme pending licence confirmation. The FES2022 tidal solution is
+available from AVISO under its own licence, and the ERA5 reanalysis (used
+only in the supplementary physics studies) is available from the Copernicus
+Climate Data Store. No versioned external archive (DOI) of the repository
+exists at submission time; depositing a snapshot with a DOI at acceptance
+is a designated owner decision. Researchers can therefore access all code,
+derived artifacts and reproduction pipelines publicly, but must obtain the
+raw gauge records directly from the original providers under their
+respective licences.
+
+\section*{Code availability}
+All code --- data preparation, generator and forecaster implementations,
+evaluation endpoints, statistical audits, the storm-grouping sensitivity
+check, figure scripts and the full regression test suite --- is contained
+in the same public repository
+(\url{https://github.com/Yingda-Yu/TideTail}), pinned at the submission
+commit. Every result artifact records its producing script, git commit SHA
+and SHA256 provenance; the regression suite
+(\texttt{python3 -m pytest tests/}) guards the artifact--manuscript
+consistency checks, including the persisted numerical-verification script
+\texttt{scripts/verify\_manuscript\_numbers.py}.
+
+% REVIEW MODE (Wave 3.5 D1): MLST permits single- or double-anonymous review
+% (author choice, verified 2026-12-09). This build retains author names and
+% the identifying repository URL, i.e. it is prepared for SINGLE-anonymous
+% review. OWNER DECISION REQUIRED at submission: if double-anonymous is
+% elected, anonymise \author, supplementary authorship and the repository
+% URLs, and supply an anonymous snapshot. Do not submit under the wrong
+% track.
+
+\section*{Acknowledgements}
+\textbf{[OWNER CONFIRMATION REQUIRED --- FUNDING:]} disclose all sources of
+financial support for this project, or state ``This research received no
+specific grant from any funding agency in the public, commercial or
+not-for-profit sectors.'' No funding statement has been invented by the
+authors of this revision.
+
+\textbf{[OWNER CONFIRMATION REQUIRED --- COMPETING INTERESTS:]} declare any
+financial or non-financial competing interests, or state ``The authors
+declare no competing interests.''
+
+\textbf{[OWNER CONFIRMATION REQUIRED --- AUTHOR CONTRIBUTIONS (CRediT,
+encouraged):]} confirm author order and contributions for Yingda Yu, Tong
+Mengxue and Rong Jia, and approve the final manuscript.
+
+\textbf{[OWNER CONFIRMATION REQUIRED --- ORCID:]} supply ORCID iDs for all
+authors (recommended by MLST).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

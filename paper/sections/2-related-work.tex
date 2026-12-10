@@ -1,0 +1,116 @@
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Scientific machine learning under rare-event data scarcity}
+Operational coastal forecasting combines deterministic tidal constituents
+with dynamical surge models and learned components on top: hybrid neural
+chains for the Venice lagoon \citep{bajo2010storm}, global learned surge
+prediction \citep{tiggeloven2021exploring}, and global neural estimation of
+coastal sea-level extremes \citep{bruneau2020estimation}. Process
+understanding matters as much as model class --- in the North Sea the
+largest skew surges occur preferentially near low water
+\citep{horsburgh2007tidesurge} --- and pan-European operational skill is
+real but uneven across regions and return periods
+\citep{irazoqui2022towards}. Two lessons carry over to our setting: the
+non-tidal residual isolates the non-astronomical component but is not by
+itself a flood-risk variable --- skew surge and surge--tide phase determine
+coastal impact \citep{horsburgh2007tidesurge} --- and regional
+heterogeneity is the norm rather than the exception. Event definition
+rests on peaks-over-threshold modelling of exceedances over a high
+threshold \citep{davison1990models,coles2001introduction}; because storm
+residuals cluster in time, declustering is required before exceedances can
+be treated as independent \citep{ferro2003inference}, and return-level
+estimates are only as trustworthy as the independence assumptions behind
+them \citep{katz2002statistics}. Our event census applies this tradition
+directly; the double-counting failure documented in
+Section~\ref{sec:protocol} is precisely the error the declustering
+literature warns about.
+
+\subsection{Generative time-series augmentation}
+Augmentation for time series is surveyed by \citet{wen2021time} with
+empirical evidence for classification in \citet{iwana2021empirical};
+classical stochastic methods include STL-decomposition bagging
+\citep{bergmeir2016bagging} and warping-style perturbations
+\citep{um2017data}. Generative augmentation replaces perturbation with
+learned conditional sampling: VAEs \citep{kingma2014autoencoding},
+extended to probabilistic time-series imputation by GP-VAE
+\citep{fortuin2020gpvae}; recurrent
+conditional GANs \citep{esteban2017realvalued}, TimeGAN
+\citep{yoon2019timegan} and Cot-GAN \citep{xu2020cotgan} address real-valued
+sequential generation; and the diffusion family contributes CSDI for
+probabilistic imputation \citep{tashiro2021csdi}, TimeGrad for
+autoregressive forecasting \citep{rasul2021timegrad}, Diffusion-TS with
+interpretable decomposition \citep{yuan2024diffusionts}, and structured
+state-space variants \citep{alcaraz2023diffusion}. Flow Matching
+\citep{lipman2023flow} and its refinements
+\citep{tong2024improving,albergo2025stochastic} offer a simulation-free
+alternative; Neural Flows provide continuous-time alternatives
+\citep{bilos2021neural}. Training and evaluation pitfalls of GANs are well
+documented
+\citep{arjovsky2017wasserstein,arjovsky2017towards,gulrajani2017wgangp,sajjadi2018assessing,heusel2017gans};
+our seven-configuration benchmark inherits both the families and the
+evaluation cautions of this literature. Closest to our utility question,
+\citet{cazaux2026does} benchmark synthetic augmentation for generic deep
+time-series forecasters across seven datasets and find strongly
+architecture-dependent effects, with degradation in many trials and a
+ratio sweep; they report no event definitions, fidelity metrics or paired
+event-unit inference. The narrower question we examine is whether the
+fidelity--utility gap and the conditional augmentation result persist for
+conditional sequence generators evaluated on declustered extreme coastal
+events, with paired outcomes and budget-matched non-generative controls.
+For adjacent geophysical generation, \citet{sundar2024taudiff} perform
+kilometre-scale wind downscaling and \citet{dainelli2026synthetic} generate
+extratropical-cyclone fields and evaluate their realism and diversity;
+neither tests whether generated sequences improve downstream forecast
+skill.
+
+\subsection{Fidelity versus downstream utility}
+Sample-quality and task-based evaluation have long been distinguished in
+generative modeling \citep{esteban2017realvalued,sajjadi2018assessing,
+heusel2017gans}. The specific finding that fidelity can be insufficient for
+downstream utility is documented for conditional image generation
+\citep{ravuri2019classification}, tabular synthetic data
+\citep{hansen2023reimagining} and retinal imaging
+\citep{wu2026pragmatic}; GAN train/test diagnostics originate with
+\citet{shmelkov2018good}, and task-utility evaluation of real-world time
+series with \citet{pei2021rtsgan}. Our contribution is therefore not the
+fidelity--utility distinction itself. It is the matched, two-sided
+measurement of a fixed generator chain and event-resolved forecast outcomes
+in five coastal regions under one budget contract; even that measurement
+is descriptive and underpowered at the extreme stratum. Validation-driven
+augmentation-policy learning is likewise established in image classification
+\citep{hou2023madaug}, and optimistic bias in model selection is standard
+\citep{cawley2010overfitting}; our narrower object is a retrospective
+regret audit of a simple validation-only policy against a test-set oracle.
+
+\subsection{Event-aware forecasting evaluation}
+Verification theory distinguishes distributional skill from event skill
+\citep{gneiting2007strictly,roberts2008scale,stephenson2008extreme,friederichs2012forecast};
+our protocol follows the same principle: paired, event-unit-level sign-flip
+tests with declared multiple-testing families, stratified by
+background/moderate/extreme intensity. Closest coastal work uses
+physics-based augmentation for tropical-cyclone and storm-surge emulation
+\citep{iwamoto2026physics}, evaluating forcing fields and surge RMSE rather
+than event-resolved augmentation contrasts for a residual forecaster. Our
+study asks a different, narrower question: whether adding generated
+sequences to forecast \emph{training data} changes event-resolved prediction
+skill. Its contribution is a controlled account for five coastal regions,
+using 180 region-specific event units (not 180 globally independent
+storms), two downstream architectures, an exactly budget-matched
+five-strategy control set, a validation-selection regret diagnostic with a
+preserved failure, and paired measurement of generator fidelity and
+downstream utility. We do not claim that any individual component --- mixed
+augmentation outcomes, fidelity--utility dissociation or selection
+overfitting --- is new.
+
+\subsection{Physics-informed scientific ML}
+\citet{reichstein2019deep} argued for hybrid modelling coupling deep
+learning with process understanding; instantiations include physics-guided
+RNNs for lake temperatures \citep{jia2019physics} and the taxonomy of
+\citet{karniadakis2021physics}, surveyed for engineering and environmental
+applications by \citet{willard2022integrating}. We adopt the terminology
+deliberately and conservatively: our ``physical priors'' are ERA5
+meteorological conditioning and physics-inspired statistical
+regularisation, not governing-equation PDE constraints, and nothing in our
+six-arm ablation (supplementary information) constrains shallow-water
+dynamics.

@@ -1,0 +1,87 @@
+\section{Generative fidelity and failure modes}
+\label{sec:fidelity}
+
+RQ3 asks whether generative fidelity metrics predict downstream scientific
+utility. The first half of the answer establishes what the fidelity
+evidence supports, at two distinct levels: the numerical reliability of
+the checkpoints consumed downstream, and the distributional fidelity of
+generator outputs --- an engineering acceptance and a scientific one,
+which must be kept apart.
+
+\subsection{Frozen checkpoints and numerical reliability}
+\label{sec:fidelity-b}
+
+\paragraph{Design and numerical reliability.} The frozen grid contains 70
+checkpoints (seven configurations $\times$ five regions $\times$ two
+seeds), evaluated without retraining on 2024 with the fifteen-metric panel
+(Supplementary Section~S8). \textbf{67 are COMPATIBLE}; three Diffusion-TS
+checkpoints emit NaN output (NY Bight seed 42, Gulf seed 42, SE Australia
+seed 99), and no metric is fabricated for them. This is a line-level
+terminal-step defect (Supplementary Section~S2), not a family verdict.
+
+\paragraph{Fidelity status.} The hard gate (scale ratio in $[0.5, 2.0]$
+plus warning resolution) is preserved per stratum exactly as evaluated in
+the frozen artifact, and the corrected evaluation adds two disciplines.
+First, \emph{event-level} fidelity is computed by mapping scored windows
+to POT$\,\cup\,$TC event units. Here two fields of the frozen artifact must
+be read separately. The \emph{historical hard-gate status} at event level
+is 4 REJECTED / 6 INCONCLUSIVE among the 10 region--seed cells for each
+Flow Matching family (New York Bight and Southeast Australia, both seeds,
+fail the recorded scale-ratio floor: 0.32/0.43 in NY and 0.39/0.46 in SEA
+for seeds 42/99; the other six cells are INCONCLUSIVE). Independently, the declared inference rule labels all 20 cells
+\textsc{inconclusive\_small\_n} at 2--3 events. Thus \textbf{no
+event-level cell passes the historical gate, four of ten per family carry
+an explicit rejection, and none supports a distributional conclusion}.
+Non-rejection in the other six is not equivalence, and small-$n$ labeling
+does not erase the failures. Pooled KS/Wasserstein diagnostics are
+descriptive only because draws conditioned on one history are not
+independent.
+
+\paragraph{Stratified result.} Figure~\ref{fig:fidelity-matrix} summarises
+all 70 checkpoints. Both are never REJECTED in the moderate-tail stratum
+(10/10 INCONCLUSIVE); background pools are
+9 INCONCLUSIVE / 1 REJECTED (Gulf), and extreme pools split
+7 INCONCLUSIVE / 3 REJECTED, with median scale $\approx0.8$ and worst
+cells below the 0.5 floor. Every other family is
+rejected in at least one moderate/background and three extreme cells by
+distinct mechanisms. Discordance between strata is family-dependent in
+direction, so no pooled score summarises gate status.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W33_fig3_fidelity_matrix.pdf}
+\caption{The 70 frozen generator checkpoints (five regions $\times$ seven
+configurations $\times$ two generator seeds), each scored on four
+sub-cells read left to right: numerical compatibility, background-stratum
+gate, moderate-tail-stratum gate and extreme-tail-stratum gate. Of the 70
+checkpoints, 67 are COMPATIBLE (strict load, finite weights and samples,
+deterministic repeat) and 3 emit INVALID NaN outputs (Diffusion-TS: New
+York Bight seed 42, US Gulf Coast seed 42, Southeast Australia seed 99,
+marked by the red diagonal). Gate colours distinguish ACCEPTED,
+INCONCLUSIVE (including small-$n$ strata) and REJECTED, with hatching for
+strata too small to evaluate. No extreme-tail pool of any configuration
+is ACCEPTED; the moderate-tail stratum is never REJECTED for the two Flow
+Matching families. Numerical checkpoint acceptance is therefore not
+fidelity acceptance: the two rightmost sub-cells frequently disagree with
+the leftmost.}
+\label{fig:fidelity-matrix}
+\end{figure}
+
+\paragraph{What acceptance means.} Compatibility is artifact/protocol
+acceptance, not fidelity: no residual-native extreme pool is accepted and
+FM extreme pools are rejected in 3/10 cells. Downstream generators thus
+have unproven or locally failed tail fidelity, which every later section
+inherits.
+
+\paragraph{Three lineages and pseudo-replication.} The 70-checkpoint grid
+uses ten epochs without selection; Wave~3.0 consumed generators use 2021
+epoch selection; the matched/selection chain uses the shorter A3/two-epoch
+recipe. A grid verdict is therefore not a measurement of every generator
+that produced predictions. Within the matched chain, all 12 pairs sharing
+region and generator seed have identical fidelity, so 24 pairs per region
+carry only two distinct vectors; the rank map is descriptive and
+pseudo-replicated. The supplementary seven-family pilot's cross-family
+gate-status signal coexists with the within-FM null associations below.
+
+Whether these statuses carry information about downstream utility is the
+question the next section tests directly.

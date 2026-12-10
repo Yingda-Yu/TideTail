@@ -1,0 +1,110 @@
+[
+ {
+  "figure": "W33_fig1_framework",
+  "natural_width_pt": 377.6,
+  "min_effective_pt": 7.44,
+  "max_effective_pt": 9.67
+ },
+ {
+  "figure": "W33_fig2_regions",
+  "natural_width_pt": 509.1,
+  "min_effective_pt": 6.25,
+  "max_effective_pt": 7.81
+ },
+ {
+  "figure": "W33_fig3_fidelity_matrix",
+  "natural_width_pt": 477.8,
+  "min_effective_pt": 6.86,
+  "max_effective_pt": 8.33
+ },
+ {
+  "figure": "W33_fig4_forest",
+  "natural_width_pt": 431.0,
+  "min_effective_pt": 6.84,
+  "max_effective_pt": 9.23
+ },
+ {
+  "figure": "W33_fig5_fid_utility",
+  "natural_width_pt": 412.6,
+  "min_effective_pt": 7.03,
+  "max_effective_pt": 11.34
+ },
+ {
+  "figure": "W33_fig6_selection",
+  "natural_width_pt": 520.0,
+  "min_effective_pt": 6.3,
+  "max_effective_pt": 7.65
+ },
+ {
+  "figure": "W33_fig7_arch_severity",
+  "natural_width_pt": 418.0,
+  "min_effective_pt": 7.39,
+  "max_effective_pt": 9.52
+ },
+ {
+  "figure": "W35_fig8_dose_response",
+  "natural_width_pt": 481.2,
+  "min_effective_pt": 6.81,
+  "max_effective_pt": 8.27
+ },
+ {
+  "figure": "W35S11_severity_heatmap",
+  "natural_width_pt": 464.6,
+  "min_effective_pt": 7.86,
+  "max_effective_pt": 8.26
+ },
+ {
+  "figure": "W33S1_event_census",
+  "natural_width_pt": 428.5,
+  "min_effective_pt": 6.99,
+  "max_effective_pt": 9.28
+ },
+ {
+  "figure": "W33S3_architecture_region",
+  "natural_width_pt": 431.0,
+  "min_effective_pt": 6.95,
+  "max_effective_pt": 9.23
+ },
+ {
+  "figure": "W33S4_fidelity_matrix_full",
+  "natural_width_pt": 470.7,
+  "min_effective_pt": 6.16,
+  "max_effective_pt": 8.45
+ },
+ {
+  "figure": "W33S5_representative_extremes",
+  "natural_width_pt": 449.8,
+  "min_effective_pt": 6.76,
+  "max_effective_pt": 8.84
+ },
+ {
+  "figure": "W33S6_numerical_failures",
+  "natural_width_pt": 460.3,
+  "min_effective_pt": 7.52,
+  "max_effective_pt": 8.64
+ },
+ {
+  "figure": "W33S7_physics_ablation",
+  "natural_width_pt": 438.1,
+  "min_effective_pt": 6.84,
+  "max_effective_pt": 9.08
+ },
+ {
+  "figure": "W33S8_seed_robustness_detail",
+  "natural_width_pt": 436.4,
+  "min_effective_pt": 7.72,
+  "max_effective_pt": 9.11
+ },
+ {
+  "figure": "W33S9_storm_group_sensitivity",
+  "natural_width_pt": 437.5,
+  "min_effective_pt": 6.42,
+  "max_effective_pt": 9.09
+ },
+ {
+  "figure": "W33S10_baseline_seed_variance",
+  "natural_width_pt": 418.3,
+  "min_effective_pt": 7.38,
+  "max_effective_pt": 9.51
+ }
+]

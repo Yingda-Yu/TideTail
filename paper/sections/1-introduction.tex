@@ -1,0 +1,74 @@
+\section{Introduction}
+\label{sec:intro}
+
+Scientific forecasting often has many ordinary observations but few
+high-impact events. Coastal water-level records illustrate this imbalance:
+storm-related departures are commonly studied as the non-tidal residual,
+observed total level minus a deterministic tide prediction. This residual
+is only approximately non-astronomical --- it can contain tide-model error,
+and residual extremes are not flood risk without surge--tide phase --- but
+it is a reproducible target for testing learning in sparse regimes.
+
+Generative augmentation could add rare or diverse training sequences, but
+it assumes that sequences resembling observations improve the prediction
+task. Distributional fidelity and downstream utility are different
+objectives. The distinction matters because sliding windows from one
+storm are dependent, augmented models may receive more data or
+optimisation than controls, and marginal fidelity need not preserve the
+conditional temporal features a forecaster uses. A credible evaluation
+must therefore pair generator diagnostics with budget-matched downstream
+experiments, use event-aware units, and report help and harm.
+
+We study five contrasting coastal regions under a common 96\,h-history to
+72\,h-forecast contract: 2015--2020 train, 2021 validation and 2022--2024
+retrospective test. The test period informed earlier exploration and is
+not a confirmatory holdout. Events are declustered within region; a storm
+can affect several regions, so units are not globally independent.
+
+We address four questions. \textbf{RQ1}: Does generative augmentation
+improve event-resolved forecasting relative to a real-only baseline?
+\textbf{RQ2}: How do the observed effects vary across regions, forecasting
+architectures and event severity? \textbf{RQ3}: Do the evaluated
+generative-fidelity metrics help rank downstream predictive utility?
+\textbf{RQ4}: Can a policy selected using validation performance reduce
+the risk of applying harmful augmentation?
+
+The study makes four bounded contributions:
+\begin{enumerate}
+    \item \textbf{An event-aware, budget-matched regional evaluation.}
+    We compare 20 protocol-frozen augmentation contrasts across 180
+    region-specific test event units. Under the primary unit-level
+    analysis, 12 contrasts survive Bonferroni correction, with six
+    improvements and six degradations; at the only grouping that merges
+    substantial numbers of units (336\,h), 8 survive, and Thames
+    cluster-level significance is unattainable at seven groups. This is
+    an application and integration of existing event-verification and
+    matched-control principles to coastal augmentation, not a claim that
+    either principle is new. The family was frozen internally rather
+    than externally preregistered, and one Gulf TCN signal carries over
+    from an earlier exploratory wave on the same predictions.
+    \item \textbf{Two-sided fidelity--utility measurement.} We assess 70
+    frozen checkpoints for numerical compatibility and match a fidelity
+    panel to downstream outcomes, keeping compatibility distinct from
+    fidelity and small event strata inconclusive rather than equivalent.
+    \item \textbf{A validation-driven augmentation-selection analysis.}
+    We compare a policy selected by 2021 validation error with the
+    candidate strategies, random and fixed-choice references and a
+    retrospective test-set oracle. Mean regret is 2.07\,mm versus
+    9.10\,mm under expected random selection, with nine of ten cells
+    within 2.5\,mm and a 17\,mm failure in US Gulf Coast seed 42; the
+    random-null evidence is mixed and reported as such. Validation-driven
+    policy learning and selection-bias theory are established elsewhere;
+    our object is this retrospective regret audit, not a new selection
+    theorem.
+    \item \textbf{Bounded dependence analysis.} We compare GRU and TCN
+    forecasters, audit stronger simple baselines and examine generator-seed
+    robustness in two regions, identifying limits rather than a universal
+    architecture ranking.
+\end{enumerate}
+
+The paper is organised around these questions. We first define the data,
+target and event-aware protocol; then evaluate forecasting effects,
+generator fidelity and their empirical relationship; finally, we examine
+validation-based selection and discuss the implications and limits for
+scientific machine learning.

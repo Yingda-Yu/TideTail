@@ -1,0 +1,880 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage[htt]{hyphenat}
+\usepackage{hyperref}
+\usepackage{natbib}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+\title{\textbf{Supplementary Information}\\[0.4em]
+\large Beyond Generative Fidelity: When Synthetic Data Helps
+Extreme-Event Forecasting in Scientific Machine Learning}
+
+\author{Yingda Yu \and Tong Mengxue \and Rong Jia}
+\date{\today\\\textit{Historical material, preserved audits and withdrawn
+claims. Main-text references are cited as ``main text, Section~X''; all
+numbers trace to immutable artifacts in \texttt{data/results/}.}}
+
+\begin{document}
+\maketitle
+\renewcommand{\thefigure}{S\arabic{figure}}
+\tableofcontents
+
+\section{Historical audit evidence table}
+\label{sec:si-audit}
+
+This section records the traceable evidence basis for the factual claims in
+the main text and this supplement. Each entry names the artifact and the
+test that guards it. Nothing is asserted without a row here.
+
+\subsection{Repository state}
+
+All work is version-controlled in the project repository (see the code
+availability statement in the main text). Raw licensed datasets, credentials
+and checkpoints are never committed; only derived result artifacts and code
+are. The full commit history, run manifests (including script hashes and
+launch-time workspace state) and the immutable result artifacts provide the
+audit trail.
+
+\subsection{Evidence table}
+
+Each claim maps to its artifact. All result artifacts live in
+\texttt{data/results/}; only file names are listed.
+
+\begin{itemize}
+  \item \textbf{Union $=679$; 2024 units $=59$.}
+  \texttt{wave27\_event\_set\_audit.json}; guarded by
+  \texttt{test\_event\_set\_arithmetic.py} (Figure~\ref{fig:si-census}).
+  \item \textbf{Frozen matching protocol: strict temporal overlap.}
+  Same artifact, fields \texttt{primary\_strict} and
+  \texttt{tolerance\_sensitivity} (24\,h: 676, 48\,h: 667, 72\,h: 665).
+  The rule was frozen before downstream significance testing; no
+  matching parameter was tuned on downstream outcomes.
+  \item \textbf{No duplicate timestamps; window integrity.} Same artifact,
+  fields \texttt{window\_integrity} and \texttt{periods}.
+  \item \textbf{Zero robust augmentation survivors (historical zoo).}
+  \texttt{paired\_significance\_wave27.json}; guarded by
+  \texttt{test\_paired\_stats.py}.
+  \item \textbf{Generator scale ratios and gate outcomes.} The four
+  \texttt{*\_96\_72.json} files, scored by \texttt{tidetail.quality.evaluate}.
+  \item \textbf{DDPM sampler exactness.} Oracle-denoiser test in
+  \texttt{wave27\_model\_recovery.py}; max absolute error
+  $1.1\times10^{-10}$.
+  \item \textbf{Two of three repairs refuted.} \texttt{wave27\_model\_recovery.json};
+  guarded by \texttt{test\_wave27\_model\_fixes.py}.
+  \item \textbf{ERA5 $=600/600$ partitions.} \texttt{era5\_readiness\_matrix.json};
+  produced by \texttt{verify\_era5\_readiness.py}.
+  \item \textbf{Physics features are causal.} \texttt{wave27\_physics\_fm.py};
+  guarded by \texttt{test\_physics\_causality.py}.
+  \item \textbf{Expanded split has no leakage.}
+  \texttt{wave27\_expanded\_evaluation.json}; boundary fields plus unit counts.
+  \item \textbf{Residual identity.} \texttt{test\_target\_semantics\_contract.py}:
+  MAE $=0$, $r=1$.
+  \item \textbf{Stratified 70-cell benchmark and checkpoint integrity.}
+  \texttt{wave30\_generator\_fidelity.json} (per-cell SHA256, param counts,
+  optimizer steps, fairness fields) and
+  \texttt{wave30\_generator\_fidelity\_stratified.csv} (770 rows);
+  70/70 verified by \texttt{wave30\_validate\_checkpoints.py}
+  (set-equality, SHA256, \texttt{named\_parameters} audit, WGAN-GP
+  generator/critic split); guarded by the validator's 14 regression tests.
+  \item \textbf{Corrected fidelity on frozen checkpoints.}
+  \texttt{p1\_generator\_fidelity\_corrected.json} (main text Study B):
+  strict state-dict loads, determinism, 67/70 COMPATIBLE,
+  3 INCOMPATIBLE\_NAN\_OUTPUT; historical Wave 3.0 gate verdicts embedded
+  verbatim.
+  \item \textbf{Matched fidelity--utility matrix.}
+  \texttt{p1\_fidelity\_utility\_matrix.json} (main text Study C): 120
+  matched pairs, 60 associations, verdict map.
+  \item \textbf{Matched augmentation controls and selection.}
+  \texttt{p2\_utility\_selection.json} (main text Study D): 50 cells, exact
+  25\% budget, frozen selection and oracle regrets; selection provenance
+  committed (executed \texttt{--regions} recorded).
+  \item \textbf{Stronger baselines.} \texttt{p2\_stronger\_baselines.json}
+  (main text, Section 7): persistence/ridge/LightGBM under the identical
+  protocol, unit-bootstrap CIs and leave-one-event-out ranges.
+  \item \textbf{Corrected seed robustness.}
+  \texttt{p3\_seed\_robustness\_25pct\_corrected.json} (main text Study E):
+  four generator seeds, unit and storm-group CIs, variance decomposition.
+  \item \textbf{Storm-grouping sensitivity.}
+  \texttt{p3\_storm\_group\_sensitivity.json} (main text Studies D/E
+  inference caveat): merged-group counts at 48/168/336\,h and cluster-block
+  CIs at the coarser granularities, recomputed from the frozen per-event
+  differences only.
+  \item \textbf{Withdrawn 100\%-budget comparison.}
+  \texttt{p3\_seed\_robustness\_100pct\_historical.json} (this supplement,
+  Section~\ref{sec:si-p3-withdrawal}).
+  \item \textbf{Target/datum audit.} \texttt{p5\_4\_target\_datum\_audit.json}
+  (main text, Table~2 of the datum audit).
+  \item \textbf{Five-region primary family, interaction and heterogeneity
+  probes.} \texttt{wave30\_expanded\_five\_region.json} (+
+  \texttt{\_event\_metrics.csv}), \texttt{wave30\_architecture\_interaction.json}
+  (v2, Bonferroni-flag corrected), \texttt{wave30\_mechanism\_light.json};
+  \texttt{p05\_statistical\_robustness.json} (cluster-level sign-flip
+  sensitivity audit and cluster-block bootstrap mechanism re-analysis);
+  statistical-audit disclosure in the project repository.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W33S1_event_census.pdf}
+\caption{Event-set census across the five regions, from the committed
+event-set audit artifact. (a)~Decade coverage (2015--2024): independent
+POT clusters and tropical-cyclone events per region (stacked bars) against
+the deduplicated union (markers); the union, not the component sum, is the
+denominator of every decade-level statement. (b)~2024 test-year extreme
+event units (59 in total across regions), the evaluation cohort of the
+retrospective test protocol.}
+\label{fig:si-census}
+\end{figure}
+
+\section{Historical generator diagnosis and the early DDPM pilot}
+\label{sec:si-recovery}
+
+This section preserves the historical Wave 2.x generator diagnosis. All of
+it predates the corrected fidelity evaluation of main-text Study B and is
+retained because it explains why the benchmark moved to Flow Matching and
+why the three INCOMPATIBLE\_NAN\_OUTPUT checkpoints fail.
+
+\subsection{The sampler is not the problem}
+
+Before attributing any failure to a model family, the reverse diffusion
+recursion was tested with an \textbf{oracle denoiser} that returns the exact
+forward-process noise. The deterministic reverse pass then recovers $x_0$
+with a maximum absolute error of $1.1\times10^{-10}$, and the stochastic
+pass has relative RMSE 0.06, the expected posterior-noise floor. Schedule,
+\texttt{noisy()} and the reverse update are therefore correct, and residual
+failures are optimisation or conditioning failures.
+
+\subsection{Three defects, three outcomes}
+
+Three controlled Charleston pilots isolated one defect each at a common
+budget (20{,}000 training windows; 25/30/25 epochs; CPU, because GPU0 is
+prohibited and every other GPU was occupied by other users).
+
+\begin{enumerate}
+    \item \textbf{Conditional VAE.} The decoder broadcast a single scalar
+    projection of $z$ across all 72 horizon positions (rank-1 latent use),
+    and the class did not subclass \texttt{nn.Module} so every production
+    run silently stayed on CPU. Repair: a linear $z\mapsto$horizon map plus
+    KL warm-up. \emph{Outcome: refuted.} Reconstruction improves
+    $2.7\times$ (MSE $0.882 \rightarrow 0.326$), but \emph{sample}
+    dispersion worsens from 3.29 to 7.26. Both variants show total
+    posterior collapse (0/32 latent dimensions with posterior std
+    $>0.3$), while sampling draws $z\sim\mathcal{N}(0,I)$: the decoder is
+    trained on a narrow aggregate posterior and evaluated on a broad prior,
+    and a stronger latent path amplifies exactly that mismatch.
+    \item \textbf{TimeGrad.} The denoiser accepted autoregressive memory
+    and then ignored it. Repair: consume the memory and widen the denoiser.
+    \emph{Outcome: partial.} Scale error falls from 10.55 to 6.09, but raw
+    sum memory grows without bound across the 72-step rollout (it reached
+    $1.9\times10^{7}$ at a smaller budget) and mean aggregation collapses
+    the signal, diverging to $1.22\times10^{5}$. Neither aggregation is
+    numerically stable.
+    \item \textbf{Diffusion-TS.} The Fourier regulariser compared the
+    spectrum of the \emph{predicted noise} with the spectrum of the
+    \emph{clean signal}. The repair compares the implied clean signal
+    instead. \emph{Outcome: refuted.} The implied clean signal divides by
+    $\sqrt{\bar\alpha_t}$, which is $0.024$ at the terminal step,
+    amplifying both value and gradient by ${\sim}41\times$; the loss
+    reaches NaN by epoch 24 and the generated set collapses to 99.8\%
+    exact duplicates. The apparent $2\times$ improvement at the smaller
+    budget was an under-training artefact.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/W33S6_numerical_failures.pdf}
+\caption{Generator numerical state at the historical Charleston pilot
+budget (20k windows): generated-to-real scale ratio per configuration on a
+log axis, against the $[0.5, 2.0]$ acceptance band. Configurations in the
+band are shown in grey; out-of-band and NaN-producing configurations in
+vermilion. Two of the three proposed repairs make sampling worse; one is
+partially better and still far outside the band.}
+\label{fig:si-recovery}
+\end{figure}
+
+The conclusion is deliberately narrow: \emph{no family is shown to be
+intrinsically ineffective}, because every failure was localised to a
+specific line of code; and \emph{two of our three repairs did not work},
+which is recorded rather than tuned away until it looked positive.
+
+\subsection{Early DDPM pilot: a genuine but historical failure}
+
+An early 27{,}169-parameter conditional DDPM trained for three epochs
+produced samples with standard deviation 4.47~m against a training
+reference of 0.215~m, a ratio of 22.8, reproduced independently on CPU
+(4.92~m, 22.9). The failure was traced to terminal-step amplification: the
+cosine schedule terminated at $\bar\alpha_{64}\approx5.93\times10^{-7}$,
+an amplification of $1{,}299\times$. A subsampled 1000-step schedule
+terminating at $\bar\alpha_{64}\approx5.89\times10^{-4}$ reduced
+amplification to $41\times$ and sample $\sigma$ from 4.92~m to 0.297~m.
+That probe is a schedule diagnostic, not a repair, because the checkpoint's
+epsilon predictions are schedule-specific.
+
+\subsection{Noise schedule and training objective (historical pilot)}
+
+The pilot implements the cosine cumulative noise schedule with $T=64$:
+\begin{equation}
+    \beta_t = 1 - \frac{\cos((t+0.008)/1.008 \cdot \pi/2)^2}{\cos((t-1+0.008)/1.008 \cdot \pi/2)^2},
+    \qquad \alpha_t = 1 - \beta_t, \qquad \bar{\alpha}_t = \prod_{i=1}^{t} \alpha_i,
+\end{equation}
+training \emph{unit Gaussian epsilon} at each timestep with
+$\mathcal{L} = \mathbb{E}\,\|\epsilon - \epsilon_\theta(\sqrt{\bar\alpha_t}
+x_0 + \sqrt{1-\bar\alpha_t}\epsilon, t, \text{history})\|^2$ (AdamW,
+lr $0.001$, batch 128, three epochs, BF16, seed 20261025, one RTX~3090;
+CPU reproduction confirmed the failure with \texttt{map\_location="cpu"}).
+Engineering validation guards added afterwards (nonfinite rejection; a
+train-reference scale screen rejecting SD ratios outside $[0.1, 5.0]$) are
+explicit policy defaults, not physical-plausibility estimates; the
+historical pilot's samples (SD ratio 22.95) would be rejected by the
+screen.
+
+\subsection{Seven families under one matched budget: the historical pilot benchmark}
+
+A seven-configuration benchmark (standard FM, tail-aware FM, conditional
+VAE, TimeGrad, conditional DDPM, WGAN-GP, Diffusion-TS) ran in Charleston
+and NY Bight under one contract: identical splits (69{,}970/8{,}601
+windows), 10 fixed epochs, batch 256, one generator seed (42), three
+downstream seeds, augmentation ratio 0.25, GRU and TCN proxies, and
+\emph{zero} hyperparameter search. Equal epochs are neither equal compute
+nor evidence of convergence; the benchmark measures implementations at a
+fixed budget, not families.
+
+\begin{table}[htbp]
+\centering
+\caption{Historical seven-family pilot. Fidelity gate: hard scale window
+$[0.5,2.0]$ (outside $\Rightarrow$ \textsc{rejected}); other quality checks
+raise warnings, so ``\textsc{inconclusive}'' $=$ no hard failure with
+unresolved warnings. Fidelity was evaluated on the first 200 consecutive
+test windows (a single early-winter slice); the season-stratified evaluation
+of the main text supersedes it for fidelity statements.}
+\small
+\begin{tabular}{l r r r l}
+\toprule
+Family & Params & Train (s) & Scale (Chas.\ / NYB) & Fidelity \\
+\midrule
+Flow Matching   & 27{,}937 & 115.9 / 96.1  & 1.077 / 0.905 & \textsc{inconclusive} \\
+Tail-aware FM   & 27{,}937 & 78.0 / 87.1   & 1.061 / 0.903 & \textsc{inconclusive} \\
+WGAN-GP        & 55{,}586 & 354.8 / 251.6 & 0.959 / 0.831 & \textsc{inconclusive} \\
+Cond.\ VAE     & 63{,}273 & 365.7 / 158.9 & 2.775 / 2.164 & rejected \\
+TimeGrad       & 7{,}177  & 32.8 / 20.0   & $2.5{\times}10^{4}$ / $8.1{\times}10^{5}$ & rejected \\
+Cond.\ DDPM    & 27{,}937 & 92.6 / 70.8   & 3.870 / 3.574 & rejected \\
+Diffusion-TS   & 39{,}425 & 123.2 / 97.1  & 29.46 / \textsc{nan} & rejected \\
+\bottomrule
+\end{tabular}
+\label{tab:si-benchmark-pilot}
+\end{table}
+
+Only the two FM variants and WGAN-GP are \textsc{inconclusive} (not
+\textsc{rejected}) in both regions; every \textsc{inconclusive} cell still
+carries unresolved warnings, so none is \textsc{accepted}. Of the 26 valid
+downstream comparisons (two Diffusion-TS NY-Bight cells were generation
+failures mis-reported as $p=0$ harm by the pilot's zero-p Monte-Carlo
+defect), 9 survive Bonferroni ($\alpha = 0.0018$) --- \emph{all harmful,
+all from rejected generators}. No beneficial effect survives, and no
+fidelity-eligible generator shows a surviving effect.
+
+\subsection{Four generators under the historical fidelity gate}
+
+The production four-generator benchmark (5 regions $\times$ 2 seeds,
+10 runs per family) scored: Conditional VAE 63{,}273 params, median scale
+ratio 0.440 (4 inconclusive / 6 rejected); TimeGrad 7{,}177 params, 0.084
+(10 rejected); Diffusion-TS 39{,}425 params, 0.181 on the bulk with peak
+over-shoot, 9 of 10 finite (10 rejected); Flow Matching 27{,}937 params,
+\textbf{1.048} (0.945--1.116), W1 \textbf{0.047} (10 inconclusive --- never
+accepted, because peak tail agreement is not established at $n=10$). The
+gate (scale ratio $\in[0.5,2.0]$, Wasserstein-1 $\le 0.25$, autocorrelation
+RMSE $\le 0.15$, q95 exceedance ratio $\in[0.5,2.5]$, peak KS $p \ge
+0.01$) is a distribution-level screen: a non-significant KS must never be
+read as evidence of equivalence.
+
+Checkpoint verification: every checkpoint of the 70-cell stratified
+benchmark was verified by a strict validator enforcing exact set equality
+over the pre-declared grid, SHA256 against the run manifest, and
+parameter audits through the real architectures' \texttt{named\_parameters}
+(WGAN-GP 55{,}586 total split into generator 30{,}401 / critic 25{,}185,
+never conflated): \textbf{70/70 present, 70 OK, 0 failures}. This is an
+artifact and protocol acceptance, not a scientific fidelity acceptance.
+The complete per-season fidelity detail behind the main text's aggregated
+matrix is shown in Figure~\ref{fig:si-fidelity-full}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W33S4_fidelity_matrix_full.pdf}
+\caption{Complete per-season fidelity record for all 70 frozen checkpoints
+(5 regions $\times$ 7 generator configurations $\times$ 2 generator
+seeds), from the committed corrected-fidelity artifact. Each row carries a
+numerical-compatibility cell and the eight season-stratified gate cells;
+\textsc{inconclusive} cells include small-$n$ strata evaluated at fewer
+than two windows (hatched). No extreme-tail pool is \textsc{accepted};
+checkpoint acceptance (compatibility) must not be read as fidelity
+acceptance.}
+\label{fig:si-fidelity-full}
+\end{figure}
+
+\section{Historical candidate zoo under the retired split}
+\label{sec:si-zoo}
+
+This section preserves the historical augmentation analysis. It used an
+event-grouped chronological 8:1:1 split over a single test year (2022),
+with a forecast origin $o$ safe only if $o \ge a + 96$ and
+$o \le b - 72$ for partition block $[a,b)$, so no window's support
+$[o-L, o+H)$ crossed a partition boundary. Aggregates below are tagged
+\emph{historical}, are descriptive, and are never merged with the
+frozen-protocol results of the main text.
+
+\subsection{Three defects in the earlier significance analysis}
+
+\begin{enumerate}
+    \item Candidates were paired against a baseline of the \emph{other}
+    architecture, so a GRU candidate was compared with a TCN A0.
+    \item The bootstrap p-value used a proportion where a count was
+    required ($p = 2(\text{prop}+1)/(n_\text{boot}+1)$), shrinking
+    p by ${\approx}5{,}000\times$. An observed difference of $-0.235$ with
+    95\% CI $[-0.70, +0.20]$ was reported as $p = 2.3\times10^{-4}$.
+    \item The Monte-Carlo resolution floor $2/(n_\text{boot}+1)$ exceeded
+    the Bonferroni threshold, so survival was arithmetically impossible.
+\end{enumerate}
+
+After within-architecture pairing, 30{,}000 bootstrap resamples and
+30{,}000 sign flips, and a family of 320 tests ($\alpha = 1.563\times10^{-4}$),
+the corrected analysis finds \textbf{zero seed-robust survivors}. Three
+comparisons survive their within-region correction, but each is significant
+against only one of the two A0 seeds; with a 25\% baseline seed spread
+(SE Australia TCN: 0.0713 versus 0.0569~m) they are seed-fragile, not
+findings. The earlier ``Charleston 5/48 multiplicity-adjusted'' result is
+withdrawn. Multiplicity is under-corrected, not over-corrected: the 320-test
+family covers A1, A2 and A3 Flow Matching predictions only --- tail-aware
+A3 predictions, discarded ratios, generator hyper-parameters and
+model-selection choices were never materialised as predictions, so the true
+search space is larger and every surviving claim is exploratory.
+
+\subsection{Historical aggregates}
+
+\begin{table}[htbp]
+\centering
+\caption{Historical candidate zoo: mean extreme-window MAE change versus
+the same-architecture A0 baseline, by region (\%); 2022 test year, retired
+8:1:1 split, descriptive only. Negative means augmentation helps.}
+\small
+\begin{tabular}{l r r}
+\toprule
+Region & GRU & TCN \\
+\midrule
+New York Bight       & $-3.41$  & $-13.14$ \\
+US Gulf Coast        & $-2.33$  & $-5.37$  \\
+Charleston           & $-4.30$  & $-0.09$  \\
+Southeast Australia  & $-0.59$  & $-21.69$ \\
+Thames / North Sea   & $+9.78$  & $+4.88$  \\
+\bottomrule
+\end{tabular}
+\label{tab:si-region-delta}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/W33S3_architecture_region.pdf}
+\caption{Historical candidate-zoo aggregate: mean extreme-window MAE change
+versus the same-architecture A0 baseline, averaged over all candidate
+configurations within each region (2022 test year, retired 8:1:1 split,
+descriptive only). Negative values mean augmentation helps.}
+\label{fig:si-arch}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/W33S10_baseline_seed_variance.pdf}
+\caption{Historical: real-only (A0) extreme-window MAE for the two baseline
+forecaster training seeds of the identical recipe, paired per region and
+architecture. The spread bounds how large an augmentation effect would have
+to be before it could be distinguished from seed noise.}
+\label{fig:si-seedvar}
+\end{figure}
+
+Aggregating over all 160 comparisons per architecture, the GRU improves in
+86 and worsens in 74 (mean $-0.17\%$), while the TCN improves in 110 and
+worsens in 50 (mean $-7.08\%$) --- reversing the earlier claim that
+architecture effects dwarf augmentation effects. This is a descriptive
+historical aggregate under the retired split; the controlled test of
+architecture dependence is the main text's interaction analysis (4 of 10
+comparisons, all in beneficial regions).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/W33S5_representative_extremes.pdf}
+\caption{Representative extreme-event forecasts from the historical
+candidate-zoo archives (retired 8:1:1 split, 2022 test year):
+highest-peak independent event unit per region, real-only GRU versus
+FM-augmented GRU (generator seed 42). Illustrative only --- all
+quantitative claims rest on the paired event-unit statistics of the main
+text. The Thames and Southeast Australia residual series carry regional
+datum offsets inherited from the source archives.}
+\label{fig:si-extremes}
+\end{figure}
+
+Figure~\ref{fig:si-extremes} illustrates the two opposite regimes with
+single representative extreme events: in Southeast Australia both
+forecasters track a developing residual surge, while in Thames the observed
+event contains structure that neither the real-only nor the augmented model
+anticipates; the two forecasts differ negligibly, foreshadowing the
+seed-robust harm measured event-by-event in the frozen protocol.
+
+\section{Historical physics-prior studies}
+\label{sec:si-physics}
+
+\subsection{Physics-guided Flow Matching (two regions, corrected run)}
+
+Five variants share one architecture, one split and one downstream budget:
+standard Flow Matching, a tail-aware variant, and pressure-, wind- and
+combined-physics variants conditioned on ERA5 sea-level pressure and 10\,m
+wind. \emph{The first full-data run of this experiment is withdrawn for a
+sampling-path defect: all ten arms failed fidelity at scale 3.19--4.09
+while the identical architecture scores 1.17 through the corrected path. No
+physics conclusion is drawn from it.} After the sampler repair, every
+variant $\times$ region cell is fidelity-\textsc{inconclusive} (scale ratio
+0.869--1.077, W1 0.024--0.139). The downstream deltas are exploratory: ten
+comparisons at a single generator draw-set and a single downstream seed
+yield nominal $p<0.05$ in 8/10 cells, but \textbf{nothing survives
+Bonferroni} ($\alpha = 0.005$). \textbf{No physics arm beats standard Flow
+Matching consistently} (standard $-2.20\%$/$-2.02\%$; pressure
+$-1.95\%$/$-1.88\%$; wind $+1.25\%$/$-1.85\%$; combined
+$+0.09\%$/$-2.00\%$; Charleston/NY Bight).
+
+The physics content must be stated precisely. The pressure/wind/combined
+variants add ERA5 covariates summarised strictly over the 96\,h causal
+history (regression-tested: mutating the target horizon cannot change the
+features), and their priors are \emph{physics-inspired statistical
+regularizers} --- a train-only OLS penalty on an implied surge with an
+auto-calibrated frozen weight --- \emph{not} governing-equation PDE
+constraints, and \emph{not} bathymetry, which was never downloaded. ERA5
+forcing is retrospective reanalysis: conditioning on it is reanalysis
+conditioning, not an operational forecast input.
+
+\subsection{Six-arm physics ablation}
+
+The Wave 2.8 ablation separates the two mechanisms conflated above:
+\emph{meteorological conditioning} (``era5\_cond'': covariates enter the
+network as inputs, no penalty) versus \emph{physics-inspired statistical
+regularization} (``pressure\_prior'', ``wind\_prior'', ``combined\_prior'':
+train-only OLS physical predictions --- inverse-barometer level change,
+coast-normal wind stress (approximate onshore unit vectors, digitised per
+region) --- penalising the implied clean target of the flow-matching
+velocity with an auto-calibrated frozen weight; ``combined\_tail'': both
+penalties plus tail-weighted loss). Six arms run in both regions with two
+generator seeds (42, 99) per arm under the identical downstream budget of
+the corrected protocol. The pre-specified family: (C1) era5\_cond vs
+standard; (C2) pressure vs era5\_cond; (C3) wind vs era5\_cond; (C4)
+combined vs era5\_cond; (C5) combined\_tail vs combined\_prior --- 5
+contrasts $\times$ 2 regions $\times$ 2 architectures $=$ 20 primary
+comparisons, Bonferroni $\alpha = 0.0025$.
+
+\begin{table}[htbp]
+\centering
+\caption{Historical six-arm physics ablation (two generator seeds per arm,
+mean over seeds). Top: extreme-event MAE delta vs.\ the real-only A0
+baseline per architecture. Bottom: the five pre-specified mechanism
+contrasts with sign-flip permutation $p$; Bonferroni $\alpha=0.0025$ over
+20 comparisons. All generator arms are fidelity-INCONCLUSIVE (scale ratios
+0.83--1.08). Positive $\Delta$ = harm.}
+\label{tab:si-physics-ablation}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+& & \multicolumn{6}{c}{Arm $\Delta$MAE vs.\ A0 (\%)} \\
+Region & Arch & std & era5 & press & wind & comb & comb+tail \\
+\midrule
+Charleston & GRU & $+0.70$ & $+0.26$ & $+0.79$ & $+0.80$ & $+0.78$ & $+0.87$ \\
+Charleston & TCN & $-0.32$ & $-0.72$ & $-0.73$ & $-0.64$ & $-0.70$ & $-0.54$ \\
+NY Bight   & GRU & $-1.35$ & $-1.02$ & $-1.12$ & $-1.21$ & $-1.14$ & $-1.11$ \\
+NY Bight   & TCN & $+0.07$ & $+0.96$ & $+0.15$ & $+0.00$ & $+0.05$ & $+0.17$ \\
+\midrule
+\multicolumn{8}{l}{\footnotesize Primary mechanism contrasts (mean paired $\Delta$ MAE; $p$):}\\
+\multicolumn{8}{l}{\footnotesize C1 era5$-$std: CH GRU $-0.47$~mm ($p{=}0.008$); CH TCN $-0.42$~mm ($p{=}0.092$); NY GRU $+0.39$~mm ($p{=}0.42$);}\\
+\multicolumn{8}{l}{\footnotesize \phantom{C1 era5$-$std:} NY TCN $+1.02$~mm ($p{=}0.029$)}\\
+\multicolumn{8}{l}{\footnotesize C2 press$-$era5: CH GRU $+0.57$~mm ($p{=}0.0012^{\dagger}$); CH TCN $-0.00$~mm ($p{=}0.98$); NY GRU $-0.11$~mm ($p{=}0.33$);}\\
+\multicolumn{8}{l}{\footnotesize \phantom{C2 press$-$era5:} NY TCN $-0.93$~mm ($p{=}0.050$)}\\
+\multicolumn{8}{l}{\footnotesize C3 wind$-$era5: CH GRU $+0.57$~mm ($p{=}0.00049^{\dagger}$); CH TCN $+0.09$~mm ($p{=}0.62$); NY GRU $-0.22$~mm ($p{=}0.14$);}\\
+\multicolumn{8}{l}{\footnotesize \phantom{C3 wind$-$era5:} NY TCN $-1.10$~mm ($p{=}0.056$)}\\
+\multicolumn{8}{l}{\footnotesize C4 comb$-$era5: CH GRU $+0.55$~mm ($p{=}0.00049^{\dagger}$); CH TCN $+0.03$~mm ($p{=}0.85$); NY GRU $-0.13$~mm ($p{=}0.24$);}\\
+\multicolumn{8}{l}{\footnotesize \phantom{C4 comb$-$era5:} NY TCN $-1.04$~mm ($p{=}0.037$)}\\
+\multicolumn{8}{l}{\footnotesize C5 comb+tail$-$comb: CH GRU $+0.09$~mm ($p{=}0.010$); CH TCN $+0.16$~mm ($p{=}0.050$); NY GRU $+0.03$~mm ($p{=}0.32$);}\\
+\multicolumn{8}{l}{\footnotesize \phantom{C5 comb+tail$-$comb:} NY TCN $+0.14$~mm ($p{=}0.021$)}\\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize $\dagger$ survives Bonferroni $\alpha=0.0025$; all three survivors are \emph{increases} in error (harm), seed-direction-consistent.}\\
+\end{tabular}
+\end{table}
+
+Three findings. First, \textbf{no arm beats standard consistently}: the
+arm-vs-A0 deltas flip sign across architectures and regions, and no
+secondary arm-vs-A0 comparison survives correction. Second, the only
+Bonferroni-surviving comparisons are \emph{harmful}: on Charleston GRU, all
+three physics regularizers \emph{increase} extreme-event MAE by
+$0.55$--$0.57$~mm relative to ERA5 conditioning alone, seed-direction
+consistent (C2--C4, $p \le 0.0012$). Sub-millimetre absolute magnitude
+bounds any practical significance, but the direction is unambiguous. Third,
+\textbf{ERA5 conditioning alone is not reliably beneficial either} (C1:
+Charleston GRU $-0.47$~mm at $p=0.0077$ uncorrected, but NY-Bight C1
+effects flip sign across generator seeds). A cluster-level sign-flip
+re-analysis (storm groups merged at gaps $\le$168\,h) moves
+physics-primary from 3/20 (per-unit) to 4/20: the additional survivor is
+the ERA5-conditioned GRU contrast, whose marginal crossing ($p=0.00244$
+vs $\alpha=0.0025$) disappears at 336\,h grouping and is \emph{not
+promoted}. The priors, as implemented, do not transfer into a downstream
+benefit even in the region where the statistical relations were fitted.
+
+\section{Bounded tail-calibration extension (historical, exploratory)}
+\label{sec:si-tail-calibration}
+
+A bounded, pre-specified question motivated by the severity analysis: can a
+tail-targeted calibration improve validation fidelity without destabilising
+the overall distribution, and does the improvement survive the frozen
+downstream protocol? Six arms --- standard FM, the existing tail-aware FM,
+a post-hoc quantile-calibration candidate (per-position ECDF mapping onto
+train targets), a fidelity-aware sample-selection candidate (six draws per
+window, keep the first draw inside a train-derived plausibility band),
+real-event oversampling, and a history-noise control --- ran in the two
+regions with opposite augmentation outcomes (Southeast Australia and
+Thames/North Sea), downstream GRU only, all thresholds and hyperparameters
+chosen on train/validation data only, the frozen selection written to disk
+before any test evaluation. The study is an \emph{exploratory extension};
+12 GRU paired comparisons are tested against an exploratory Bonferroni
+$\alpha=0.0042$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W33S7_physics_ablation.pdf}
+\caption{Bounded tail-calibration study (exploratory extension; GRU
+downstream; bars show mean change in extreme-event MAE vs.\ the real-only
+baseline over generator seeds, whiskers the per-seed range; lighter bars
+are the non-generative controls). Validation-frozen adoptions were marginal
+(fidelity-selected FM in Southeast Australia seed 99; quantile-calibrated
+FM in Thames seed 99), and neither escapes the regional pattern.}
+\label{fig:si-tail-calibration}
+\end{figure}
+
+Four results. First, validation adoption was marginal and
+seed-inconsistent: the composite fidelity rule adopted fidelity-selected FM
+only for Southeast Australia seed 99 and quantile-calibrated FM only for
+Thames seed 99. Second, calibration does not rescue the harmful region:
+every generative arm remains harmful in Thames ($+2.84\ldots+3.38\%$ per
+seed, all $p=10^{-4}$) --- the harm is not a tail-calibration artefact
+that post-hoc mapping removes. Third, in the beneficial region the
+fidelity-selected arm is the best generative arm ($-1.22\%$ vs.\ $-1.04\%$
+standard) but the margin is within seed variability --- a weak ordering,
+not a proven improvement. Fourth, the controls separate cleanly: real-event
+oversampling is strongly harmful where augmentation helps ($+7.6\%$, both
+seeds $p=10^{-4}$) and null where augmentation harms ($+0.4\%$, ns), while
+the history-noise control is null in Thames ($-0.07\%$, ns) and marginally
+harmful in Southeast Australia ($+0.60\%$). The variants that scored best
+on validation fidelity in Thames (the calibrated arms) remained harmful
+downstream; with so few arms and margins within seed noise, no general
+claim about fidelity ranking and utility is made. No main-text claim rests
+on the calibrated variants.
+
+\section{Withdrawn claim: 100\%-budget seed robustness}
+\label{sec:si-p3-withdrawal}
+
+\paragraph{What was claimed.} The historical P3 seed-robustness comparison
+trained additional standard-FM generator seeds $\{2, 3, 5\}$ (plus the
+existing seed 42 by reference) and evaluated their augmentation deltas
+against S0 in Charleston and Thames. It reported direction-robust effects:
+Charleston beneficial across all seeds, Thames harmful, with the Thames
+harm \textbf{${\sim}+0.059$~m} mean EP-0 delta (per-seed means
+$+0.0588$ to $+0.0623$~m; per-cell range $+0.0577$ to $+0.0669$~m).
+
+\paragraph{Why it is withdrawn.} The comparison used a \textbf{100\%
+augmentation budget}: the augmented arm trained on $2\times$ the real
+windows of the S0 baseline, violating the matched-budget rule the rest of
+the programme enforces. The delta therefore confounds augmentation content
+with training-set size. The corrected 25\%-budget replication (main text
+Study E) shrinks the Thames harm to $+0.0064$--$0.0113$~m --- roughly
+one-fifth to one-eighth of the historical magnitude --- while preserving
+the direction. The historical comparison measured the budget, not seed
+sensitivity; the $+0.059$~m claim is withdrawn, the artifact
+(\texttt{p3\_seed\_robustness\_100pct\_historical.json},
+\texttt{.csv}) is preserved unchanged and labelled, and no retraining or
+deletion was performed. The Charleston side of the historical run
+($-0.0041$ to $-0.0169$~m, direction-robust) agrees with the corrected
+Study E result and is retained as corroboration only, never as primary
+evidence.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W33S8_seed_robustness_detail.pdf}
+\caption{Corrected 25\%-budget generator-seed robustness diagnostics,
+evaluated only in Charleston and Thames/North Sea (the two configurations
+tested). For each generator seed (GS2/GS3/GS5, plus the primary generator
+seed 42 by reference, squares) and downstream seed (42/99): change in EP-0
+event-span unit MAE against the real-only baseline. Thin lines are
+unit-bootstrap 95\% CIs; thick translucent lines are storm-group-clustered
+95\% CIs. In Charleston every seed-row is negative (benefit); in Thames
+every seed-row is positive (harm); downstream-initialisation variance
+dominates generator-seed variance where augmentation helps.}
+\label{fig:si-seed-robust}
+\end{figure}
+
+\section{Endpoint conventions and census arithmetic}
+\label{sec:si-endpoints}
+
+\subsection{Endpoint convention divergence}
+
+Two endpoint conventions coexist across the programme, and their divergence
+is declared rather than hidden:
+\begin{itemize}
+    \item \textbf{EP-0 (event span)}: every test window whose forecast
+    origin lies inside a POT cluster's exceedance span is assigned to that
+    unit; window errors are averaged per unit, then across units. This is
+    the main-text headline. Most of an event span lies \emph{after} the
+    peak (the 72\,h target interval contains the cluster peak for only
+    6--29\% of event windows, region-dependent), so EP-0 is a per-event-span
+    mean error, not a peak-forecasting error.
+    \item \textbf{EP-1A (pre-onset)}, \textbf{EP-1B (pre-peak)},
+    \textbf{EP-2 (at-peak)}, \textbf{EP-3 (all-window)},
+    \textbf{EP-4 (lead-time)}, \textbf{EP-5 (exceedance detection)}:
+    reported as companions in Study D and the fidelity--utility matrix.
+    The selection rule of Study D optimises validation \textbf{all-window}
+    error (the EP-3 convention on validation data) while the headline is
+    EP-0 on the retrospective test; the oracle-regret diagnostic exists
+    precisely to quantify what this divergence costs. Mean regret over
+    the ten cells is 2.07~mm (random-choice expectation 9.10~mm; always-FM
+    3.63~mm); nine cells are within 2.5~mm, eight within 2.4~mm, and US
+    Gulf ds42 contributes $+0.0170$~m. The validation criterion is the
+    only selection rule stored or evaluated; no validation EP-0 values
+    exist in the frozen artifact, and no alternative rule was tuned.
+\end{itemize}
+Threshold-event metrics (precision/recall/FPR/FAR) are auxiliary; FPR
+follows FP/(FP+TN), not FP/(TP+FP) (the latter is FAR). All threshold
+denominators are explicit (zero-denominator returns NaN, never an implicit
+zero).
+
+\subsection{Census arithmetic and the 707 defect}
+
+The historical Wave 2.5/2.6 documents added POT and TC totals ($634 + 73 =
+707$) without computing the intersection. The corrected union is
+$634 + 73 - 28 = \mathbf{679}$. Per-period unions: 60 (2024), 127
+(2023--2024), 190 (2022--2024), 679 (2015--2024); the 2024 bootstrap cohort
+contains 59 window-eligible extreme units (one per region ineligible
+because the 168\,h horizon runs past the series end). Cluster identifiers
+restart each January, so a year-unique label
+$-(1000\cdot\text{year} + c + 1)$ is required; the naive ``event\_id
+$< -999$ means background'' convention used in an earlier wave silently
+dropped valid clusters. The old number appears in superseded audit files,
+which are annotated, not deleted, so the error remains traceable.
+
+\subsection{Known discrepancies retained}
+
+\begin{enumerate}
+    \item \textbf{The Diffusion-TS target.} The production Diffusion-TS run
+    consumes observed total water level by design (its decomposition is
+    defined on the full signal; the companion series has SD 0.598~m against
+    0.207~m for the residual), whereas the other generators consume the
+    residual. Its fidelity row is scored against its own target and is not
+    ranked against the other generators. This is a comparability limit, not
+    a defect; Study B reconstructs its residual-space scores via tide
+    subtraction and reports them separately.
+    \item \textbf{Storm-group clustering granularity.} The per-unit
+    sign-flip null assumes joint exchangeability of the delta vector, which
+    same-storm clustering can violate. At 168\,h the grouping actually
+    merges no units in four of five primary regions and only two of 32
+    Thames units, so the reproduced 12/20 count is effectively unit-level;
+    at the coarser 336\,h grouping only 8/20 survive and no physics-primary
+    contrast survives. Thames then has seven groups, whose exact sign-flip
+    resolution $1/2^7=0.0078$ exceeds the Bonferroni threshold 0.0025, so
+    cluster-level significance is structurally unattainable there. The
+    168\,h rule was fixed internally before the aggregate results; all
+    2022--2024 inference is retrospective at every granularity, and the
+    336\,h rule is a post-hoc sensitivity analysis.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W33S9_storm_group_sensitivity.pdf}
+\caption{Storm-group clustered sensitivity for the Flow-Matching
+augmentation arm (GRU downstream), recomputed from the frozen per-event
+differences only. Points show the change in EP-0 event-span unit MAE
+against the real-only baseline; solid lines are 168\,h-cluster 95\% CIs,
+dashed lines the 336\,h sensitivity grouping. Declustering at 48/168/336\,h
+yields 13/13/9 storm groups in Charleston and 8/8/5 in Thames; no
+cluster is split into multiple eligible units at any granularity.}
+\label{fig:si-storm-groups}
+\end{figure}
+
+\section{Material relocated from the main text (word-limit compression)}
+\label{sec:si-relocated}
+
+At first submission the main text was compressed to the MLST research-paper
+length norm (8,500 words). The following methodological detail was moved
+here verbatim in substance; every number is unchanged and traceable to the
+same immutable artifacts.
+
+\subsection{Fidelity metric panel (Study B)}
+
+Windows are scored on the full metric panel: generated/real scale and range
+ratios, Wasserstein-1 distance, mean bias, $q95$ and $q99$ exceedance
+ratios, autocorrelation RMSE, power-spectral deviation, peak KS statistic,
+peak-timing MAE, sample diversity, exact and near-duplicate ratios, and
+nearest-neighbour distance to the training set. No duration, rise/decay
+asymmetry or multi-peak score is computed in the executed evaluation path:
+the rise/decay helper exists in the library but is not called by
+\texttt{quality.evaluate()}, and surge--tide phase interaction is outside
+a residual-only generator's output space. Each checkpoint
+is re-loaded with a strict state-dict load, verified finite, and sampled
+deterministically (three draws per conditioning history; repeat calls
+reproduce identical outputs).
+
+\subsection{Frozen-split window counts and embargo internals}
+
+The frozen calendar split (2015--2020 train / 2021 validation /
+2022--2024 test) yields 52{,}441 / 8{,}593 / 26{,}137 train/validation/test
+windows in the gap-free US regions (Charleston and New York Bight:
+$52{,}608 - 167 = 52{,}441$ training hours; 2021 gives 8{,}593; 2022--2024
+gives 26{,}137) and 35{,}832 / 7{,}693 / 19{,}863 in Thames, whose source
+series carries 24.7\% NaN gaps. \texttt{train\_val\_gap\_ok} and
+\texttt{val\_test\_gap\_ok} are verified per region. For forecast origin
+time $o$, lookback $L$ and horizon $H$, the full temporal support of one
+window is $[o-L, o+H)$; the embargo filter compares every index in an
+event group to every protected index and additionally enforces
+$o \geq \text{block\_start} + L$ and
+$o \leq \text{block\_end} - H$ per origin. Events are represented as
+\texttt{EventGroup(event\_id, start\_idx, end\_idx)} intervals with
+validated non-overlap and unique IDs. Window integrity checks: zero
+duplicate timestamps in every region, and no forecast-window overlap
+across the train/validation/test boundaries.
+
+\subsection{Census merge-rule sensitivity}
+
+Under a looser rule merging POT-cluster/TC pairs whose peaks lie within
+$\tau$ hours: $\tau = 24$\,h gives 676 union units ($-0.4\%$), $\tau =
+48$\,h gives 667 ($-1.8\%$), $\tau = 72$\,h gives 665 ($-2.1\%$). The
+frozen matching rule (TC record date inside the POT cluster interval,
+greedy one-to-one, deterministic order) is used for all reported results.
+For the sensitivity sweep only, $\tau$ is a peak-proximity tolerance; the
+primary rule itself has no tolerance parameter.
+
+\subsection{Wave 3.5 retrospective re-analyses}
+\label{sec:si-w35}
+
+Three derived analyses use only frozen artifacts and are explicitly
+\textbf{retrospective/exploratory}: (i) the dose audit over all 120 pairs
+at ratios 0.10/0.25/0.50, with every region, architecture and seed
+reported in Fig.~\ref{fig:si-dose}; (ii) the selection reference/random-null
+audit (200,000 uniform draws, seed 20261210) and failure-rate interval; and
+(iii) the severity Holm recomputation, MDE approximations, cluster counts,
+calendar-adjacency overlap census and target-variance correlation. The
+frozen analysis protocol is \texttt{paper/review/wave35/
+ANALYSIS\_PROTOCOL\_FROZEN.md}; the reproducible script is
+\texttt{scripts/wave35\_targeted\_reanalysis.py}, and its JSON outputs and
+input SHA-256 pins are in \texttt{paper/review/wave35/}. No rule was tuned
+on test outcomes, and none of these analyses is confirmatory.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W35S11_severity_heatmap.pdf}
+\caption{Severity dependence at full print size (formerly main Fig.~7b).
+Spearman $\rho$ between per-event augmentation delta and event peak
+residual for all four arms and five regions. Boxes mark Holm-adjusted
+$p<0.05$ over the 20-cell family using the stored permutation $p$-values:
+8 cells (2 Southeast Australia GRU arms; 6 Charleston/Thames cells).
+Positive values mean the delta increases with severity (benefit shrinks
+or harm grows); negative values mean harm concentrates in weaker events.
+Associational only.}
+\label{fig:si-severity}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W35_fig8_dose_response.pdf}
+\caption{Exploratory dose--response audit (2024 matched artifact), all five
+regions and both architectures. Points are mean relative EP-0 delta vs
+paired real-only over the four generator/downstream-seed runs at each
+ratio (10/25/50\%); dashed series are non-monotone (NY Bight GRU and SE
+Australia GRU). Eight of ten region--architecture series are strictly
+monotone in the signed effect. No trend significance or causal mechanism
+is claimed: dose was not independently randomised, runs share test units,
+and non-generative controls exist only at 25\%. Artifact:
+\texttt{p1\_fidelity\_utility\_matrix.json}; derived values:
+\texttt{paper/review/wave35/DOSE\_RESPONSE\_RESULTS.json}.}
+\label{fig:si-dose}
+\end{figure}
+
+
+\section{Wave 3.5 detailed re-analysis tables}
+\label{sec:si-w35-tables}
+
+This section reports the complete numbers summarised in the main text.
+All tables are generated from the frozen artifacts by
+\texttt{scripts/wave35\_targeted\_reanalysis.py}; no value is typed by
+hand.
+
+\input{review/wave35/SI_TABLES.tex}
+
+\paragraph{Selection null and correlation.} Over 200,000 uniform random
+selections (seed 20261210), mean regret has mean 9.10~mm, SD 5.82~mm and
+5/50/95\% quantiles 1.41/9.96/17.96~mm. $P(\text{mean regret}\le2.07) =
+0.140$ and $P(\ge9$ cells $\le2.5$~mm$)=0.047$. Validation and test errors
+correlate at pooled Pearson $r=0.934$, Spearman $\rho=0.840$ (mean
+within-cell $\rho=0.63$). The Gulf S0 seed spread is 33.18~mm; the 1/10
+failure Clopper--Pearson interval is [0.25\%, 44.50\%].
+
+\paragraph{Descriptive pooled effects.} On the 2022--2024 primary basis,
+unit-weighted mean deltas in mm are +1.91/+0.87/+1.96/+0.95 for
+standard-GRU/standard-TCN/tail-GRU/tail-TCN (equal-region:
++2.05/+0.89/+2.10/+0.98). On the 2024 matched basis, equal region/run
+mean relative deltas at 10/25/50\% are $-4.35/-8.58/-9.21\%$. These are
+different test bases and neither supports pooled inference.
+
+\paragraph{Target-variance ordering.} Demeaned SDs (retired 80\% audit)
+are 0.215/0.193/0.207/0.096/0.549~m for NY/Gulf/Charleston/SEA/Thames.
+Spearman correlations with mean delta are 0.70 for three arms and 0.90
+for standard TCN ($n=5$; nominal uncorrected $p=0.188$ and $0.037$).
+
+\section{Provenance and reproduction}
+\label{sec:si-provenance}
+
+Every result artifact records its producing script, git commit SHA and
+launch-time workspace state. Two provenance corrections are recorded:
+(1) the P2 utility-selection artifact initially lacked the executed
+\texttt{--regions} provenance, which was committed in a follow-up fix
+(the executed regions are exactly the five reported); (2) the P3 corrected
+artifact records generator-seed provenance (SHA256 per new checkpoint,
+import-by-reference for seed 42) and the four-correction list
+(\texttt{P0.1} 25\% budget; \texttt{P0.2} generator-seed provenance;
+\texttt{P0.3} corrected feature definitions; \texttt{P0.4} deterministic
+SHA256 seeds + storm-group cluster CIs). Reproduction commands:
+
+\begin{verbatim}
+python3 -m pytest tests/ -q                     # CPU PR gate (427 tests)
+python3 scripts/event_set_audit.py
+python3 scripts/paired_significance_test.py
+python3 scripts/verify_era5_readiness.py
+python3 scripts/wave27_model_recovery.py --region south_atlantic_charleston
+python3 scripts/wave27_physics_fm.py
+python3 scripts/wave27_expanded_eval.py
+python3 scripts/make_wave27_figures.py
+python3 scripts/make_p5_figures.py              # Study D/E figures
+python3 scripts/make_wave33_figures.py          # redesigned main-text figures
+python3 scripts/make_wave33_si_figures.py       # supplementary figures S1--S10
+python3 scripts/wave35_targeted_reanalysis.py   # retrospective dose/selection/stats
+python3 scripts/make_wave33_figures.py           # incl. dose + S10 severity heatmap
+python3 scripts/verify_manuscript_numbers.py     # 159 assertions
+cd paper && latexmk -pdf main.tex && latexmk -pdf supplementary.tex
+\end{verbatim}
+
+Hardware: GPU0 prohibited throughout; recovery and physics work CPU-only
+with explicit thread caps (\texttt{torch.set\_num\_threads($\le 8$)},
+\texttt{CUDA\_VISIBLE\_DEVICES=""}); heavy jobs strictly serial after a
+recorded systemd-oomd kill during a three-way concurrency incident; the
+five-region recompute used a single spare GPU. The large Wave-3.0 and
+downstream checkpoints are preserved locally and not committed; their
+SHA256 digests are recorded in the result artifacts. Exception: the six
+owner-trained Flow Matching generator checkpoints required for exact Study
+E reproduction (\texttt{data/checkpoints/p3\_new/}, 132~KB each) are
+committed to the repository; they contain no third-party material.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
