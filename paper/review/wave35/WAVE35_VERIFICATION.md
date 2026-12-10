@@ -84,8 +84,11 @@ Counted from final `.tex` after stripping comments, `\ref/\cite/\label`,
 math markup and LaTeX command names; numbers are approximate because
 copy-editors count rendered hyphenated tokens differently.
 
-- Abstract: **290** under the final independent recount (verifier hard
-  limit 300).
+- Abstract: **284** under the verifier's exact regex at the final commit
+  (the independent reviewer's simpler whitespace counter gave 275; an
+  intermediate draft measured 290 before final compression). All
+  conventions are ≤300. The verifier prints the count in its M-check
+  label, so this number is machine-reproducible rather than manual.
 - **Total under the exact same stripped-LaTeX convention that measured
   the Wave 3.4 baseline as 8,098: 8,115** (abstract included; floats,
   tables and figure environments excluded). Net change **+17 words**

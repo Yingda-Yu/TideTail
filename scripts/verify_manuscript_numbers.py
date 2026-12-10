@@ -255,7 +255,8 @@ def study_d() -> None:
             regrets.append(r)
             sel_fm += sel == "S3fm25"
     check("D", "FM selected in 6/10 cells", sel_fm == 6)
-    check("D", "9/10 regrets <= 0.0024 m (rounded)",
+    check("D", "9/10 regrets <= 0.0025 m (legacy rounded label corrected "
+               "in Wave3.5; exact 2.4/2.5 counts pinned in W35)",
           sum(r <= 0.0025 for r in regrets) == 9)
     gulf = d["regions_out"]["us_gulf_coast"]["oracle_regret"]["42"]
     check("D", "US Gulf ds42 failure: regret +0.0170 m (sel S3fm25, best S0)",

@@ -374,7 +374,7 @@ def fig4_forest() -> None:
 
     ax.set_xlabel("\u0394 extreme-event unit MAE vs Real-only (mm)\n"
                   "negative = augmentation improves, positive = harms")
-    ax.set_title("(a) 20 pre-specified contrasts (168 h event grouping)",
+    ax.set_title("(a) 20 protocol-frozen contrasts (unit-level analysis)",
                  fontsize=8, loc="left")
     handles = [
         plt.Line2D([], [], marker="o", ls="", color="k", label="GRU (circle)"),
