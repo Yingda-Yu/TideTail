@@ -12,7 +12,9 @@ largest skew surges occur preferentially near low water
 \citep{horsburgh2007tidesurge} --- and pan-European operational skill is
 real but uneven across regions and return periods
 \citep{irazoqui2022towards}. Two lessons carry over to our setting: the
-non-tidal residual is the operationally critical storm signal, and regional
+non-tidal residual isolates the non-astronomical component but is not by
+itself a flood-risk variable --- skew surge and surge--tide phase determine
+coastal impact \citep{horsburgh2007tidesurge} --- and regional
 heterogeneity is the norm rather than the exception. Event definition
 rests on peaks-over-threshold modelling of exceedances over a high
 threshold \citep{davison1990models,coles2001introduction}; because storm
@@ -47,34 +49,59 @@ alternative; Neural Flows provide continuous-time alternatives
 documented
 \citep{arjovsky2017wasserstein,arjovsky2017towards,gulrajani2017wgangp,sajjadi2018assessing,heusel2017gans};
 our seven-configuration benchmark inherits both the families and the
-evaluation cautions of this literature. What it largely does not establish
-is the question our setting poses: does a generatively ``better'' sample
-distribution improve downstream forecasting of extremes, or only the bulk?
+evaluation cautions of this literature. Closest to our utility question,
+\citet{cazaux2026does} benchmark synthetic augmentation for generic deep
+time-series forecasters across seven datasets and find strongly
+architecture-dependent effects, with degradation in many trials and a
+ratio sweep; they report no event definitions, fidelity metrics or paired
+event-unit inference. The narrower question we examine is whether the
+fidelity--utility gap and the conditional augmentation result persist for
+conditional sequence generators evaluated on declustered extreme coastal
+events, with paired outcomes and budget-matched non-generative controls.
+For adjacent geophysical generation, \citet{sundar2024taudiff} perform
+kilometre-scale wind downscaling and \citet{dainelli2026synthetic} generate
+extratropical-cyclone fields and evaluate their realism and diversity;
+neither tests whether generated sequences improve downstream forecast
+skill.
 
 \subsection{Fidelity versus downstream utility}
-Evaluation of generative models has long distinguished sample quality from
-task value \citep{sajjadi2018assessing,heusel2017gans}, yet augmentation
-studies typically select generators by fidelity scores alone, or skip the
-question and report the best downstream outcome. The dissociation we
-quantify --- fidelity metrics that do not rank policies, against a
-validation-driven selection rule that mostly does --- is measured on both
-sides within one protocol, under a single generator fairness contract
-rather than at each family's tuned best.
+Sample-quality and task-based evaluation have long been distinguished in
+generative modeling \citep{esteban2017realvalued,sajjadi2018assessing,
+heusel2017gans}. The specific finding that fidelity can be insufficient for
+downstream utility is documented for conditional image generation
+\citep{ravuri2019classification}, tabular synthetic data
+\citep{hansen2023reimagining} and retinal imaging
+\citep{wu2026pragmatic}; GAN train/test diagnostics originate with
+\citet{shmelkov2018good}, and task-utility evaluation of real-world time
+series with \citet{pei2021rtsgan}. Our contribution is therefore not the
+fidelity--utility distinction itself. It is the matched, two-sided
+measurement of a fixed generator chain and event-resolved forecast outcomes
+in five coastal regions under one budget contract; even that measurement
+is descriptive and underpowered at the extreme stratum. Validation-driven
+augmentation-policy learning is likewise established in image classification
+\citep{hou2023madaug}, and optimistic bias in model selection is standard
+\citep{cawley2010overfitting}; our narrower object is a retrospective
+regret audit of a simple validation-only policy against a test-set oracle.
 
 \subsection{Event-aware forecasting evaluation}
 Verification theory distinguishes distributional skill from event skill
 \citep{gneiting2007strictly,roberts2008scale,stephenson2008extreme,friederichs2012forecast};
 our protocol follows the same principle: paired, event-unit-level sign-flip
 tests with declared multiple-testing families, stratified by
-background/moderate/extreme intensity. Prior generative-augmentation
-applications to geophysical forecasting typically report aggregate skill on
-held-out windows. What is missing, and what this paper contributes, is a
-controlled account of \emph{when} generative augmentation helps extreme
-coastal forecasting at all: five contrasting regions, 180 independent event
-units, two downstream architectures, an exactly budget-matched
-five-strategy control set, a utility-driven selection rule with a
-quantified failure mode, and the fidelity-versus-utility gap quantified on
-both sides.
+background/moderate/extreme intensity. Closest coastal work uses
+physics-based augmentation for tropical-cyclone and storm-surge emulation
+\citep{iwamoto2026physics}, evaluating forcing fields and surge RMSE rather
+than event-resolved augmentation contrasts for a residual forecaster. Our
+study asks a different, narrower question: whether adding generated
+sequences to forecast \emph{training data} changes event-resolved prediction
+skill. Its contribution is a controlled account for five coastal regions,
+using 180 region-specific event units (not 180 globally independent
+storms), two downstream architectures, an exactly budget-matched
+five-strategy control set, a validation-selection regret diagnostic with a
+preserved failure, and paired measurement of generator fidelity and
+downstream utility. We do not claim that any individual component --- mixed
+augmentation outcomes, fidelity--utility dissociation or selection
+overfitting --- is new.
 
 \subsection{Physics-informed scientific ML}
 \citet{reichstein2019deep} argued for hybrid modelling coupling deep
