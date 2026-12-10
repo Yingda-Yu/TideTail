@@ -346,14 +346,19 @@ def s6_numerical_failures() -> None:
             b.set_hatch("////")
             b.set_edgecolor(PS.HARM)
     ax.set_yscale("log")
+    ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    ax.set_yticks([1, 10, 100, 1000, 10000, 100000])
+    ax.set_yticklabels(["1", "10", "100", "1,000", "10,000", "100,000"],
+                       fontsize=7.6)
     ax.set_ylim(min(0.25, float(finite.min()) / 2.5), top)
     for xi, v in zip(x, vals):
         txt = "NaN" if not np.isfinite(v) else f"{v:.3g}"
-        ax.text(xi, shown[xi] * 1.18, txt, ha="center", fontsize=6.6)
+        ax.text(xi, shown[xi] * 1.18, txt, ha="center", fontsize=7.4)
     ax.text(0.02, 0.97, "fidelity gate 0.5\u20132.0", transform=ax.transAxes,
-            fontsize=6.6, color="#0B5A50", va="top", ha="left")
+            fontsize=7.4, color="#0B5A50", va="top", ha="left")
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=6.6)
+    ax.set_xticklabels(labels, fontsize=7.4)
     ax.set_ylabel("generated / real\nscale ratio (log)")
     ax.set_title("Generator numerical state: scale ratio by configuration "
                  "(Charleston, 20k windows)", loc="left", fontweight="bold",
@@ -480,15 +485,11 @@ def s8_seed_robustness_detail() -> None:
         ax.axhline(0, color="#999999", lw=0.8)
         ax.set_xticks([0, 1, 2, 3])
         ax.set_xticklabels(["GS2", "GS3", "GS5", "GS42\n(primary)"],
-                           fontsize=6.8)
+                           fontsize=7.6)
         ax.set_title(PS.REGION_LABELS[region], loc="left", fontweight="bold",
                      fontsize=8.2)
-        dc = rv["direction_consistency"]
-        ax.text(0.97, 0.97,
-                f"gen-seed var {dc['gen_seed_var']:.1e} \u00b7 "
-                f"ds-seed var {dc['down_seed_var']:.1e} m$^2$",
-                transform=ax.transAxes, fontsize=6.2, color="#444444",
-                ha="right", va="top")
+        # variance components are reported in the manuscript; printing
+        # them inside the panel crossed the zero line and clipped CIs
     axes[0].set_ylabel("\u0394 EP-0 event-span unit MAE\nvs real-only (mm)")
     handles = [
         Line2D([], [], color="#555555", lw=0.9, label="unit-bootstrap CI"),
@@ -497,8 +498,8 @@ def s8_seed_robustness_detail() -> None:
         Line2D([], [], marker="s", ls="none", color=PS.NEUTRAL, ms=5,
                label="primary seed (reference)"),
     ]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.02),
-               ncol=3, frameon=False, fontsize=6.4, handlelength=1.6,
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.06),
+               ncol=3, frameon=False, fontsize=7.2, handlelength=1.6,
                columnspacing=1.2)
     fig.text(0.01, 0.985, "Generator-seed robustness \u2014 Charleston and "
              "Thames only", fontsize=8.5, fontweight="bold",

@@ -204,7 +204,7 @@ def fig2_regions() -> None:
                 f"{'E' if g['lon'][1] > 0 else 'W'}, "
                 f"{g['lat'][0]:.0f}\u2013{g['lat'][1]:.0f}\u00b0"
                 f"{'N' if g['lat'][1] > 0 else 'S'}",
-                transform=ax.transAxes, fontsize=5.6, color="#555555")
+                transform=ax.transAxes, fontsize=6.8, color="#555555")
         for s in ax.spines.values():
             s.set_linewidth(0.8)
 
@@ -277,9 +277,9 @@ def fig3_fidelity_matrix() -> None:
     for xi, reg in enumerate(REGIONS):
         ax.text(xi * 2.35 + 0.985, 7.35, RLAB[xi], ha="center", fontsize=7.5,
                 fontweight="bold")
-        ax.text(xi * 2.35 + 0.5, 6.95, "seed 42", ha="center", fontsize=6.0,
+        ax.text(xi * 2.35 + 0.5, 6.95, "s42", ha="center", fontsize=7.0,
                 color="#666666")
-        ax.text(xi * 2.35 + 1.5, 6.95, "seed 99", ha="center", fontsize=6.0,
+        ax.text(xi * 2.35 + 1.5, 6.95, "s99", ha="center", fontsize=7.0,
                 color="#666666")
     legend_items = [
         Patch(facecolor=SC["COMPATIBLE"], edgecolor="#666666", lw=1.1,
@@ -295,7 +295,7 @@ def fig3_fidelity_matrix() -> None:
               label="not evaluated (<2 windows)"),
     ]
     ax.legend(handles=legend_items, loc="upper center", bbox_to_anchor=(0.5, 0.005),
-              ncol=3, fontsize=6.3, frameon=False)
+              ncol=3, fontsize=7.0, frameon=False)
     ax.set_ylabel("Generator configuration", fontsize=8)
     ax.set_title("(sub-cells per checkpoint, left to right: compatibility | "
                  "background gate | moderate-tail gate | extreme-tail gate)",
@@ -332,7 +332,7 @@ def fig4_forest() -> None:
     fig, (ax, ax2) = plt.subplots(
         1, 2, figsize=(6.5, 4.4),
         gridspec_kw={"width_ratios": [2.6, 1.0], "left": 0.30, "right": 0.985,
-                     "wspace": 0.42})
+                     "wspace": 0.46})
     for (yy, mm, lo, hi, arch, surv, n) in rows:
         color = PS.BENEFIT if mm < 0 else PS.HARM
         marker = "o" if arch == "gru" else "s"
@@ -347,27 +347,31 @@ def fig4_forest() -> None:
         ax.axhline(gs_ - 0.8 + 0.4 - 0.4, color="0.88", lw=0.6)
     yticks, ylabels = [], []
     yy = 0
+    starts = []
     for reg in REGIONS:
+        starts.append(yy)
         for v, a, lab in CELL:
             n = comps[(reg, v, a)]["n_units"]
             yticks.append(yy)
-            ylabels.append(f"{lab}  ({n})")
+            ylabels.append(f"{lab} ({n})")
             yy += 1
         yy += 0.8
     ax.set_yticks(yticks)
     ax.set_yticklabels(ylabels, fontsize=6.8)
+    # Region heading on its own line above each block, right-aligned with
+    # the row tick labels (no shared baseline => no text collision).
+    trans = matplotlib.transforms.blended_transform_factory(
+        ax.transAxes, ax.transData)
+    for reg, start in zip(REGIONS, starts):
+        ax.text(-0.02, start - 0.62, PS.REGION_LABELS[reg],
+                transform=trans, fontsize=7.2, fontweight="bold",
+                va="center", ha="right", color="#333333", clip_on=False)
     bl = min(b[0] for b in bounds)
     bh = max(b[1] for b in bounds)
     ax.set_xlim(min(bl, -3) - 1.5, max(bh, 3) + 2.5)
-    ax.set_ylim(-1, yy)
+    ax.set_ylim(-1.35, yy)
     ax.invert_yaxis()
-    trans = matplotlib.transforms.blended_transform_factory(
-        ax.transAxes, ax.transData)
-    for i, reg in enumerate(REGIONS):
-        centre = i * 5.8 + 1.5
-        ax.text(-0.34, centre, PS.REGION_LABELS[reg], transform=trans,
-                fontsize=7.5, fontweight="bold", va="center", ha="center",
-                clip_on=False)
+
     ax.set_xlabel("\u0394 extreme-event unit MAE vs Real-only (mm)\n"
                   "negative = augmentation improves, positive = harms")
     ax.set_title("(a) 20 pre-specified contrasts (168 h event grouping)",
@@ -409,7 +413,7 @@ def fig4_forest() -> None:
             yy += 0.5
     ax2.axvline(0, color="black", lw=0.9)
     ax2.set_yticks(range(len(yl2)))
-    ax2.set_yticklabels(yl2, fontsize=6.0)
+    ax2.set_yticklabels(yl2, fontsize=6.8)
     ax2.invert_yaxis()
     ax2.set_xlabel("\u0394 EP-0 unit MAE vs\nReal-only (mm)", fontsize=7)
     ax2.set_title("(b) Storm-group clustered\nsensitivity (FM arm, GRU)",
@@ -460,16 +464,16 @@ def fig5_fid_utility() -> None:
     ax.set_yticklabels([f"{MLAB[m]}" for s in strata for m in metrics],
                        fontsize=6.2)
     for si, s in enumerate(strata):
-        ax.text(-0.56, n_r - si * len(metrics) - len(metrics) / 2 + 0.44,
+        ax.text(-0.60, n_r - si * len(metrics) - len(metrics) / 2 + 0.44,
                 SLAB[s], transform=ax.get_yaxis_transform(), rotation=90,
-                va="center", ha="center", fontsize=6.8, fontweight="bold")
+                va="center", ha="center", fontsize=7.0, fontweight="bold")
     ax.set_title("Fidelity metric vs utility endpoint (2024 test split)",
                  fontsize=7.8, loc="left")
     ax.xaxis.set_ticks_position("top")
     ax.set_xlabel("")
     handles = [Patch(facecolor=CAT_C[k], label=CAT_L[k]) for k in CAT_C]
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.06),
-              ncol=1, fontsize=6.0, frameon=False)
+              ncol=1, fontsize=6.8, frameon=False)
     PS.panel_label(ax, "a", dx=-0.42)
 
     # panel b: actual common x-scale, not arbitrary region offsets.
@@ -517,7 +521,7 @@ def fig5_fid_utility() -> None:
                    label="TCN"),
     ]
     ax2.legend(handles=region_handles + arch_handles, loc="upper right",
-               fontsize=5.3, ncol=2, columnspacing=0.7, handletextpad=0.3)
+               fontsize=6.6, ncol=2, columnspacing=0.7, handletextpad=0.3)
     PS.panel_label(ax2, "b", dx=-0.10)
     PS.save_fig(fig, "W33_fig5_fid_utility")
 
@@ -544,63 +548,80 @@ def fig6_selection() -> None:
         orc_idx.append(int(np.argmin(test[i])))
         regrets.append(ro[r]["oracle_regret"][ds]["regret_m"] * 1000)
 
-    fig, axes = plt.subplots(
-        1, 3, figsize=(7.0, 3.8), gridspec_kw={"width_ratios": [1.25, 1.25, 0.9],
-                                               "wspace": 0.78})
-    titles = ["(a) 2021 validation all-window MAE (m)\nblack box = selected policy",
-              ("(b) 2024 test EP-0 unit MAE (mm)\nblack box = validation-selected;"
-               " teal dashed = test oracle")]
+    # Wave 3.5: full-width stacked heatmaps transposed so the 10
+    # region-seed cells are columns and the five strategies are rows;
+    # every value then prints >=7 pt without crowding. Regret panel below.
+    fig = plt.figure(figsize=(6.5, 6.0))
+    gs = fig.add_gridspec(3, 1, height_ratios=[1.0, 1.0, 1.2],
+                          left=0.155, right=0.985, top=0.96, bottom=0.085,
+                          hspace=0.58)
+    axes = [fig.add_subplot(gs[0]), fig.add_subplot(gs[1])]
+    ax3 = fig.add_subplot(gs[2])
+    titles = ["(a) 2021 validation all-window MAE (m); black box = selected",
+              ("(b) 2024 test EP-0 unit MAE (mm); black box = selected, "
+               "teal dashed = test oracle")]
+    strat_labels = ["Real only", "Uniform duplication",
+                    "Extreme-only oversampling", "History noise",
+                    "Flow Matching"]
+    cell_labels = [f"{RLAB[i // 2]} ds{rows[i][1]}" for i in range(10)]
     for k, (ax, M, title, fmt) in enumerate(zip(
-            axes[:2], (val, test), titles, ("{:.3f}", "{:.0f}"))):
-        ax.imshow(M, cmap="Greys", aspect="auto",
+            axes, (val, test), titles, ("{:.3f}", "{:.0f}"))):
+        ax.imshow(M.T, cmap="Greys", aspect="auto",
                   vmin=M.min() * 0.9, vmax=M.max())
-        ax.set_xticks(range(5))
-        short_labels = ["Real", "Uniform\ndup.", "Extreme\nover.", "History\nnoise", "Flow\nMatching"]
-        ax.set_xticklabels(short_labels, rotation=0, ha="center", fontsize=6.2)
-        ax.set_yticks(range(10))
-        ax.set_yticklabels([f"{RLAB[i // 2]} ds{rows[i][1]}" for i in range(10)],
-                           fontsize=6.2)
+        ax.set_yticks(range(5))
+        ax.set_yticklabels(strat_labels, fontsize=7.4)
+        ax.set_xticks(range(10))
+        if k == 1:
+            ax.set_xticklabels(cell_labels, rotation=32, ha="right",
+                               fontsize=7.0)
+        else:
+            ax.set_xticklabels([])
         for i in range(10):
             for j in range(5):
-                ax.text(j, i, fmt.format(M[i, j]), ha="center", va="center",
-                        fontsize=6.0,
+                ax.text(i, j, fmt.format(M[i, j]), ha="center", va="center",
+                        fontsize=7.6,
                         color="white" if M[i, j] > M.max() * 0.62 else "black")
-        if k == 0:
-            for i in range(10):
-                ax.add_patch(Rectangle((sel_idx[i] - 0.5, i - 0.5), 1, 1,
-                                       fill=False, ec=PS.SELECTED_EDGE, lw=1.6))
-        else:
-            for i in range(10):
-                ax.add_patch(Rectangle((sel_idx[i] - 0.5, i - 0.5), 1, 1,
-                                       fill=False, ec=PS.SELECTED_EDGE, lw=1.6))
-                ax.add_patch(Rectangle((orc_idx[i] - 0.42, i - 0.42), 0.84, 0.84,
+            ax.add_patch(Rectangle((i - 0.5, sel_idx[i] - 0.5), 1, 1,
+                                   fill=False, ec=PS.SELECTED_EDGE, lw=1.6))
+            if k == 1:
+                ax.add_patch(Rectangle((i - 0.42, orc_idx[i] - 0.42), 0.84, 0.84,
                                        fill=False, ec=PS.TEAL, lw=1.3,
                                        ls="--"))
-        ax.set_title(title, fontsize=7.3, loc="left")
+        ax.set_title(title, fontsize=8.0, loc="left", pad=5)
         ax.tick_params(length=0)
         for s in ax.spines.values():
             s.set_visible(False)
 
-    ax3 = axes[2]
+    # (c) full-width regret bars + random-selection expectation
+    rand_exp = test.mean(axis=1) - test.min(axis=1)
     for i, (r, ds) in enumerate(rows):
         reg_m = regrets[i]
         is_fail = (r, ds) == ("us_gulf_coast", "42")
         ax3.barh(i, reg_m, color=PS.HARM if is_fail else
-                 (PS.TEAL if reg_m <= 2.4 else PS.INCONCLUSIVE),
+                 (PS.TEAL if reg_m <= 2.5 else PS.INCONCLUSIVE),
                  edgecolor=PS.SELECTED_EDGE if is_fail else "none",
-                 lw=1.2, height=0.62)
+                 lw=1.0, height=0.60, zorder=2)
+        ax3.plot(rand_exp[i], i, marker="D", ms=4.0, color=PS.NEUTRAL_SOFT,
+                 ls="none", zorder=3)
         if reg_m > 0.05:
-            ax3.text(reg_m + 0.25, i, f"{reg_m:.1f}", va="center", fontsize=5.8)
-    ax3.axvline(2.4, color="#666666", lw=0.8, ls="--")
-    ax3.text(2.6, -0.8, "2.4 mm", fontsize=6.0, color="#666666")
-    ax3.set_yticks([])
+            ax3.text(reg_m + 0.3, i, f"{reg_m:.1f}", va="center",
+                     fontsize=7.2)
+    ax3.axvline(2.5, color="#666666", lw=0.8, ls="--", zorder=1)
+    ax3.text(2.8, -0.85, "2.5 mm", fontsize=7.0, color="#666666")
+    ax3.set_yticks(range(10))
+    ax3.set_yticklabels([f"{RLAB[i // 2]} ds{rows[i][1]}" for i in range(10)],
+                        fontsize=7.2)
     ax3.invert_yaxis()
     ax3.set_xlabel("oracle regret (mm)")
     ax3.set_xlim(0, 21)
-    ax3.set_title("(c) oracle regret of the\nvalidation-selected policy",
-                  fontsize=7.3, loc="left")
-    ax3.annotate("Gulf ds42:\nselection failure", (16.8, 6.2), fontsize=6.0,
-                 color=PS.HARM, ha="center")
+    ax3.set_ylim(9.6, -1.2)
+    ax3.set_title("(c) regret of the validation-selected policy "
+                  "(diamond: expected regret under uniform random selection)",
+                  fontsize=7.8, loc="left", pad=6)
+    ax3.text(0.985, 0.06,
+             "Gulf ds42 regret 17.0 mm;\nS0 downstream-seed spread 33.2 mm",
+             transform=ax3.transAxes, fontsize=7.0, color=PS.HARM,
+             ha="right", va="bottom")
     PS.save_fig(fig, "W33_fig6_selection")
 
 
@@ -610,9 +631,12 @@ def fig7_arch_severity() -> None:
     comps = d["comparisons"]
     assert len(comps) == 10
 
+    # Wave 3.5: panel (b) is now its own full-width figure (Fig S11) so
+    # the heatmap values can print at >=7 pt; this figure keeps (a) and
+    # (c), which do not need the narrow middle panel.
     fig, axes = plt.subplots(
-        1, 3, figsize=(6.5, 2.9), gridspec_kw={"width_ratios": [1.25, 1.0, 1.15],
-                                               "wspace": 0.72})
+        1, 2, figsize=(6.5, 3.1), gridspec_kw={"width_ratios": [1.05, 1.25],
+                                               "wspace": 0.55})
     # (a) TCN minus GRU interaction
     ax = axes[0]
     x = np.arange(len(REGIONS))
@@ -636,48 +660,13 @@ def fig7_arch_severity() -> None:
     ax.set_xticklabels(RLAB, rotation=28, ha="right", fontsize=6.6)
     ax.set_ylabel("TCN \u2212 GRU augmentation\neffect (mm)")
     ax.set_title("(a) architecture interaction\n(positive: TCN harmed more)",
-                 fontsize=7.3, loc="left")
+                 fontsize=8.0, loc="left")
     ax.set_ylim(-7.2, 2.8)
-    ax.legend(fontsize=6.2, loc="upper right")
+    ax.legend(fontsize=7.0, loc="upper right")
 
-    # (b) severity dependence
+    # (b) generator-seed robustness (Charleston + Thames only); the
+    # severity heatmap moved to its own full-width SI figure.
     ax = axes[1]
-    m = load("wave30_mechanism_light.json")
-    sd = m["severity_dependence"]
-    arms = ["standard_gru", "standard_tcn", "tail_aware_gru", "tail_aware_tcn"]
-    ALAB = ["Std-GRU", "Std-TCN", "Tail-GRU", "Tail-TCN"]
-    Z = np.zeros((4, 5))
-    HOLM = np.zeros((4, 5), dtype=bool)
-    for ai, arm in enumerate(arms):
-        for ri, r in enumerate(REGIONS):
-            v = sd[arm][r]
-            Z[ai, ri] = v["spearman_delta_vs_peak"]
-            HOLM[ai, ri] = v["p_holm"] < 0.05
-    import matplotlib.colors as mcolors
-    cmap = mcolors.LinearSegmentedColormap.from_list(
-        "tv", [PS.BENEFIT, "#F2F2F2", PS.HARM])
-    ax.imshow(Z, cmap=cmap, vmin=-0.8, vmax=0.8, aspect="auto")
-    ax.set_xticks(range(5))
-    ax.set_xticklabels(RLAB, rotation=28, ha="right", fontsize=6.6)
-    ax.set_yticks(range(4))
-    ax.set_yticklabels(ALAB, fontsize=6.6)
-    for ai in range(4):
-        for ri in range(5):
-            ax.text(ri, ai, f"{Z[ai, ri]:+.2f}", ha="center", va="center",
-                    fontsize=4.6,
-                    fontweight="bold" if HOLM[ai, ri] else "normal",
-                    color="black")
-            if HOLM[ai, ri]:
-                ax.add_patch(Rectangle((ri - 0.5, ai - 0.5), 1, 1, fill=False,
-                                       ec="black", lw=1.1))
-    ax.set_title("(b) harm vs event severity\n(Spearman \u03c1; boxed: Holm)",
-                 fontsize=7.3, loc="left")
-    ax.tick_params(length=0)
-    for s in ax.spines.values():
-        s.set_visible(False)
-
-    # (c) generator-seed robustness (Charleston + Thames only)
-    ax = axes[2]
     sr = load("p3_seed_robustness_25pct_corrected.json")
     ro = sr["regions_out"]
     regs2 = ["south_atlantic_charleston", "thames_north_sea"]
@@ -716,14 +705,109 @@ def fig7_arch_severity() -> None:
         yy += 1.2
     ax.axvline(0, color="black", lw=0.9)
     ax.set_yticks(range(len(ylab)))
-    ax.set_yticklabels(ylab, fontsize=6.0)
+    ax.set_yticklabels(ylab, fontsize=7.0)
     ax.invert_yaxis()
     # group separator midway between the two 7-row region blocks
     ax.axhline(6.6, color="0.88", lw=0.6)
     ax.set_xlabel("\u0394 EP-0 unit MAE vs Real-only (mm)")
-    ax.set_title("(c) generator-seed robustness\n(evaluated only in these two "
-                 "regions)", fontsize=7.3, loc="left")
+    ax.set_title("(b) generator-seed robustness\n(only Charleston and "
+                 "Thames/N. Sea)", fontsize=8.0, loc="left")
     PS.save_fig(fig, "W33_fig7_arch_severity")
+
+
+def fig_si_severity() -> None:
+    """Wave 3.5: full-width severity heatmap (formerly Fig 7b at 4.6 pt).
+
+    Values are Spearman rho between per-event augmentation delta and event
+    peak; boxes are Holm-adjusted across all 20 arm x region cells using the
+    stored permutation p-values (verified to reproduce p_holm exactly).
+    """
+    m = load("wave30_mechanism_light.json")
+    sd = m["severity_dependence"]
+    arms = ["standard_gru", "standard_tcn", "tail_aware_gru", "tail_aware_tcn"]
+    ALAB = ["Std-GRU", "Std-TCN", "Tail-GRU", "Tail-TCN"]
+    Z = np.zeros((4, 5))
+    HOLM = np.zeros((4, 5), dtype=bool)
+    for ai, arm in enumerate(arms):
+        for ri, r in enumerate(REGIONS):
+            v = sd[arm][r]
+            Z[ai, ri] = v["spearman_delta_vs_peak"]
+            HOLM[ai, ri] = v["p_holm"] < 0.05
+
+    fig, ax = plt.subplots(figsize=(6.5, 2.5))
+    import matplotlib.colors as mcolors
+    cmap = mcolors.LinearSegmentedColormap.from_list(
+        "tv", [PS.BENEFIT, "#F2F2F2", PS.HARM])
+    ax.imshow(Z, cmap=cmap, vmin=-0.8, vmax=0.8, aspect="auto")
+    ax.set_xticks(range(5))
+    ax.set_xticklabels(RLAB, fontsize=7.8)
+    ax.set_yticks(range(4))
+    ax.set_yticklabels(ALAB, fontsize=7.8)
+    for ai in range(4):
+        for ri in range(5):
+            ax.text(ri, ai, f"{Z[ai, ri]:+.2f}", ha="center", va="center",
+                    fontsize=8.0,
+                    fontweight="bold" if HOLM[ai, ri] else "normal",
+                    color="black")
+            if HOLM[ai, ri]:
+                ax.add_patch(Rectangle((ri - 0.5, ai - 0.5), 1, 1, fill=False,
+                                       ec="black", lw=1.2))
+    ax.set_title("Augmentation effect vs event peak severity "
+                 "(Spearman \u03c1; boxed: Holm p<0.05 over 20 cells)",
+                 fontsize=8.2, loc="left")
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    fig.tight_layout()
+    PS.save_fig(fig, "W35S11_severity_heatmap")
+
+
+def fig_dose_response() -> None:
+    """Wave 3.5 dose-response (all 10 region x architecture series).
+
+    Values are recomputed by scripts/wave35_targeted_reanalysis.py and read
+    back from its frozen report JSON (which carries input SHA-256 pins);
+    each point is the mean relative EP-0 delta over 4 matched runs.
+    """
+    d = json.loads((ROOT / "paper" / "review" / "wave35" /
+                    "DOSE_RESPONSE_RESULTS.json").read_text())
+    pats = {(p["region"], p["arch"]): p for p in d["patterns"]}
+    xs = [0, 1, 2]  # equally spaced categorical doses (no log-axis minors)
+
+    fig, axes = plt.subplots(
+        1, 2, figsize=(6.5, 3.4), sharey=False,
+        gridspec_kw={"left": 0.085, "right": 0.985, "top": 0.86,
+                     "bottom": 0.19, "wspace": 0.28})
+    for ax, arch, title in ((axes[0], "gru", "(a) GRU"),
+                            (axes[1], "tcn", "(b) TCN")):
+        for reg in REGIONS:
+            p = pats[(reg, arch)]
+            ys = [p["relative_pct_by_ratio"][k]
+                  for k in ("0.10", "0.25", "0.50")]
+            col = (PS.BENEFIT if reg == "southeast_australia" else
+                   PS.HARM if reg == "thames_north_sea" else
+                   {"ny_bight": "#0072B2",
+                    "us_gulf_coast": "#009E73",
+                    "south_atlantic_charleston": "#CC79A7"}[reg])
+            ls = "-" if p["classification"] != "NON_MONOTONE" else "--"
+            ax.plot(xs, ys, marker="o", ms=4.2, lw=1.3, color=col,
+                    ls=ls, label=PS.REGION_LABELS[reg])
+        ax.axhline(0, color="black", lw=0.8)
+        ax.set_xticks(xs)
+        ax.set_xticklabels(["10%", "25%", "50%"], fontsize=7.8)
+        ax.set_xlim(-0.15, 2.15)
+        ax.set_xlabel("augmentation ratio (share of real windows)")
+        ax.set_title(title, fontsize=8.4, loc="left")
+        ax.grid(axis="y", lw=0.4, alpha=0.3)
+    axes[0].set_ylabel("\u0394 EP-0 MAE vs paired real-only (%)\n"
+                       "negative = improvement")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=5, fontsize=7.0,
+               bbox_to_anchor=(0.53, 0.005), columnspacing=1.0,
+               handlelength=1.8)
+    fig.suptitle("Dose\u2013response at the frozen 2024 matched protocol "
+                 "(dashed = non-monotone)", fontsize=8.2, x=0.085, ha="left")
+    PS.save_fig(fig, "W35_fig8_dose_response")
 
 
 if __name__ == "__main__":
@@ -734,3 +818,5 @@ if __name__ == "__main__":
     fig5_fid_utility()
     fig6_selection()
     fig7_arch_severity()
+    fig_si_severity()
+    fig_dose_response()
