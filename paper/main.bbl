@@ -1,4 +1,4 @@
-\begin{thebibliography}{40}
+\begin{thebibliography}{51}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -61,11 +61,39 @@ Nicolas Bruneau, Jeff Polton, Joanne Williams, and Jason Holt.
 \newblock \emph{Environmental Research Letters}, 15:\penalty0 074030, 2020.
 \newblock \doi{10.1088/1748-9326/ab89d6}.
 
+\bibitem[Cawley and Talbot(2010)]{cawley2010overfitting}
+Gavin~C. Cawley and Nicola L.~C. Talbot.
+\newblock On over-fitting in model selection and subsequent selection bias in
+  performance evaluation.
+\newblock \emph{Journal of Machine Learning Research}, 11\penalty0
+  (70):\penalty0 2079--2107, 2010.
+\newblock URL \url{https://www.jmlr.org/papers/v11/cawley10a.html}.
+
+\bibitem[Cazaux et~al.(2026)Cazaux, {\'A}sgeirsson, and
+  Stef{\'a}nsson]{cazaux2026does}
+Hugo Cazaux, Eyj{\'o}lfur~Ingi {\'A}sgeirsson, and Hlynur Stef{\'a}nsson.
+\newblock Does synthetic data help? empirical evidence from deep learning time
+  series forecasters.
+\newblock \emph{arXiv preprint arXiv:2605.06032}, 2026.
+\newblock \doi{10.48550/arXiv.2605.06032}.
+\newblock arXiv:2605.06032v1 [cs.LG], submitted 7 May 2026.
+
 \bibitem[Coles(2001)]{coles2001introduction}
 Stuart Coles.
 \newblock \emph{An Introduction to Statistical Modeling of Extreme Values}.
 \newblock Springer Series in Statistics. Springer, London, 2001.
 \newblock \doi{10.1007/978-1-4471-3675-0}.
+
+\bibitem[Dainelli et~al.(2026)Dainelli, Taormina, Ascenso, Scoccimarro,
+  Giuliani, and Castelletti]{dainelli2026synthetic}
+Filippo Dainelli, Riccardo Taormina, Guido Ascenso, Enrico Scoccimarro, Matteo
+  Giuliani, and Andrea Castelletti.
+\newblock Synthetic generation of extratropical cyclones' fields with
+  generative adversarial networks.
+\newblock \emph{Artificial Intelligence for the Earth Systems}, 5\penalty0 (2),
+  2026.
+\newblock \doi{10.1175/AIES-D-25-0005.1}.
+\newblock Online 15 April 2026; print April 2026.
 
 \bibitem[Davison and Smith(1990)]{davison1990models}
 A.~C. Davison and R.~L. Smith.
@@ -120,6 +148,16 @@ Ishaan Gulrajani, Faruk Ahmed, Martin Arjovsky, Vincent Dumoulin, and Aaron
   2017)}, 2017.
 \newblock arXiv:1704.00028.
 
+\bibitem[Hansen et~al.(2023)Hansen, Seedat, van~der Schaar, and
+  Petrovic]{hansen2023reimagining}
+Lasse Hansen, Nabeel Seedat, Mihaela van~der Schaar, and Andrija Petrovic.
+\newblock Reimagining synthetic tabular data generation through data-centric
+  {AI}: A comprehensive benchmark.
+\newblock In \emph{Advances in Neural Information Processing Systems 36
+  (NeurIPS 2023), Datasets and Benchmarks Track}, pages 33781--33823, 2023.
+\newblock \doi{10.52202/075280-1466}.
+\newblock arXiv:2310.16981.
+
 \bibitem[Heusel et~al.(2017)Heusel, Ramsauer, Unterthiner, Nessler, and
   Hochreiter]{heusel2017gans}
 Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp
@@ -144,6 +182,13 @@ K.~J. Horsburgh and C.~Wilson.
   2007.
 \newblock \doi{10.1029/2006JC004033}.
 
+\bibitem[Hou et~al.(2023)Hou, Zhang, and Zhou]{hou2023madaug}
+Chengkai Hou, Jieyu Zhang, and Tianyi Zhou.
+\newblock When to learn what: Model-adaptive data augmentation curriculum.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision (ICCV)}, pages 1717--1728, 2023.
+\newblock arXiv:2309.04747.
+
 \bibitem[Irazoqui~Apecechea et~al.(2023)Irazoqui~Apecechea, Melet, and
   Armaroli]{irazoqui2022towards}
 Maialen Irazoqui~Apecechea, Ang{\'e}lique Melet, and Clara Armaroli.
@@ -151,6 +196,13 @@ Maialen Irazoqui~Apecechea, Ang{\'e}lique Melet, and Clara Armaroli.
   extreme sea-level forecasts from the {Copernicus Marine Service}.
 \newblock \emph{Frontiers in Marine Science}, 9:\penalty0 1091844, 2023.
 \newblock \doi{10.3389/fmars.2022.1091844}.
+
+\bibitem[Iwamoto and Takagawa(2026)]{iwamoto2026physics}
+Takumu Iwamoto and Tomohiro Takagawa.
+\newblock Physics-based data augmentation to enhance deep learning performance
+  in tropical cyclone and storm surge modelling.
+\newblock \emph{Scientific Reports}, 16\penalty0 (1):\penalty0 28558, 2026.
+\newblock \doi{10.1038/s41598-026-58153-2}.
 
 \bibitem[Iwana and Uchida(2021)]{iwana2021empirical}
 Brian~Kenji Iwana and Seiichi Uchida.
@@ -207,6 +259,14 @@ Juan~Miguel L{\'o}pez~Alcaraz and Nils Strodthoff.
 \newblock \emph{Transactions on Machine Learning Research}, 2023.
 \newblock arXiv:2208.09399.
 
+\bibitem[Pei et~al.(2021)Pei, Ren, Yang, Liu, Qin, and Li]{pei2021rtsgan}
+Hengzhi Pei, Kan Ren, Yuqing Yang, Chang Liu, Tao Qin, and Dongsheng Li.
+\newblock Towards generating real-world time series data.
+\newblock In \emph{2021 IEEE International Conference on Data Mining (ICDM)},
+  pages 469--478, 2021.
+\newblock \doi{10.1109/ICDM51629.2021.00058}.
+\newblock arXiv:2111.08386.
+
 \bibitem[Rasul et~al.(2021)Rasul, Seward, Schuster, and
   Vollgraf]{rasul2021timegrad}
 Kashif Rasul, Calvin Seward, Ingmar Schuster, and Roland Vollgraf.
@@ -215,6 +275,12 @@ Kashif Rasul, Calvin Seward, Ingmar Schuster, and Roland Vollgraf.
 \newblock In \emph{Proceedings of the 38th International Conference on Machine
   Learning (ICML)}, volume 139 of \emph{Proceedings of Machine Learning
   Research}, pages 8857--8868. PMLR, 2021.
+
+\bibitem[Ravuri and Vinyals(2019)]{ravuri2019classification}
+Suman Ravuri and Oriol Vinyals.
+\newblock Classification accuracy score for conditional generative models.
+\newblock In \emph{Advances in Neural Information Processing Systems 32
+  (NeurIPS 2019)}, 2019.
 
 \bibitem[Reichstein et~al.(2019)Reichstein, Camps-Valls, Stevens, Jung,
   Denzler, Carvalhais, and Prabhat]{reichstein2019deep}
@@ -241,6 +307,14 @@ Mehdi S.~M. Sajjadi, Olivier Bachem, Mario Lucic, Olivier Bousquet, and Sylvain
 \newblock In \emph{Advances in Neural Information Processing Systems 31
   (NeurIPS 2018)}, 2018.
 
+\bibitem[Shmelkov et~al.(2018)Shmelkov, Schmid, and Alahari]{shmelkov2018good}
+Konstantin Shmelkov, Cordelia Schmid, and Karteek Alahari.
+\newblock How good is my {GAN}?
+\newblock In \emph{Computer Vision -- ECCV 2018}, pages 218--234. Springer,
+  2018.
+\newblock \doi{10.1007/978-3-030-01216-8_14}.
+\newblock arXiv:1807.09499.
+
 \bibitem[Stephenson et~al.(2008)Stephenson, Casati, Ferro, and
   Wilson]{stephenson2008extreme}
 D.~B. Stephenson, B.~Casati, C.~A.~T. Ferro, and C.~A. Wilson.
@@ -249,6 +323,16 @@ D.~B. Stephenson, B.~Casati, C.~A.~T. Ferro, and C.~A. Wilson.
 \newblock \emph{Meteorological Applications}, 15\penalty0 (1):\penalty0 41--50,
   2008.
 \newblock \doi{10.1002/met.53}.
+
+\bibitem[Sundar et~al.(2024)Sundar, Hu, Parashar, Blanchard, and
+  Dodov]{sundar2024taudiff}
+Rahul Sundar, Yucong Hu, Nishant Parashar, Antoine Blanchard, and Boyko Dodov.
+\newblock {TAUDiff}: Highly efficient kilometer-scale downscaling using
+  generative diffusion models.
+\newblock \emph{arXiv preprint arXiv:2412.13627}, 2024.
+\newblock \doi{10.48550/arXiv.2412.13627}.
+\newblock arXiv:2412.13627v2 [cs.LG], revised 13 March 2025; v1 submitted 18
+  December 2024.
 
 \bibitem[Tashiro et~al.(2021)Tashiro, Song, Song, and Ermon]{tashiro2021csdi}
 Yusuke Tashiro, Jiaming Song, Yang Song, and Stefano Ermon.
@@ -300,6 +384,17 @@ Jared Willard, Xiaowei Jia, Shaoming Xu, Michael Steinbach, and Vipin Kumar.
   engineering and environmental systems.
 \newblock \emph{ACM Computing Surveys}, 55\penalty0 (4):\penalty0 1--37, 2022.
 \newblock \doi{10.1145/3514228}.
+
+\bibitem[Wu et~al.(2026)Wu, Liu, Yilmaz, Konermann, Walter, and
+  Stegmaier]{wu2026pragmatic}
+Yuli Wu, Fucheng Liu, R{\"u}veyda Yilmaz, Henning Konermann, Peter Walter, and
+  Johannes Stegmaier.
+\newblock A pragmatic note on evaluating generative models with fr{\'e}chet
+  inception distance for retinal image synthesis.
+\newblock \emph{arXiv preprint arXiv:2502.17160}, 2026.
+\newblock \doi{10.48550/arXiv.2502.17160}.
+\newblock arXiv:2502.17160v3 [cs.CV], 20 February 2026; v1 submitted 24
+  February 2025; MIDL 2026.
 
 \bibitem[Xu et~al.(2020)Xu, Wenliang, Munn, and Acciaio]{xu2020cotgan}
 Tianlin Xu, Li~K. Wenliang, Michael Munn, and Beatrice Acciaio.

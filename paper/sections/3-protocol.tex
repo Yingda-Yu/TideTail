@@ -1,17 +1,13 @@
 \section{Data, Target Semantics and Frozen Protocol}
 \label{sec:protocol}
 
-Figure~\ref{fig:framework} summarises the evaluation programme. Historical
-water-level observations are split chronologically into training
-(2015--2020), validation (2021) and a retrospective test (2022--2024), and
-every downstream quantity is keyed to independent storm events. Two
-evaluation lanes are kept separate: a \emph{generative-fidelity} lane,
-applying stratified statistical gates to generator outputs alone, and a
-\emph{downstream-utility} lane, in which synthetic windows augment the real
-training set under an exactly matched budget before forecasters are
-trained, scored on event-resolved endpoints, selected on 2021 validation
-error and reported on the 2022--2024 retrospective test. Whether the first
-lane predicts the second is the empirical question this paper answers.
+Figure~\ref{fig:framework} summarises the programme. Two lanes are kept
+separate: \emph{generative fidelity}, applying stratified gates to
+generator outputs alone, and \emph{downstream utility}, where synthetic
+windows augment training under a matched budget, forecasters are scored
+on event endpoints, selected on 2021 validation error and reported on the
+2022--2024 retrospective test. Whether the first predicts the second is
+our empirical question.
 
 \begin{figure}[htbp]
 \centering
@@ -33,15 +29,16 @@ paper tests whether the fidelity lane predicts the utility lane.}
 \end{figure}
 
 \subsection{Data source and admission}
-The primary processed archive contains six coastal regions with 87,672
-hourly UTC rows each, spanning 2015-01-01 to 2024-12-31. Five regions are
-admitted to all formal experiments --- \texttt{ny\_bight},
-\texttt{thames\_north\_sea}, \texttt{southeast\_australia},
-\texttt{us\_gulf\_coast} and \texttt{south\_atlantic\_charleston}. Hong
-Kong (\texttt{pearl\_river\_hong\_kong}) is excluded pending licence,
-vertical datum confirmation and owner signoff. File-level SHA256 and size
-checks against the release and migration inventories pass; the provenance
-chain is in supplementary Section~S1.
+The processed archive contains six regions with 87,672 hourly UTC rows
+each (2015--2024); five are admitted (New York Bight, Thames/North Sea,
+SE Australia, US Gulf, Charleston), while Hong Kong is excluded pending
+licence, datum confirmation and owner signoff. The five span distinct
+storm and tidal regimes --- cyclone-influenced microtidal Gulf, mixed
+mesotidal US East Coast, East-Coast-low SE Australia and macrotidal
+extratropical North Sea --- but are not a random coastal sample: the US
+Pacific, typhoon Asia, seiche seas and monsoonal deltas are absent, and
+tidal labels are qualitative. Integrity checks and provenance are in
+Supplementary Section~S1.
 
 \subsection{Target definition and vertical-datum audit}
 \label{subsec:target-datum}
@@ -60,62 +57,67 @@ The forecast target of every model is the non-tidal residual under a fixed
 96\,h history $\rightarrow$ 72\,h forecast contract. Because all primary
 endpoints are event-span \emph{absolute} errors in metres, the vertical
 reference matters, and we audit it explicitly (Table~\ref{tab:datum-audit}).
-The residual is not zero-mean across regions: the train-period mean offset
-ranges from $+0.108$~m (New York Bight) to $+3.105$~m (Thames/North Sea),
-dominated by the uncalibrated FES2022 grid-to-gauge transfer (the tidal
-prediction is evaluated at a grid node), not by storm dynamics.
+The residual is not zero-mean: audited offsets range from $+0.108$~m (New
+York Bight) to $+3.105$~m (Thames), dominated by uncalibrated
+grid-to-anchor transfer. Subtracting a global tide model does not remove
+the true tide: part of the residual is \emph{tide-model error at the
+gauge}, partly predictable rather than storm surge. Node-to-anchor
+distances are uneven (Table~\ref{tab:datum-audit}): 0.4--6~km at the US
+East Coast anchors, 56~km Thames and \textbf{461~km} for the open-coast
+US Gulf node versus the Lake Pontchartrain gauge. Tide-reference quality
+and estuarine phase response therefore vary by two orders of magnitude,
+a source of target heterogeneity not previously disclosed.
 
 \begin{table}[htbp]
 \centering
-\caption{Vertical-datum audit of the residual target (train period,
-2015--2020; artifact \texttt{p5\_4\_target\_datum\_audit.json}).
-FES2022 is used uncalibrated
-(\texttt{no\_observed\_target\_calibration=true}).}
-\small
-\begin{tabular}{l r r r}
+\caption{Target-semantics audit. Node distance = haversine between the
+FES2022 evaluation node and the in-repository gauge/station coordinate;
+for Southeast Australia the reference is the regional/FES anchor
+($34.50^\circ$S, $150.87^\circ$E), whose gauge identity is not
+independently verified in this repository. Statistics are from
+\texttt{p5\_4\_target\_datum\_audit.json}, whose \texttt{train\_rows} =
+70,137 = 80\% of 87,672: they describe the \textbf{retired 8:1:1
+chronological split}, \emph{not} the frozen 2015--2020 training split,
+and are therefore labelled ``audit train (80\%)''. The producing script
+for that legacy artifact is not committed; its values are preserved
+verbatim and used only for target-semantics description.}
+\footnotesize
+\begin{tabular}{l r r r r r}
 \toprule
-Region & Mean offset (m) & Train $q95$ (m) & Demeaned SD (m) \\
+Region & Node dist. (km) & Mean (m) & Audit $q95$ (m) & SD (m) & Range (m) \\
 \midrule
-New York Bight       & $+0.108$ & 0.474 & 0.215 \\
-Charleston           & $+0.151$ & 0.509 & 0.207 \\
-Southeast Australia  & $+0.967$ & 1.130 & 0.096 \\
-Thames / North Sea   & $+3.105$ & 3.911 & 0.549 \\
-US Gulf Coast        & $+0.200$ & 0.523 & 0.193 \\
+New York Bight       & 0.4   & $+0.108$ & 0.474 & 0.215 & $[-1.25,1.53]$ \\
+Charleston           & 6.2   & $+0.151$ & 0.509 & 0.207 & $[-0.69,1.87]$ \\
+Southeast Australia  & 5.0$^{*}$ & $+0.967$ & 1.130 & 0.096 & $[0.62,1.41]$ \\
+Thames / North Sea   & 56.1  & $+3.105$ & 3.911 & 0.549 & $[-0.02,6.12]$ \\
+US Gulf Coast        & 461.1 & $+0.200$ & 0.523 & 0.193 & $[-0.89,1.26]$ \\
 \bottomrule
+\multicolumn{6}{l}{\footnotesize $^{*}$ to the unverified regional anchor, not to a documented gauge.}\\
 \end{tabular}
 \label{tab:datum-audit}
 \end{table}
 
-Three consequences bound every absolute number in this paper. First, the
-Thames train-$q95$ of 3.911~m is dominated by the datum and reference
-offset, not $8\times$ higher local storm variability: demeaned, the
-Thames residual SD (0.549~m) is $2.5\times$ the US regions'
-($\approx$0.2~m), not $8\times$. Second, within-region contrasts are paired
-differences against the same-region baseline, unaffected by the offset.
-Third, cross-region comparisons of \emph{absolute} error levels mix
-regional variability with datum semantics and are never read as a
-difficulty ranking. The offsets are retained uncorrected: correcting them
-post hoc would change no within-region conclusion while invalidating all
-frozen checkpoints.
+Within-region paired contrasts remove constant offsets but not
+time-varying tide-model error; cross-region absolute error levels mix
+variability, reference quality and datum semantics and are not a
+difficulty ranking. Offsets are retained because correction would
+invalidate the frozen checkpoints. Thames demeaned SD is $2.5$--$2.8\times$
+the US values, not the $\sim8\times$ suggested by raw $q95$. Southeast
+Australia's residual stays positive throughout the audit period
+($0.62$--$1.41$~m) with the smallest SD (0.096~m); its benefit is thus
+measured on the most offset-dominated, lowest-dispersion target, a rival
+examined in Section~\ref{subsec:disc-region}.
 
 \subsection{Leakage-safe splitting}
 \label{subsec:splits}
-Three hard gates are enforced before any window creation or
-normalization: \textbf{event-group disjointness} (the same independent
-storm event may not appear in two partitions), \textbf{chronological
-ordering} (train ends before validation, validation before test), and a
-\textbf{full-support embargo} (the full support $[o-L, o+H)$ of one
-forecast window may not overlap across partitions). All scaler fitting,
-threshold estimation and interpolation fitting use \emph{train rows
-only}; threshold-run events crossing the train boundary
-are removed in full before window creation. All primary results use one
-frozen calendar split: 2015--2020 train / 2021 validation / 2022--2024
-test, chronological with event grouping and a 168\,h full-support embargo
-at both boundaries (window counts and per-region gap checks:
-supplementary Section~S8). The 2022--2024 period partially informed
-earlier exploratory waves (split design, threshold conventions), so the
-test split is reported as a \emph{retrospective} test, never an untouched
-confirmatory holdout (Section~\ref{sec:discussion}).
+Before window creation, three gates apply: event-group disjointness,
+chronological ordering and a full-support embargo on $[o-L,o+H)$ across
+boundaries. Scalers, thresholds and interpolation use train rows only;
+events crossing the train boundary are removed. The frozen split is
+2015--2020 train / 2021 validation / 2022--2024 test with a 168\,h embargo
+(counts and gap checks in Supplementary Section~S8). Because 2022--2024
+informed earlier exploratory design choices, it is a \emph{retrospective}
+test, not a confirmatory holdout.
 
 \subsection{Independent-event census}
 \label{subsec:census}
@@ -123,32 +125,32 @@ An independent event unit is either a POT cluster (per-calendar-year
 $q95$ threshold over that year's own residuals --- a \emph{retrospective
 evaluation definition}, not a train-derived operational threshold ---
 with 168\,h declustering) or a canonical tropical cyclone, counted once.
-A POT cluster and a TC track are the same event only when their time
-intervals strictly overlap (greedy one-to-one matching, frozen before any
-downstream testing as it introduces no tunable free parameter);
-Table~\ref{tab:census} reports the union. The earlier repository record
-reported $634+73=707$; that arithmetic double-counts the 28 TC peaks
-already exceeding $q95$ within their own POT cluster. The grand union is
-\textbf{679}. The two 168-hour rules are distinct: the
+POT and TC records are matched when the TC record date falls inside the
+cluster interval (the manifest carries a date, not a track span; greedy
+one-to-one matching). TC attribution uses best-track proximity within
+500\,km of the regional anchor and is track- rather than
+water-level-validated, so TC-only units need not have produced a local
+extreme residual. The union includes them; 28 TC events already inside
+matched POT clusters are not double-counted, correcting the earlier
+$634+73=707$ to \textbf{679}. The two 168-hour rules are distinct: the
 \emph{declustering gap} defines event cohorts in raw time; the
 \emph{split embargo} constrains window full supports across partitions.
 
-Figure~\ref{fig:regions} maps the five regions with their verified gauge
-anchors and event counts. Not every test-window event is endpoint-eligible:
-the map counts raw detected events (190 in
-2022--2024), while the paired analyses use the 180 window-eligible EP-0
-event units of Table~\ref{tab:census}.
+Figure~\ref{fig:regions} maps the regions and event counts. The map counts
+190 raw 2022--2024 detected events; paired analyses use the 180
+window-eligible EP-0 units of Table~\ref{tab:census}.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/W33_fig2_regions.pdf}
 \caption{Five-region study design. The world map marks each region's
-bounding box and verified gauge anchor (stars, labelled (a)--(e)): New York
-Bight --- The Battery, New York City (NOAA 8518750); US Gulf Coast ---
+bounding box and reference station/anchor (stars, labelled (a)--(e)): New
+York Bight --- The Battery, New York City (NOAA 8518750); US Gulf Coast ---
 New Orleans, Lake Pontchartrain (NOAA 8761724); Charleston, SC (NOAA
-8665530); Southeast Australia --- Sydney region anchor (BOM;
-34.5$^\circ$S, 150.9$^\circ$E); Thames/North Sea --- Southend-on-Sea,
-Thames Estuary (0160192). Regional panels give detected independent
+8665530); Southeast Australia --- regional/FES anchor (34.5$^\circ$S,
+150.9$^\circ$E), \emph{not} an independently documented gauge;
+Thames/North Sea --- Southend-on-Sea, Thames Estuary (0160192). Regional
+panels give detected event-union
 events: New York Bight 178 events over 2015--2024 with 51 in the
 2022--2024 test window; US Gulf Coast 138/44; Charleston 143/41;
 Southeast Australia 101/20; Thames/North Sea 119/34. All regions share
@@ -161,9 +163,15 @@ units per region are listed in Table~\ref{tab:census}.}
 
 \begin{table}[htbp]
 \centering
-\caption{Independent event units, 2015--2024, and the window-eligible
-2022--2024 test units used by the regional analyses. Union is computed by
-one-to-one peak matching, not by addition.}
+\caption{Event-union units, 2015--2024, and the window-eligible
+2022--2024 test units used by the regional analyses. Units are POT clusters
+$\cup$ nearby TC records (including TC-only units), not all independently
+generated storm extremes. Union is computed by one-to-one date-in-interval
+matching, not by addition. Per-year POT $q95$ thresholds over 2015--2024
+range over 0.385--0.518 m (NY Bight), 0.453--0.559 m (Gulf),
+0.432--0.534 m (Charleston), 1.080--1.189 m (SE Australia) and
+3.865--4.007 m (Thames); these thresholds are retrospective evaluation
+definitions, not operational warning levels.}
 \small
 \begin{tabular}{l r r r r r}
 \toprule
@@ -181,13 +189,12 @@ Total                 & 634 & 73 & 28 & \textbf{679} & \textbf{180} \\
 \label{tab:census}
 \end{table}
 
-\paragraph{Storm-group granularity.} Cluster-robust sensitivity checks use
-storm-group cluster blocks (single-linkage union of units whose
-eligible-window origins lie within a grouping gap). At the 48\,h default
-this rule merges no eligible units in the regions where the check is
-applied, and a 168\,h rule merges nothing either; only a 336\,h rule
-produces actual merging, at which granularity cluster-level inference is
-direction-only (Section~\ref{sec:selection-seed}). Raw licensed datasets
-are never committed; only derived artifacts are, plus the six owner-trained
-seed-robustness generator checkpoints required for exact reproduction
-(supplementary Section~S8).
+\paragraph{Implementation notes.} Storm groups merge units whose window
+origins fall within a gap: 48\,h merges none; 168\,h merges none in four
+regions and only two Thames units; substantial merging occurs only at
+336\,h, where inference is direction-only. Thames row absence is 2.95\%
+but 24.7\% of training windows are excluded because long clustered outages
+invalidate whole windows. Gaps $\le1$\,h are interpolated, longer gaps
+remain NaN and the mask is an input. Raw licensed data are not committed;
+derived artifacts and six owner-trained seed checkpoints are
+(Supplementary Section~S8).

@@ -23,6 +23,7 @@
 \citation{bruneau2020estimation}
 \citation{horsburgh2007tidesurge}
 \citation{irazoqui2022towards}
+\citation{horsburgh2007tidesurge}
 \citation{davison1990models,coles2001introduction}
 \citation{ferro2003inference}
 \citation{katz2002statistics}
@@ -43,19 +44,30 @@
 \citation{tong2024improving,albergo2025stochastic}
 \citation{bilos2021neural}
 \citation{arjovsky2017wasserstein,arjovsky2017towards,gulrajani2017wgangp,sajjadi2018assessing,heusel2017gans}
+\citation{cazaux2026does}
+\citation{sundar2024taudiff}
+\citation{dainelli2026synthetic}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.2}\protected@file@percent }
 \newlabel{sec:related}{{2}{3}{Related Work}{section.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Scientific machine learning under rare-event data scarcity}{3}{subsection.2.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Generative time-series augmentation}{3}{subsection.2.2}\protected@file@percent }
-\citation{sajjadi2018assessing,heusel2017gans}
+\citation{esteban2017realvalued,sajjadi2018assessing,heusel2017gans}
+\citation{ravuri2019classification}
+\citation{hansen2023reimagining}
+\citation{wu2026pragmatic}
+\citation{shmelkov2018good}
+\citation{pei2021rtsgan}
+\citation{hou2023madaug}
+\citation{cawley2010overfitting}
 \citation{gneiting2007strictly,roberts2008scale,stephenson2008extreme,friederichs2012forecast}
+\citation{iwamoto2026physics}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Fidelity versus downstream utility}{4}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Event-aware forecasting evaluation}{4}{subsection.2.4}\protected@file@percent }
 \citation{reichstein2019deep}
 \citation{jia2019physics}
 \citation{karniadakis2021physics}
 \citation{willard2022integrating}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Fidelity versus downstream utility}{4}{subsection.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Event-aware forecasting evaluation}{4}{subsection.2.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Physics-informed scientific ML}{4}{subsection.2.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Physics-informed scientific ML}{5}{subsection.2.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {3}Data, Target Semantics and Frozen Protocol}{5}{section.3}\protected@file@percent }
 \newlabel{sec:protocol}{{3}{5}{Data, Target Semantics and Frozen Protocol}{section.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Data source and admission}{5}{subsection.3.1}\protected@file@percent }
@@ -63,109 +75,110 @@
 \newlabel{subsec:target-datum}{{3.2}{5}{Target definition and vertical-datum audit}{subsection.3.2}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Research framework. Observations of the non-tidal residual from five coastal regions (2015--2024) are split into training (2015--2020), validation (2021) and retrospective test (2022--2024); conditional generative models are trained on the training split only. The dotted divider separates two evaluation lanes that are kept independent: the generative-fidelity lane applies stratified statistical gates to generator outputs alone, while the downstream-utility lane appends synthetic windows to the real training set under an exactly matched 25\% budget (uniform duplication, extreme-only oversampling, history-noise perturbation or Flow Matching), trains GRU/TCN forecasters with the 96\,h $\rightarrow $ 72\,h contract on identical budgets, selects augmentation policies on 2021 validation error and reports on the 2022--2024 retrospective test. The paper tests whether the fidelity lane predicts the utility lane.}}{6}{figure.1}\protected@file@percent }
 \newlabel{fig:framework}{{1}{6}{Research framework. Observations of the non-tidal residual from five coastal regions (2015--2024) are split into training (2015--2020), validation (2021) and retrospective test (2022--2024); conditional generative models are trained on the training split only. The dotted divider separates two evaluation lanes that are kept independent: the generative-fidelity lane applies stratified statistical gates to generator outputs alone, while the downstream-utility lane appends synthetic windows to the real training set under an exactly matched 25\% budget (uniform duplication, extreme-only oversampling, history-noise perturbation or Flow Matching), trains GRU/TCN forecasters with the 96\,h $\rightarrow $ 72\,h contract on identical budgets, selects augmentation policies on 2021 validation error and reports on the 2022--2024 retrospective test. The paper tests whether the fidelity lane predicts the utility lane}{figure.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Vertical-datum audit of the residual target (train period, 2015--2020; artifact \texttt  {p5\_4\_target\_datum\_audit.json}). FES2022 is used uncalibrated (\texttt  {no\_observed\_target\_calibration=true}).}}{6}{table.1}\protected@file@percent }
-\newlabel{tab:datum-audit}{{1}{6}{Vertical-datum audit of the residual target (train period, 2015--2020; artifact \texttt {p5\_4\_target\_datum\_audit.json}). FES2022 is used uncalibrated (\texttt {no\_observed\_target\_calibration=true})}{table.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Target-semantics audit. Node distance = haversine between the FES2022 evaluation node and the in-repository gauge/station coordinate; for Southeast Australia the reference is the regional/FES anchor ($34.50^\circ $S, $150.87^\circ $E), whose gauge identity is not independently verified in this repository. Statistics are from \texttt  {p5\_4\_target\_datum\_audit.json}, whose \texttt  {train\_rows} = 70,137 = 80\% of 87,672: they describe the \textbf  {retired 8:1:1 chronological split}, \emph  {not} the frozen 2015--2020 training split, and are therefore labelled ``audit train (80\%)''. The producing script for that legacy artifact is not committed; its values are preserved verbatim and used only for target-semantics description.}}{7}{table.1}\protected@file@percent }
+\newlabel{tab:datum-audit}{{1}{7}{Target-semantics audit. Node distance = haversine between the FES2022 evaluation node and the in-repository gauge/station coordinate; for Southeast Australia the reference is the regional/FES anchor ($34.50^\circ $S, $150.87^\circ $E), whose gauge identity is not independently verified in this repository. Statistics are from \texttt {p5\_4\_target\_datum\_audit.json}, whose \texttt {train\_rows} = 70,137 = 80\% of 87,672: they describe the \textbf {retired 8:1:1 chronological split}, \emph {not} the frozen 2015--2020 training split, and are therefore labelled ``audit train (80\%)''. The producing script for that legacy artifact is not committed; its values are preserved verbatim and used only for target-semantics description}{table.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Leakage-safe splitting}{7}{subsection.3.3}\protected@file@percent }
 \newlabel{subsec:splits}{{3.3}{7}{Leakage-safe splitting}{subsection.3.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Independent-event census}{7}{subsection.3.4}\protected@file@percent }
-\newlabel{subsec:census}{{3.4}{7}{Independent-event census}{subsection.3.4}{}}
-\@writefile{toc}{\contentsline {paragraph}{Storm-group granularity.}{7}{section*.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Five-region study design. The world map marks each region's bounding box and verified gauge anchor (stars, labelled (a)--(e)): New York Bight --- The Battery, New York City (NOAA 8518750); US Gulf Coast --- New Orleans, Lake Pontchartrain (NOAA 8761724); Charleston, SC (NOAA 8665530); Southeast Australia --- Sydney region anchor (BOM; 34.5$^\circ $S, 150.9$^\circ $E); Thames/North Sea --- Southend-on-Sea, Thames Estuary (0160192). Regional panels give detected independent events: New York Bight 178 events over 2015--2024 with 51 in the 2022--2024 test window; US Gulf Coast 138/44; Charleston 143/41; Southeast Australia 101/20; Thames/North Sea 119/34. All regions share the identical 96\,h $\rightarrow $ 72\,h residual-forecast contract, and the bottom strip shows the chronological split: training 2015--2020, validation 2021, retrospective test 2022--2024. Endpoint-eligible event units per region are listed in Table\nobreakspace  {}\ref  {tab:census}.}}{8}{figure.2}\protected@file@percent }
-\newlabel{fig:regions}{{2}{8}{Five-region study design. The world map marks each region's bounding box and verified gauge anchor (stars, labelled (a)--(e)): New York Bight --- The Battery, New York City (NOAA 8518750); US Gulf Coast --- New Orleans, Lake Pontchartrain (NOAA 8761724); Charleston, SC (NOAA 8665530); Southeast Australia --- Sydney region anchor (BOM; 34.5$^\circ $S, 150.9$^\circ $E); Thames/North Sea --- Southend-on-Sea, Thames Estuary (0160192). Regional panels give detected independent events: New York Bight 178 events over 2015--2024 with 51 in the 2022--2024 test window; US Gulf Coast 138/44; Charleston 143/41; Southeast Australia 101/20; Thames/North Sea 119/34. All regions share the identical 96\,h $\rightarrow $ 72\,h residual-forecast contract, and the bottom strip shows the chronological split: training 2015--2020, validation 2021, retrospective test 2022--2024. Endpoint-eligible event units per region are listed in Table~\ref {tab:census}}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Independent-event census}{8}{subsection.3.4}\protected@file@percent }
+\newlabel{subsec:census}{{3.4}{8}{Independent-event census}{subsection.3.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Event-union units, 2015--2024, and the window-eligible 2022--2024 test units used by the regional analyses. Units are POT clusters $\cup $ nearby TC records (including TC-only units), not all independently generated storm extremes. Union is computed by one-to-one date-in-interval matching, not by addition. Per-year POT $q95$ thresholds over 2015--2024 range over 0.385--0.518 m (NY Bight), 0.453--0.559 m (Gulf), 0.432--0.534 m (Charleston), 1.080--1.189 m (SE Australia) and 3.865--4.007 m (Thames); these thresholds are retrospective evaluation definitions, not operational warning levels.}}{8}{table.2}\protected@file@percent }
+\newlabel{tab:census}{{2}{8}{Event-union units, 2015--2024, and the window-eligible 2022--2024 test units used by the regional analyses. Units are POT clusters $\cup $ nearby TC records (including TC-only units), not all independently generated storm extremes. Union is computed by one-to-one date-in-interval matching, not by addition. Per-year POT $q95$ thresholds over 2015--2024 range over 0.385--0.518 m (NY Bight), 0.453--0.559 m (Gulf), 0.432--0.534 m (Charleston), 1.080--1.189 m (SE Australia) and 3.865--4.007 m (Thames); these thresholds are retrospective evaluation definitions, not operational warning levels}{table.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Implementation notes.}{8}{section*.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Five-region study design. The world map marks each region's bounding box and reference station/anchor (stars, labelled (a)--(e)): New York Bight --- The Battery, New York City (NOAA 8518750); US Gulf Coast --- New Orleans, Lake Pontchartrain (NOAA 8761724); Charleston, SC (NOAA 8665530); Southeast Australia --- regional/FES anchor (34.5$^\circ $S, 150.9$^\circ $E), \emph  {not} an independently documented gauge; Thames/North Sea --- Southend-on-Sea, Thames Estuary (0160192). Regional panels give detected event-union events: New York Bight 178 events over 2015--2024 with 51 in the 2022--2024 test window; US Gulf Coast 138/44; Charleston 143/41; Southeast Australia 101/20; Thames/North Sea 119/34. All regions share the identical 96\,h $\rightarrow $ 72\,h residual-forecast contract, and the bottom strip shows the chronological split: training 2015--2020, validation 2021, retrospective test 2022--2024. Endpoint-eligible event units per region are listed in Table\nobreakspace  {}\ref  {tab:census}.}}{9}{figure.2}\protected@file@percent }
+\newlabel{fig:regions}{{2}{9}{Five-region study design. The world map marks each region's bounding box and reference station/anchor (stars, labelled (a)--(e)): New York Bight --- The Battery, New York City (NOAA 8518750); US Gulf Coast --- New Orleans, Lake Pontchartrain (NOAA 8761724); Charleston, SC (NOAA 8665530); Southeast Australia --- regional/FES anchor (34.5$^\circ $S, 150.9$^\circ $E), \emph {not} an independently documented gauge; Thames/North Sea --- Southend-on-Sea, Thames Estuary (0160192). Regional panels give detected event-union events: New York Bight 178 events over 2015--2024 with 51 in the 2022--2024 test window; US Gulf Coast 138/44; Charleston 143/41; Southeast Australia 101/20; Thames/North Sea 119/34. All regions share the identical 96\,h $\rightarrow $ 72\,h residual-forecast contract, and the bottom strip shows the chronological split: training 2015--2020, validation 2021, retrospective test 2022--2024. Endpoint-eligible event units per region are listed in Table~\ref {tab:census}}{figure.2}{}}
 \citation{lipman2023flow}
 \citation{kingma2014autoencoding}
 \citation{rasul2021timegrad}
 \citation{ho2020denoising}
 \citation{gulrajani2017wgangp}
 \citation{yuan2024diffusionts}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Independent event units, 2015--2024, and the window-eligible 2022--2024 test units used by the regional analyses. Union is computed by one-to-one peak matching, not by addition.}}{9}{table.2}\protected@file@percent }
-\newlabel{tab:census}{{2}{9}{Independent event units, 2015--2024, and the window-eligible 2022--2024 test units used by the regional analyses. Union is computed by one-to-one peak matching, not by addition}{table.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Method: Generators, Forecasters and Augmentation Strategies}{9}{section.4}\protected@file@percent }
-\newlabel{sec:method}{{4}{9}{Method: Generators, Forecasters and Augmentation Strategies}{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Generators}{9}{subsection.4.1}\protected@file@percent }
-\newlabel{subsec:generators}{{4.1}{9}{Generators}{subsection.4.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{Fairness contract.}{9}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Method: Generators, Forecasters and Augmentation Strategies}{10}{section.4}\protected@file@percent }
+\newlabel{sec:method}{{4}{10}{Method: Generators, Forecasters and Augmentation Strategies}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Generators}{10}{subsection.4.1}\protected@file@percent }
+\newlabel{subsec:generators}{{4.1}{10}{Generators}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Fairness contract.}{10}{section*.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Forecasters}{10}{subsection.4.2}\protected@file@percent }
 \newlabel{subsec:forecasters}{{4.2}{10}{Forecasters}{subsection.4.2}{}}
-\@writefile{toc}{\contentsline {paragraph}{Stronger simple baselines (honesty bound).}{10}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Stronger baselines.}{10}{section*.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Augmentation strategies under an exactly matched budget}{10}{subsection.4.3}\protected@file@percent }
 \newlabel{subsec:strategies}{{4.3}{10}{Augmentation strategies under an exactly matched budget}{subsection.4.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Endpoints and statistical procedures}{11}{subsection.4.4}\protected@file@percent }
 \newlabel{subsec:endpoints}{{4.4}{11}{Endpoints and statistical procedures}{subsection.4.4}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Regional forecasting effects of augmentation}{11}{section.5}\protected@file@percent }
 \newlabel{sec:regional}{{5}{11}{Regional forecasting effects of augmentation}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Primary contrasts: 12 of 20 survive, splitting exactly 6/6}{11}{subsection.5.1}\protected@file@percent }
-\newlabel{subsec:regional-primary}{{5.1}{11}{Primary contrasts: 12 of 20 survive, splitting exactly 6/6}{subsection.5.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Regional evaluation (RQ1): EP-0 event-span MAE delta vs.\ real-only A0 (\%), seed-averaged over generator seeds $\{42, 99\}$ and downstream seeds, with sign-flip permutation $p$ on seed-averaged per-event-unit paired deltas. Units = independent POT event units in 2022--2024. All generators are fidelity-INCONCLUSIVE at the tail (Section\nobreakspace  {}\ref  {sec:fidelity-b}). Positive $\Delta $ = harm; Bonferroni $\alpha = 0.0025$ over 20 comparisons. A0 columns are absolute EP-0 unit MAE in metres (datum caveat, Table\nobreakspace  {}\ref  {tab:datum-audit}); absolute levels are not cross-region comparable. Artifact: \texttt  {wave30\_expanded\_five\_region.json}.}}{12}{table.3}\protected@file@percent }
-\newlabel{tab:five-region}{{3}{12}{Regional evaluation (RQ1): EP-0 event-span MAE delta vs.\ real-only A0 (\%), seed-averaged over generator seeds $\{42, 99\}$ and downstream seeds, with sign-flip permutation $p$ on seed-averaged per-event-unit paired deltas. Units = independent POT event units in 2022--2024. All generators are fidelity-INCONCLUSIVE at the tail (Section~\ref {sec:fidelity-b}). Positive $\Delta $ = harm; Bonferroni $\alpha = 0.0025$ over 20 comparisons. A0 columns are absolute EP-0 unit MAE in metres (datum caveat, Table~\ref {tab:datum-audit}); absolute levels are not cross-region comparable. Artifact: \texttt {wave30\_expanded\_five\_region.json}}{table.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Architecture and severity dependence}{12}{subsection.5.2}\protected@file@percent }
-\newlabel{subsec:regional-interaction}{{5.2}{12}{Architecture and severity dependence}{subsection.5.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Forest plot of the 20 pre-specified augmentation contrasts (RQ1). (a) Mean change in EP-0 extreme-event unit MAE versus Real-only training, in absolute millimetres with 95\% CIs (negative = augmentation improves), for standard and tail-aware Flow Matching augmentation crossed with GRU (circles) and TCN (squares), seed-averaged; the number of independent event units per contrast is annotated beside each row label; filled markers survive Bonferroni correction ($\alpha = 0.0025$ over 20 contrasts, 168\,h event grouping), open markers do not. The pattern is regional: all four Southeast Australia cells improve, all four Thames/North Sea cells harm, the Gulf Coast TCN pair improves, the Charleston TCN pair harms, New York Bight is null throughout. (b) Storm-group clustered sensitivity for the Flow Matching GRU arm in Charleston and Thames/North Sea: deltas versus Real-only with 168\,h (filled) and 336\,h (open) storm-group cluster-block CIs, per downstream seed; every cell keeps the sign of its regional effect at both cluster granularities.}}{13}{figure.3}\protected@file@percent }
-\newlabel{fig:forest}{{3}{13}{Forest plot of the 20 pre-specified augmentation contrasts (RQ1). (a) Mean change in EP-0 extreme-event unit MAE versus Real-only training, in absolute millimetres with 95\% CIs (negative = augmentation improves), for standard and tail-aware Flow Matching augmentation crossed with GRU (circles) and TCN (squares), seed-averaged; the number of independent event units per contrast is annotated beside each row label; filled markers survive Bonferroni correction ($\alpha = 0.0025$ over 20 contrasts, 168\,h event grouping), open markers do not. The pattern is regional: all four Southeast Australia cells improve, all four Thames/North Sea cells harm, the Gulf Coast TCN pair improves, the Charleston TCN pair harms, New York Bight is null throughout. (b) Storm-group clustered sensitivity for the Flow Matching GRU arm in Charleston and Thames/North Sea: deltas versus Real-only with 168\,h (filled) and 336\,h (open) storm-group cluster-block CIs, per downstream seed; every cell keeps the sign of its regional effect at both cluster granularities}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Regional evaluation (RQ1): EP-0 event-span MAE delta vs.\ real-only A0 (\%), seed-averaged over generator seeds $\{42, 99\}$ and downstream seeds, with sign-flip permutation $p$ on seed-averaged per-event-unit paired deltas. Units = region-specific POT$\,\cup \,$TC union event units (including TC-only units), not globally independent storms, in 2022--2024. All generators are fidelity-INCONCLUSIVE at the tail (Section\nobreakspace  {}\ref  {sec:fidelity-b}). Positive $\Delta $ = harm; Bonferroni $\alpha = 0.0025$ over 20 comparisons. A0 columns are absolute EP-0 unit MAE in metres (datum caveat, Table\nobreakspace  {}\ref  {tab:datum-audit}); absolute levels are not cross-region comparable. Artifact: \texttt  {wave30\_expanded\_five\_region.json}.}}{12}{table.3}\protected@file@percent }
+\newlabel{tab:five-region}{{3}{12}{Regional evaluation (RQ1): EP-0 event-span MAE delta vs.\ real-only A0 (\%), seed-averaged over generator seeds $\{42, 99\}$ and downstream seeds, with sign-flip permutation $p$ on seed-averaged per-event-unit paired deltas. Units = region-specific POT$\,\cup \,$TC union event units (including TC-only units), not globally independent storms, in 2022--2024. All generators are fidelity-INCONCLUSIVE at the tail (Section~\ref {sec:fidelity-b}). Positive $\Delta $ = harm; Bonferroni $\alpha = 0.0025$ over 20 comparisons. A0 columns are absolute EP-0 unit MAE in metres (datum caveat, Table~\ref {tab:datum-audit}); absolute levels are not cross-region comparable. Artifact: \texttt {wave30\_expanded\_five\_region.json}}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Primary contrasts: 12 of 20 survive, splitting exactly 6/6}{12}{subsection.5.1}\protected@file@percent }
+\newlabel{subsec:regional-primary}{{5.1}{12}{Primary contrasts: 12 of 20 survive, splitting exactly 6/6}{subsection.5.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Forest plot of the 20 protocol-frozen augmentation contrasts (RQ1). (a) Mean change in EP-0 extreme-event unit MAE versus Real-only training, in absolute millimetres with unit-bootstrap 95\% CIs (negative = augmentation improves), for standard and tail-aware Flow Matching augmentation crossed with GRU (circles) and TCN (squares), seed-averaged; the number of independent event units per contrast is annotated beside each row label; filled markers survive Bonferroni correction ($\alpha = 0.0025$ over 20 contrasts; event units use the 168\,h POT declustering gap), open markers do not. At 168\,h the storm-group sensitivity merges no units in four regions and only two Thames units, so these intervals are effectively unit-level. The pattern is regional: all four Southeast Australia cells improve, all four Thames/North Sea cells harm, the Gulf Coast TCN pair improves, the Charleston TCN pair harms, New York Bight is null throughout. (b) Storm-group clustered sensitivity for the Flow Matching GRU arm in Charleston and Thames/North Sea (2024 subset): deltas versus Real-only with 168\,h (filled; again no merging) and 336\,h (open) cluster-block CIs, per downstream seed; every cell keeps its sign at both granularities.}}{13}{figure.3}\protected@file@percent }
+\newlabel{fig:forest}{{3}{13}{Forest plot of the 20 protocol-frozen augmentation contrasts (RQ1). (a) Mean change in EP-0 extreme-event unit MAE versus Real-only training, in absolute millimetres with unit-bootstrap 95\% CIs (negative = augmentation improves), for standard and tail-aware Flow Matching augmentation crossed with GRU (circles) and TCN (squares), seed-averaged; the number of independent event units per contrast is annotated beside each row label; filled markers survive Bonferroni correction ($\alpha = 0.0025$ over 20 contrasts; event units use the 168\,h POT declustering gap), open markers do not. At 168\,h the storm-group sensitivity merges no units in four regions and only two Thames units, so these intervals are effectively unit-level. The pattern is regional: all four Southeast Australia cells improve, all four Thames/North Sea cells harm, the Gulf Coast TCN pair improves, the Charleston TCN pair harms, New York Bight is null throughout. (b) Storm-group clustered sensitivity for the Flow Matching GRU arm in Charleston and Thames/North Sea (2024 subset): deltas versus Real-only with 168\,h (filled; again no merging) and 336\,h (open) cluster-block CIs, per downstream seed; every cell keeps its sign at both granularities}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Architecture and severity dependence}{14}{subsection.5.2}\protected@file@percent }
+\newlabel{subsec:regional-interaction}{{5.2}{14}{Architecture and severity dependence}{subsection.5.2}{}}
 \newlabel{subsec:regional-severity}{{5.2}{14}{Architecture and severity dependence}{subsection.5.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Architecture and severity dependence of augmentation effects, with the generator-seed check (RQ2). (a) Paired architecture interaction contrasts: TCN augmentation effect minus GRU augmentation effect on matched event units, in millimetres (positive = TCN harmed more), for the standard (circles) and tail-aware (squares) Flow Matching arms, with 95\% CIs; filled markers survive Bonferroni correction ($\alpha = 0.005$ over 10 contrasts) --- the two Gulf Coast and two Southeast Australia contrasts. (b) Spearman $\rho $ between the per-event augmentation effect and event severity (peak residual) for all four arms and five regions; boxed cells are Holm-significant ($p < 0.05$); positive $\rho $ (red) means harm grows with severity, negative $\rho $ (blue) means harm concentrates in weak events. (c) Generator-seed robustness, evaluated only in Charleston and Thames/North Sea: EP-0 delta versus Real-only for generator seeds GS2/GS3/GS5 (circles) per downstream seed, with unit-bootstrap 95\% CIs (thin lines) and storm-group cluster-block CIs (thick translucent lines); grey squares mark the primary generator seed (GS42) reference deltas. Both regional effects are direction-robust across all four generator seeds (Section\nobreakspace  {}\ref  {sec:selection-seed}).}}{14}{figure.4}\protected@file@percent }
-\newlabel{fig:arch-severity}{{4}{14}{Architecture and severity dependence of augmentation effects, with the generator-seed check (RQ2). (a) Paired architecture interaction contrasts: TCN augmentation effect minus GRU augmentation effect on matched event units, in millimetres (positive = TCN harmed more), for the standard (circles) and tail-aware (squares) Flow Matching arms, with 95\% CIs; filled markers survive Bonferroni correction ($\alpha = 0.005$ over 10 contrasts) --- the two Gulf Coast and two Southeast Australia contrasts. (b) Spearman $\rho $ between the per-event augmentation effect and event severity (peak residual) for all four arms and five regions; boxed cells are Holm-significant ($p < 0.05$); positive $\rho $ (red) means harm grows with severity, negative $\rho $ (blue) means harm concentrates in weak events. (c) Generator-seed robustness, evaluated only in Charleston and Thames/North Sea: EP-0 delta versus Real-only for generator seeds GS2/GS3/GS5 (circles) per downstream seed, with unit-bootstrap 95\% CIs (thin lines) and storm-group cluster-block CIs (thick translucent lines); grey squares mark the primary generator seed (GS42) reference deltas. Both regional effects are direction-robust across all four generator seeds (Section~\ref {sec:selection-seed})}{figure.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Regional heterogeneity is a tested finding}{15}{subsection.5.3}\protected@file@percent }
-\newlabel{subsec:regional-heterogeneity}{{5.3}{15}{Regional heterogeneity is a tested finding}{subsection.5.3}{}}
-\@writefile{toc}{\contentsline {paragraph}{Scope.}{15}{section*.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}Generative fidelity and failure modes}{15}{section.6}\protected@file@percent }
-\newlabel{sec:fidelity}{{6}{15}{Generative fidelity and failure modes}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Frozen checkpoints and numerical reliability}{15}{subsection.6.1}\protected@file@percent }
-\newlabel{sec:fidelity-b}{{6.1}{15}{Frozen checkpoints and numerical reliability}{subsection.6.1}{}}
-\@writefile{toc}{\contentsline {paragraph}{Design.}{15}{section*.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Numerical reliability.}{15}{section*.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Fidelity status.}{16}{section*.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Stratified benchmark result.}{16}{section*.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{What acceptance means here.}{16}{section*.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Does fidelity predict downstream utility?}{16}{section.7}\protected@file@percent }
-\newlabel{sec:matched}{{7}{16}{Does fidelity predict downstream utility?}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Regional heterogeneity is a tested finding}{14}{subsection.5.3}\protected@file@percent }
+\newlabel{subsec:regional-heterogeneity}{{5.3}{14}{Regional heterogeneity is a tested finding}{subsection.5.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Architecture and severity dependence of augmentation effects, with the generator-seed check (RQ2). (a) Paired architecture interaction contrasts: TCN augmentation effect minus GRU augmentation effect on matched event units, in millimetres (positive = TCN harmed more), for the standard (circles) and tail-aware (squares) Flow Matching arms, with 95\% CIs; filled markers survive Bonferroni correction ($\alpha = 0.005$ over 10 contrasts) --- the two Gulf Coast and two Southeast Australia contrasts. (b) Generator-seed robustness, evaluated only in Charleston and Thames/North Sea: EP-0 delta versus Real-only for generator seeds GS2/GS3/GS5 (circles) per downstream seed, with unit-bootstrap 95\% CIs (thin lines) and, at the 48\,h grouping that merges no units and is therefore numerically the same bootstrap (thick translucent lines); grey squares mark the primary generator seed (GS42) reference deltas. Both regional effects are direction-robust across all four generator seeds (Section\nobreakspace  {}\ref  {sec:selection-seed}). The severity heatmap formerly in this panel is now Supplementary Fig.\nobreakspace  {}S10, where its values print at full size.}}{15}{figure.4}\protected@file@percent }
+\newlabel{fig:arch-severity}{{4}{15}{Architecture and severity dependence of augmentation effects, with the generator-seed check (RQ2). (a) Paired architecture interaction contrasts: TCN augmentation effect minus GRU augmentation effect on matched event units, in millimetres (positive = TCN harmed more), for the standard (circles) and tail-aware (squares) Flow Matching arms, with 95\% CIs; filled markers survive Bonferroni correction ($\alpha = 0.005$ over 10 contrasts) --- the two Gulf Coast and two Southeast Australia contrasts. (b) Generator-seed robustness, evaluated only in Charleston and Thames/North Sea: EP-0 delta versus Real-only for generator seeds GS2/GS3/GS5 (circles) per downstream seed, with unit-bootstrap 95\% CIs (thin lines) and, at the 48\,h grouping that merges no units and is therefore numerically the same bootstrap (thick translucent lines); grey squares mark the primary generator seed (GS42) reference deltas. Both regional effects are direction-robust across all four generator seeds (Section~\ref {sec:selection-seed}). The severity heatmap formerly in this panel is now Supplementary Fig.~S10, where its values print at full size}{figure.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Scope.}{16}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Generative fidelity and failure modes}{16}{section.6}\protected@file@percent }
+\newlabel{sec:fidelity}{{6}{16}{Generative fidelity and failure modes}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Frozen checkpoints and numerical reliability}{16}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:fidelity-b}{{6.1}{16}{Frozen checkpoints and numerical reliability}{subsection.6.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Design and numerical reliability.}{16}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Fidelity status.}{16}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Stratified result.}{17}{section*.7}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces The 70 frozen generator checkpoints (five regions $\times $ seven configurations $\times $ two generator seeds), each scored on four sub-cells read left to right: numerical compatibility, background-stratum gate, moderate-tail-stratum gate and extreme-tail-stratum gate. Of the 70 checkpoints, 67 are COMPATIBLE (strict load, finite weights and samples, deterministic repeat) and 3 emit INVALID NaN outputs (Diffusion-TS: New York Bight seed 42, US Gulf Coast seed 42, Southeast Australia seed 99, marked by the red diagonal). Gate colours distinguish ACCEPTED, INCONCLUSIVE (including small-$n$ strata) and REJECTED, with hatching for strata too small to evaluate. No extreme-tail pool of any configuration is ACCEPTED; the moderate-tail stratum is never REJECTED for the two Flow Matching families. Numerical checkpoint acceptance is therefore not fidelity acceptance: the two rightmost sub-cells frequently disagree with the leftmost.}}{17}{figure.5}\protected@file@percent }
 \newlabel{fig:fidelity-matrix}{{5}{17}{The 70 frozen generator checkpoints (five regions $\times $ seven configurations $\times $ two generator seeds), each scored on four sub-cells read left to right: numerical compatibility, background-stratum gate, moderate-tail-stratum gate and extreme-tail-stratum gate. Of the 70 checkpoints, 67 are COMPATIBLE (strict load, finite weights and samples, deterministic repeat) and 3 emit INVALID NaN outputs (Diffusion-TS: New York Bight seed 42, US Gulf Coast seed 42, Southeast Australia seed 99, marked by the red diagonal). Gate colours distinguish ACCEPTED, INCONCLUSIVE (including small-$n$ strata) and REJECTED, with hatching for strata too small to evaluate. No extreme-tail pool of any configuration is ACCEPTED; the moderate-tail stratum is never REJECTED for the two Flow Matching families. Numerical checkpoint acceptance is therefore not fidelity acceptance: the two rightmost sub-cells frequently disagree with the leftmost}{figure.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{What acceptance means.}{18}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Three lineages and pseudo-replication.}{18}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Does fidelity predict downstream utility?}{18}{section.7}\protected@file@percent }
+\newlabel{sec:matched}{{7}{18}{Does fidelity predict downstream utility?}{section.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.1}The matched fidelity--utility matrix}{18}{subsection.7.1}\protected@file@percent }
 \newlabel{sec:fidelity-utility}{{7.1}{18}{The matched fidelity--utility matrix}{subsection.7.1}{}}
 \@writefile{toc}{\contentsline {paragraph}{Matched chain.}{18}{section*.10}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Result.}{18}{section*.11}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Interpretation.}{18}{section*.12}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Design: five strategies under an exact 25\% budget}{18}{subsection.7.2}\protected@file@percent }
-\newlabel{subsec:matched-design}{{7.2}{18}{Design: five strategies under an exact 25\% budget}{subsection.7.2}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Fidelity versus downstream utility, matched on the generator chain (RQ3). (a) Verdicts of all 60 fidelity-metric $\times $ utility-endpoint rank associations (five metrics in three strata, crossed with four endpoint deltas; Spearman $\rho $ across the five regions' 120 matched pair-level values): 27 are sign-inconsistent across regions, 27 are inconclusive at the available sample size, and the 6 sign-consistent cases are weak ($|\rho | \le 0.18$) and directionally mixed. (b) The 120 matched generator/downstream pairs: the observed extreme-stratum scale ratio is plotted on a common numeric axis against the paired change in EP-0 event-span unit MAE, with pair-level 95\% CIs. The vertical dashed line marks a scale ratio of one; region is encoded by colour and forecaster architecture by marker shape. GRU pairs are circles, TCN pairs squares, and $n = 24$ per region. Within-region associations are weak and unstable; across regions they vary in direction --- no evaluated fidelity metric establishes downstream utility.}}{19}{figure.6}\protected@file@percent }
 \newlabel{fig:fid-utility}{{6}{19}{Fidelity versus downstream utility, matched on the generator chain (RQ3). (a) Verdicts of all 60 fidelity-metric $\times $ utility-endpoint rank associations (five metrics in three strata, crossed with four endpoint deltas; Spearman $\rho $ across the five regions' 120 matched pair-level values): 27 are sign-inconsistent across regions, 27 are inconclusive at the available sample size, and the 6 sign-consistent cases are weak ($|\rho | \le 0.18$) and directionally mixed. (b) The 120 matched generator/downstream pairs: the observed extreme-stratum scale ratio is plotted on a common numeric axis against the paired change in EP-0 event-span unit MAE, with pair-level 95\% CIs. The vertical dashed line marks a scale ratio of one; region is encoded by colour and forecaster architecture by marker shape. GRU pairs are circles, TCN pairs squares, and $n = 24$ per region. Within-region associations are weak and unstable; across regions they vary in direction --- no evaluated fidelity metric establishes downstream utility}{figure.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Interpretation.}{20}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Design: five strategies under an exact 25\% budget}{20}{subsection.7.2}\protected@file@percent }
+\newlabel{subsec:matched-design}{{7.2}{20}{Design: five strategies under an exact 25\% budget}{subsection.7.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.3}What the budget-matched comparison shows}{20}{subsection.7.3}\protected@file@percent }
 \newlabel{subsec:matched-results}{{7.3}{20}{What the budget-matched comparison shows}{subsection.7.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Matched-budget comparison: 50 cells, EP-0 event-span unit MAE (m) on the 2024 retrospective test year, per region, downstream seed and strategy. Bold marks the per-cell best; the \emph  {selected} column shows the strategy chosen by 2021 validation error alone (Section\nobreakspace  {}\ref  {sec:selection}). FM = S3fm25.}}{20}{table.4}\protected@file@percent }
-\newlabel{tab:matched-controls}{{4}{20}{Matched-budget comparison: 50 cells, EP-0 event-span unit MAE (m) on the 2024 retrospective test year, per region, downstream seed and strategy. Bold marks the per-cell best; the \emph {selected} column shows the strategy chosen by 2021 validation error alone (Section~\ref {sec:selection}). FM = S3fm25}{table.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Stronger simple baselines bound the gains}{20}{subsection.7.4}\protected@file@percent }
 \newlabel{subsec:stronger-baselines}{{7.4}{20}{Stronger simple baselines bound the gains}{subsection.7.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Matched-budget comparison: 50 cells, EP-0 event-span unit MAE (m) on the 2024 retrospective test year, per region, downstream seed and strategy. Bold marks the per-cell best; the \emph  {selected} column shows the strategy chosen by 2021 validation error alone (Section\nobreakspace  {}\ref  {sec:selection}). FM = S3fm25.}}{21}{table.4}\protected@file@percent }
+\newlabel{tab:matched-controls}{{4}{21}{Matched-budget comparison: 50 cells, EP-0 event-span unit MAE (m) on the 2024 retrospective test year, per region, downstream seed and strategy. Bold marks the per-cell best; the \emph {selected} column shows the strategy chosen by 2021 validation error alone (Section~\ref {sec:selection}). FM = S3fm25}{table.4}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Stronger-baseline audit: EP-0 event-span unit MAE (m) on the 2024 retrospective test year, identical protocol and units as the matched-budget comparison (Charleston 13 units; Thames 8 units). The final columns give the paired ridge-versus-GRU-A0 delta (positive = ridge better) with unit-bootstrap 95\% CI and leave-one-event-out range.}}{21}{table.5}\protected@file@percent }
 \newlabel{tab:stronger-baselines}{{5}{21}{Stronger-baseline audit: EP-0 event-span unit MAE (m) on the 2024 retrospective test year, identical protocol and units as the matched-budget comparison (Charleston 13 units; Thames 8 units). The final columns give the paired ridge-versus-GRU-A0 delta (positive = ridge better) with unit-bootstrap 95\% CI and leave-one-event-out range}{table.5}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {8}Validation-based selection and seed robustness}{21}{section.8}\protected@file@percent }
 \newlabel{sec:selection}{{8}{21}{Validation-based selection and seed robustness}{section.8}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Selecting augmentation by validation error alone}{21}{subsection.8.1}\protected@file@percent }
 \newlabel{subsec:selection-rule}{{8.1}{21}{Selecting augmentation by validation error alone}{subsection.8.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Result: near-oracle in 9 of 10 cells, one instructive failure}{22}{subsection.8.2}\protected@file@percent }
-\newlabel{subsec:selection-result}{{8.2}{22}{Result: near-oracle in 9 of 10 cells, one instructive failure}{subsection.8.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Validation-based selection over the 50 matched cells (RQ4). Rows are the ten region--seed cells; columns are the five strategies. (a) 2021 validation all-window MAE (m) --- the selection criterion --- with the validation-selected policy boxed in each row. (b) Retrospective test EP-0 event-span unit MAE (mm) with the validation-selected policy boxed (solid) and the test-oracle policy marked (teal dashed); agreement of the two boxes in a row means zero regret. (c) Oracle regret of the validation-selected policy in millimetres against the 2.4\,mm reference line: nine cells fall at or below the line, and the one failure --- US Gulf Coast downstream seed 42, where validation selected S3fm25 while real-only S0 was best on test --- is highlighted. Regret values are descriptive diagnostics on 6--15 event units per cell.}}{22}{figure.7}\protected@file@percent }
-\newlabel{fig:selection}{{7}{22}{Validation-based selection over the 50 matched cells (RQ4). Rows are the ten region--seed cells; columns are the five strategies. (a) 2021 validation all-window MAE (m) --- the selection criterion --- with the validation-selected policy boxed in each row. (b) Retrospective test EP-0 event-span unit MAE (mm) with the validation-selected policy boxed (solid) and the test-oracle policy marked (teal dashed); agreement of the two boxes in a row means zero regret. (c) Oracle regret of the validation-selected policy in millimetres against the 2.4\,mm reference line: nine cells fall at or below the line, and the one failure --- US Gulf Coast downstream seed 42, where validation selected S3fm25 while real-only S0 was best on test --- is highlighted. Regret values are descriptive diagnostics on 6--15 event units per cell}{figure.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Result: low mean regret, one large failure, mixed null evidence}{22}{subsection.8.2}\protected@file@percent }
+\newlabel{subsec:selection-result}{{8.2}{22}{Result: low mean regret, one large failure, mixed null evidence}{subsection.8.2}{}}
 \@writefile{toc}{\contentsline {paragraph}{The tenth cell.}{22}{section*.13}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Corrected seed robustness}{23}{subsection.8.3}\protected@file@percent }
-\newlabel{sec:selection-seed}{{8.3}{23}{Corrected seed robustness}{subsection.8.3}{}}
-\@writefile{toc}{\contentsline {paragraph}{What was wrong before.}{23}{section*.14}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Corrected design.}{23}{section*.15}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Result 1: direction robustness.}{23}{section*.16}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Result 2: variance decomposition.}{24}{section*.17}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Scope.}{24}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Corrected seed robustness}{22}{subsection.8.3}\protected@file@percent }
+\newlabel{sec:selection-seed}{{8.3}{22}{Corrected seed robustness}{subsection.8.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{What was wrong before.}{22}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Corrected design.}{22}{section*.15}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Validation-based selection over the 50 matched cells (RQ4). Columns are the ten region--downstream-seed cells; rows are the five strategies. (a) 2021 validation all-window MAE (m) --- the selection criterion --- with the selected policy boxed. (b) Retrospective test EP-0 event-span unit MAE (mm) with the selected policy boxed (solid) and the test-oracle policy marked (teal dashed); agreement in a column means zero regret. (c) Oracle regret of the selected policy in millimetres against the 2.5\,mm reference line; diamonds mark the per-cell expected regret of uniform random selection. Nine cells are at or below 2.5\,mm (eight at or below 2.4\,mm); the single failure --- US Gulf Coast ds42, where validation selected S3fm25 while real-only S0 was best on test --- is highlighted. Regret values are descriptive diagnostics on 6--15 event units per cell; the oracle is non-deployable and in-sample optimistic.}}{23}{figure.7}\protected@file@percent }
+\newlabel{fig:selection}{{7}{23}{Validation-based selection over the 50 matched cells (RQ4). Columns are the ten region--downstream-seed cells; rows are the five strategies. (a) 2021 validation all-window MAE (m) --- the selection criterion --- with the selected policy boxed. (b) Retrospective test EP-0 event-span unit MAE (mm) with the selected policy boxed (solid) and the test-oracle policy marked (teal dashed); agreement in a column means zero regret. (c) Oracle regret of the selected policy in millimetres against the 2.5\,mm reference line; diamonds mark the per-cell expected regret of uniform random selection. Nine cells are at or below 2.5\,mm (eight at or below 2.4\,mm); the single failure --- US Gulf Coast ds42, where validation selected S3fm25 while real-only S0 was best on test --- is highlighted. Regret values are descriptive diagnostics on 6--15 event units per cell; the oracle is non-deployable and in-sample optimistic}{figure.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Results.}{24}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Scope.}{24}{section*.17}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {9}Discussion}{24}{section.9}\protected@file@percent }
 \newlabel{sec:discussion}{{9}{24}{Discussion}{section.9}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {9.1}Augmentation effects are conditional, not universal}{24}{subsection.9.1}\protected@file@percent }
 \newlabel{subsec:disc-region}{{9.1}{24}{Augmentation effects are conditional, not universal}{subsection.9.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {9.2}Fidelity metrics do not substitute for task evaluation}{25}{subsection.9.2}\protected@file@percent }
 \newlabel{subsec:disc-fidelity-utility}{{9.2}{25}{Fidelity metrics do not substitute for task evaluation}{subsection.9.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.3}Validation-based selection is useful but fallible}{25}{subsection.9.3}\protected@file@percent }
-\newlabel{subsec:disc-selection}{{9.3}{25}{Validation-based selection is useful but fallible}{subsection.9.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.4}Implications for scientific machine learning}{26}{subsection.9.4}\protected@file@percent }
-\newlabel{subsec:implications}{{9.4}{26}{Implications for scientific machine learning}{subsection.9.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.5}Limitations and open questions}{26}{subsection.9.5}\protected@file@percent }
-\newlabel{subsec:limitations}{{9.5}{26}{Limitations and open questions}{subsection.9.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.3}Dose-dependent amplification: an exploratory, complete report}{25}{subsection.9.3}\protected@file@percent }
+\newlabel{subsec:disc-dose}{{9.3}{25}{Dose-dependent amplification: an exploratory, complete report}{subsection.9.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.4}Validation-based selection is useful but fallible}{26}{subsection.9.4}\protected@file@percent }
+\newlabel{subsec:disc-selection}{{9.4}{26}{Validation-based selection is useful but fallible}{subsection.9.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.5}Implications for scientific machine learning}{26}{subsection.9.5}\protected@file@percent }
+\newlabel{subsec:implications}{{9.5}{26}{Implications for scientific machine learning}{subsection.9.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {9.6}Limitations and open questions}{27}{subsection.9.6}\protected@file@percent }
+\newlabel{subsec:limitations}{{9.6}{27}{Limitations and open questions}{subsection.9.6}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {10}Conclusion}{27}{section.10}\protected@file@percent }
 \newlabel{sec:conclusion}{{10}{27}{Conclusion}{section.10}{}}
 \bibstyle{plainnat}
@@ -177,37 +190,48 @@
 \bibcite{bergmeir2016bagging}{{5}{2016}{{Bergmeir et~al.}}{{Bergmeir, Hyndman, and Ben{\'i}tez}}}
 \bibcite{bilos2021neural}{{6}{2021}{{Bilo{\v s} et~al.}}{{Bilo{\v s}, Sommer, Rangapuram, Januschowski, and G{\"u}nnemann}}}
 \bibcite{bruneau2020estimation}{{7}{2020}{{Bruneau et~al.}}{{Bruneau, Polton, Williams, and Holt}}}
-\bibcite{coles2001introduction}{{8}{2001}{{Coles}}{{}}}
-\bibcite{davison1990models}{{9}{1990}{{Davison and Smith}}{{}}}
-\bibcite{esteban2017realvalued}{{10}{2017}{{Esteban et~al.}}{{Esteban, Hyland, and R{\"a}tsch}}}
-\bibcite{ferro2003inference}{{11}{2003}{{Ferro and Segers}}{{}}}
-\bibcite{fortuin2020gpvae}{{12}{2020}{{Fortuin et~al.}}{{Fortuin, Baranchuk, Raetsch, and Mandt}}}
-\bibcite{friederichs2012forecast}{{13}{2012}{{Friederichs and Thorarinsdottir}}{{}}}
-\bibcite{gneiting2007strictly}{{14}{2007}{{Gneiting and Raftery}}{{}}}
-\bibcite{gulrajani2017wgangp}{{15}{2017}{{Gulrajani et~al.}}{{Gulrajani, Ahmed, Arjovsky, Dumoulin, and Courville}}}
-\bibcite{heusel2017gans}{{16}{2017}{{Heusel et~al.}}{{Heusel, Ramsauer, Unterthiner, Nessler, and Hochreiter}}}
-\bibcite{ho2020denoising}{{17}{2020}{{Ho et~al.}}{{Ho, Jain, and Abbeel}}}
-\bibcite{horsburgh2007tidesurge}{{18}{2007}{{Horsburgh and Wilson}}{{}}}
-\bibcite{irazoqui2022towards}{{19}{2023}{{Irazoqui~Apecechea et~al.}}{{Irazoqui~Apecechea, Melet, and Armaroli}}}
-\bibcite{iwana2021empirical}{{20}{2021}{{Iwana and Uchida}}{{}}}
-\bibcite{jia2019physics}{{21}{2019}{{Jia et~al.}}{{Jia, Willard, Karpatne, Read, Zwart, Steinbach, and Kumar}}}
-\bibcite{karniadakis2021physics}{{22}{2021}{{Karniadakis et~al.}}{{Karniadakis, Kevrekidis, Lu, Perdikaris, Wang, and Yang}}}
-\bibcite{katz2002statistics}{{23}{2002}{{Katz et~al.}}{{Katz, Parlange, and Naveau}}}
-\bibcite{kingma2014autoencoding}{{24}{2014}{{Kingma and Welling}}{{}}}
-\bibcite{lipman2023flow}{{25}{2023}{{Lipman et~al.}}{{Lipman, Chen, Ben-Hamu, Nickel, and Le}}}
-\bibcite{alcaraz2023diffusion}{{26}{2023}{{L{\'o}pez~Alcaraz and Strodthoff}}{{}}}
-\bibcite{rasul2021timegrad}{{27}{2021}{{Rasul et~al.}}{{Rasul, Seward, Schuster, and Vollgraf}}}
-\bibcite{reichstein2019deep}{{28}{2019}{{Reichstein et~al.}}{{Reichstein, Camps-Valls, Stevens, Jung, Denzler, Carvalhais, and Prabhat}}}
-\bibcite{roberts2008scale}{{29}{2008}{{Roberts and Lean}}{{}}}
-\bibcite{sajjadi2018assessing}{{30}{2018}{{Sajjadi et~al.}}{{Sajjadi, Bachem, Lucic, Bousquet, and Gelly}}}
-\bibcite{stephenson2008extreme}{{31}{2008}{{Stephenson et~al.}}{{Stephenson, Casati, Ferro, and Wilson}}}
-\bibcite{tashiro2021csdi}{{32}{2021}{{Tashiro et~al.}}{{Tashiro, Song, Song, and Ermon}}}
-\bibcite{tiggeloven2021exploring}{{33}{2021}{{Tiggeloven et~al.}}{{Tiggeloven, Couasnon, van Straaten, Muis, and Ward}}}
-\bibcite{tong2024improving}{{34}{2024}{{Tong et~al.}}{{Tong, Fatras, Malkin, Huguet, Zhang, Rector-Brooks, Wolf, and Bengio}}}
-\bibcite{um2017data}{{35}{2017}{{Um et~al.}}{{Um, Pfister, Pichler, Endo, Lang, Hirche, Fietzek, and Kuli{\'c}}}}
-\bibcite{wen2021time}{{36}{2021}{{Wen et~al.}}{{Wen, Sun, Yang, Song, Gao, Wang, and Xu}}}
-\bibcite{willard2022integrating}{{37}{2022}{{Willard et~al.}}{{Willard, Jia, Xu, Steinbach, and Kumar}}}
-\bibcite{xu2020cotgan}{{38}{2020}{{Xu et~al.}}{{Xu, Wenliang, Munn, and Acciaio}}}
-\bibcite{yoon2019timegan}{{39}{2019}{{Yoon et~al.}}{{Yoon, Jarrett, and van~der Schaar}}}
-\bibcite{yuan2024diffusionts}{{40}{2024}{{Yuan and Qiao}}{{}}}
-\gdef \@abspage@last{32}
+\bibcite{cawley2010overfitting}{{8}{2010}{{Cawley and Talbot}}{{}}}
+\bibcite{cazaux2026does}{{9}{2026}{{Cazaux et~al.}}{{Cazaux, {\'A}sgeirsson, and Stef{\'a}nsson}}}
+\bibcite{coles2001introduction}{{10}{2001}{{Coles}}{{}}}
+\bibcite{dainelli2026synthetic}{{11}{2026}{{Dainelli et~al.}}{{Dainelli, Taormina, Ascenso, Scoccimarro, Giuliani, and Castelletti}}}
+\bibcite{davison1990models}{{12}{1990}{{Davison and Smith}}{{}}}
+\bibcite{esteban2017realvalued}{{13}{2017}{{Esteban et~al.}}{{Esteban, Hyland, and R{\"a}tsch}}}
+\bibcite{ferro2003inference}{{14}{2003}{{Ferro and Segers}}{{}}}
+\bibcite{fortuin2020gpvae}{{15}{2020}{{Fortuin et~al.}}{{Fortuin, Baranchuk, Raetsch, and Mandt}}}
+\bibcite{friederichs2012forecast}{{16}{2012}{{Friederichs and Thorarinsdottir}}{{}}}
+\bibcite{gneiting2007strictly}{{17}{2007}{{Gneiting and Raftery}}{{}}}
+\bibcite{gulrajani2017wgangp}{{18}{2017}{{Gulrajani et~al.}}{{Gulrajani, Ahmed, Arjovsky, Dumoulin, and Courville}}}
+\bibcite{hansen2023reimagining}{{19}{2023}{{Hansen et~al.}}{{Hansen, Seedat, van~der Schaar, and Petrovic}}}
+\bibcite{heusel2017gans}{{20}{2017}{{Heusel et~al.}}{{Heusel, Ramsauer, Unterthiner, Nessler, and Hochreiter}}}
+\bibcite{ho2020denoising}{{21}{2020}{{Ho et~al.}}{{Ho, Jain, and Abbeel}}}
+\bibcite{horsburgh2007tidesurge}{{22}{2007}{{Horsburgh and Wilson}}{{}}}
+\bibcite{hou2023madaug}{{23}{2023}{{Hou et~al.}}{{Hou, Zhang, and Zhou}}}
+\bibcite{irazoqui2022towards}{{24}{2023}{{Irazoqui~Apecechea et~al.}}{{Irazoqui~Apecechea, Melet, and Armaroli}}}
+\bibcite{iwamoto2026physics}{{25}{2026}{{Iwamoto and Takagawa}}{{}}}
+\bibcite{iwana2021empirical}{{26}{2021}{{Iwana and Uchida}}{{}}}
+\bibcite{jia2019physics}{{27}{2019}{{Jia et~al.}}{{Jia, Willard, Karpatne, Read, Zwart, Steinbach, and Kumar}}}
+\bibcite{karniadakis2021physics}{{28}{2021}{{Karniadakis et~al.}}{{Karniadakis, Kevrekidis, Lu, Perdikaris, Wang, and Yang}}}
+\bibcite{katz2002statistics}{{29}{2002}{{Katz et~al.}}{{Katz, Parlange, and Naveau}}}
+\bibcite{kingma2014autoencoding}{{30}{2014}{{Kingma and Welling}}{{}}}
+\bibcite{lipman2023flow}{{31}{2023}{{Lipman et~al.}}{{Lipman, Chen, Ben-Hamu, Nickel, and Le}}}
+\bibcite{alcaraz2023diffusion}{{32}{2023}{{L{\'o}pez~Alcaraz and Strodthoff}}{{}}}
+\bibcite{pei2021rtsgan}{{33}{2021}{{Pei et~al.}}{{Pei, Ren, Yang, Liu, Qin, and Li}}}
+\bibcite{rasul2021timegrad}{{34}{2021}{{Rasul et~al.}}{{Rasul, Seward, Schuster, and Vollgraf}}}
+\bibcite{ravuri2019classification}{{35}{2019}{{Ravuri and Vinyals}}{{}}}
+\bibcite{reichstein2019deep}{{36}{2019}{{Reichstein et~al.}}{{Reichstein, Camps-Valls, Stevens, Jung, Denzler, Carvalhais, and Prabhat}}}
+\bibcite{roberts2008scale}{{37}{2008}{{Roberts and Lean}}{{}}}
+\bibcite{sajjadi2018assessing}{{38}{2018}{{Sajjadi et~al.}}{{Sajjadi, Bachem, Lucic, Bousquet, and Gelly}}}
+\bibcite{shmelkov2018good}{{39}{2018}{{Shmelkov et~al.}}{{Shmelkov, Schmid, and Alahari}}}
+\bibcite{stephenson2008extreme}{{40}{2008}{{Stephenson et~al.}}{{Stephenson, Casati, Ferro, and Wilson}}}
+\bibcite{sundar2024taudiff}{{41}{2024}{{Sundar et~al.}}{{Sundar, Hu, Parashar, Blanchard, and Dodov}}}
+\bibcite{tashiro2021csdi}{{42}{2021}{{Tashiro et~al.}}{{Tashiro, Song, Song, and Ermon}}}
+\bibcite{tiggeloven2021exploring}{{43}{2021}{{Tiggeloven et~al.}}{{Tiggeloven, Couasnon, van Straaten, Muis, and Ward}}}
+\bibcite{tong2024improving}{{44}{2024}{{Tong et~al.}}{{Tong, Fatras, Malkin, Huguet, Zhang, Rector-Brooks, Wolf, and Bengio}}}
+\bibcite{um2017data}{{45}{2017}{{Um et~al.}}{{Um, Pfister, Pichler, Endo, Lang, Hirche, Fietzek, and Kuli{\'c}}}}
+\bibcite{wen2021time}{{46}{2021}{{Wen et~al.}}{{Wen, Sun, Yang, Song, Gao, Wang, and Xu}}}
+\bibcite{willard2022integrating}{{47}{2022}{{Willard et~al.}}{{Willard, Jia, Xu, Steinbach, and Kumar}}}
+\bibcite{wu2026pragmatic}{{48}{2026}{{Wu et~al.}}{{Wu, Liu, Yilmaz, Konermann, Walter, and Stegmaier}}}
+\bibcite{xu2020cotgan}{{49}{2020}{{Xu et~al.}}{{Xu, Wenliang, Munn, and Acciaio}}}
+\bibcite{yoon2019timegan}{{50}{2019}{{Yoon et~al.}}{{Yoon, Jarrett, and van~der Schaar}}}
+\bibcite{yuan2024diffusionts}{{51}{2024}{{Yuan and Qiao}}{{}}}
+\gdef \@abspage@last{33}

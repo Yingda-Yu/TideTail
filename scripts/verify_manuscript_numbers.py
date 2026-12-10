@@ -144,6 +144,34 @@ def fidelity_gate() -> None:
                             ev_bad.append((reg, fam, seed, ev, stratum))
     check("FM-gate", "event-level/background-moderate never ACCEPTED",
           not ev_bad)
+    # Wave 3.5 (EIC M3): E2 has TWO distinct layers that must not be
+    # conflated: the frozen historical gate status and the declared
+    # small-n inference label. All 20 cells have n_events 2-3 (<10), so
+    # inference is INCONCLUSIVE_SMALL_N throughout, while the historical
+    # gate still records 4 REJECTED / 6 INCONCLUSIVE per FM family.
+    for fam in ("flow_matching", "tail_aware_fm"):
+        e2_status, e2_inf, e2_nevents = [], [], []
+        for reg in REGIONS5:
+            for seed in ("42", "99"):
+                e = d["regions"][reg]["families"][fam]["per_gen_seed"][
+                    seed]["E2_event_level"]["all_extreme"]
+                e2_status.append(e["status"])
+                e2_inf.append(e.get("inference"))
+                e2_nevents.append(e["n_events"])
+        check("FM-gate", f"{fam}: E2 historical gate 4 REJECTED / 6 INCONCL",
+              e2_status.count("REJECTED") == 4
+              and e2_status.count("INCONCLUSIVE") == 6)
+        check("FM-gate", f"{fam}: E2 inference 10/10 INCONCLUSIVE_SMALL_N",
+              e2_inf == ["INCONCLUSIVE_SMALL_N"] * 10)
+        check("FM-gate", f"{fam}: E2 n_events in [2,3] (<10 for every cell)",
+              min(e2_nevents) == 2 and max(e2_nevents) == 3)
+        rejected = sorted(
+            reg for reg in REGIONS5 for seed in ("42", "99")
+            if d["regions"][reg]["families"][fam]["per_gen_seed"][seed][
+                "E2_event_level"]["all_extreme"]["status"] == "REJECTED")
+        check("FM-gate", f"{fam}: E2 rejected cells are NY x2 + SEA x2",
+              rejected == ["ny_bight", "ny_bight", "southeast_australia",
+                           "southeast_australia"])
 
 
 def fidelity_utility() -> None:
@@ -159,6 +187,30 @@ def fidelity_utility() -> None:
     check("C", "120 matched pairs (24 per region)",
           sum(len(d["regions"][r]["pairs"]) for r in REGIONS5) == 120
           and all(len(d["regions"][r]["pairs"]) == 24 for r in REGIONS5))
+    # Wave 3.5 dose-response: all 120 pairs at ratios 0.1/0.25/0.5; the
+    # manuscript reports the complete region x architecture series.
+    ratios = sorted({float(p["augmentation_ratio"])
+                     for r in REGIONS5 for p in d["regions"][r]["pairs"]})
+    check("C", "dose dimension has exactly ratios 0.1/0.25/0.5",
+          ratios == [0.1, 0.25, 0.5])
+    for reg in REGIONS5:
+        for ratio in ("0.1", "0.25", "0.5"):
+            n = sum(1 for p in d["regions"][reg]["pairs"]
+                    if p["augmentation_ratio"] == ratio)
+            check("C", f"{reg} ratio {ratio}: 8 pairs (2 arch x 2 g x 2 d)",
+                  n == 8)
+    # fidelity is constant within region x generator seed -> 2 distinct
+    # fidelity vectors per 24 pairs (pseudo-replication disclosure)
+    for reg in REGIONS5:
+        n_vec = set()
+        for p in d["regions"][reg]["pairs"]:
+            fx = p["fidelity_test"]["all_extreme"]
+            n_vec.add((p["generator_seed"],
+                       tuple(sorted((k, round(float(v), 10))
+                                    for k, v in fx.items()
+                                    if isinstance(v, (int, float))))))
+        check("C", f"{reg}: exactly 2 distinct fidelity vectors / 24 pairs",
+              len(n_vec) == 2)
 
 
 # ---------------------------------------------------------------- Study D
@@ -376,6 +428,149 @@ def census() -> None:
     check("Census", "2024 union 60", total24 == 60)
 
 
+# ------------------------------------------------- Wave 3.5 re-analyses
+def wave35_reanalysis() -> None:
+    """Pins the retrospective dose/selection/cluster corrections.
+
+    These checks recompute from the frozen artifacts; they do not read the
+    derived report JSON, so a stale report cannot silently agree with the
+    verifier.
+    """
+    import numpy as np
+    from scipy import stats
+
+    # --- selection references (p2)
+    p2 = load("p2_utility_selection.json")
+    regrets, rand_exp, s0r, fmr = [], [], [], []
+    n_le24 = n_le25 = 0
+    nonfail = []
+    gulf_s0 = []
+    for reg in REGIONS5:
+        for ds in ("42", "99"):
+            rv = p2["regions_out"][reg]
+            sd = rv["strategies"][ds]
+            ep = {s: sd[s]["test"]["EP-0_event_span_unit_mae"][
+                "unit_mae_m"] for s in SS}
+            best = min(ep.values())
+            sel = rv["selection"][ds]["selected_strategy"]
+            r = (ep[sel] - best) * 1000
+            regrets.append(r)
+            rr = {s: (ep[s] - best) * 1000 for s in SS}
+            rand_exp.append(np.mean(list(rr.values())))
+            s0r.append(rr["S0"])
+            fmr.append(rr["S3fm25"])
+            n_le24 += r <= 2.4
+            n_le25 += r <= 2.5
+            if r <= 2.5:
+                nonfail.append(r)
+            if reg == "us_gulf_coast":
+                gulf_s0.append(ep["S0"] * 1000)
+    check("W35", "selection mean regret 2.07 mm (10 cells)",
+          abs(np.mean(regrets) - 2.0735655) < 1e-3)
+    check("W35", "random expected regret 9.10 mm; always-S0 9.61; "
+                 "always-FM 3.63",
+          abs(np.mean(rand_exp) - 9.1015326) < 1e-3
+          and abs(np.mean(s0r) - 9.6074376) < 1e-3
+          and abs(np.mean(fmr) - 3.6287743) < 1e-3)
+    check("W35", "8/10 regrets <=2.4 mm; 9/10 <=2.5 mm; max non-failure "
+                 "2.4254 mm",
+          n_le24 == 8 and n_le25 == 9
+          and abs(max(nonfail) - 2.4254307) < 1e-3)
+    check("W35", "Gulf S0 downstream-seed spread 33.18 mm",
+          abs(abs(gulf_s0[0] - gulf_s0[1]) - 33.1753) < 0.01)
+
+    # --- dose-response patterns, all 10 region x arch series
+    mx = load("p1_fidelity_utility_matrix.json")
+    classes = {}
+    for reg in REGIONS5:
+        for arch in ("gru", "tcn"):
+            means = []
+            for ratio in ("0.1", "0.25", "0.5"):
+                vals = [p["utility_test"]["EP-0"]["relative_pct"]
+                        for p in mx["regions"][reg]["pairs"]
+                        if p["downstream_arch"] == arch
+                        and p["augmentation_ratio"] == ratio]
+                assert len(vals) == 4
+                means.append(float(np.mean(vals)))
+            d1, d2 = means[1] - means[0], means[2] - means[1]
+            cls = ("INCREASING_HARM" if d1 > 0 and d2 > 0 else
+                   "DECREASING_DELTA" if d1 < 0 and d2 < 0 else
+                   "NON_MONOTONE")
+            classes[(reg, arch)] = (cls, means)
+    n_mono = sum(v[0] != "NON_MONOTONE" for v in classes.values())
+    check("W35", "8/10 dose series strictly monotone; NY-GRU and SEA-GRU "
+                 "non-monotone",
+          n_mono == 8
+          and classes[("ny_bight", "gru")][0] == "NON_MONOTONE"
+          and classes[("southeast_australia", "gru")][0] == "NON_MONOTONE")
+    check("W35", "Thames harm increases at both architectures",
+          all(classes[("thames_north_sea", a)][0] == "INCREASING_HARM"
+              for a in ("gru", "tcn")))
+    check("W35", "Charleston benefit grows at both architectures",
+          all(classes[("south_atlantic_charleston", a)][0]
+              == "DECREASING_DELTA" for a in ("gru", "tcn")))
+    th = classes[("thames_north_sea", "gru")][1]
+    ch = classes[("south_atlantic_charleston", "tcn")][1]
+    check("W35", "Thames-GRU 0.1/0.25/0.5 = +0.99/+8.96/+10.21%; "
+                 "CHS-TCN = -7.20/-17.00/-23.78%",
+          all(abs(a - b) < 0.02 for a, b in
+              zip(th, [0.99, 8.96, 10.21]))
+          and all(abs(a - b) < 0.02 for a, b in
+                  zip(ch, [-7.20, -17.00, -23.78])))
+
+    # --- severity Holm from permutation p (20-cell family)
+    ml = load("wave30_mechanism_light.json")
+    cells = [(arm, reg, v) for arm, regs in
+             ml["severity_dependence"].items() for reg, v in regs.items()]
+    pvals = [v["perm_p_peak"] for _, _, v in cells]
+    m = len(pvals)
+    order = np.argsort(pvals)
+    adj = np.empty(m)
+    running = 0.0
+    for rank, idx in enumerate(order):
+        running = max(running, (m - rank) * pvals[idx])
+        adj[idx] = min(1.0, running)
+    maxdiff = max(abs(adj[i] - cells[i][2]["p_holm"]) for i in range(m))
+    sig = [cells[i] for i in range(m) if adj[i] < 0.05]
+    n_sea = sum(r == "southeast_australia" for _, r, _ in sig)
+    n_ct = sum(r in ("thames_north_sea", "south_atlantic_charleston")
+               for _, r, _ in sig)
+    check("W35", "severity stored Holm reproduces from perm p (maxdiff<1e-9)",
+          maxdiff < 1e-9)
+    check("W35", "severity Holm: 8 cells = 2 SEA + 6 CHS/Thames",
+          len(sig) == 8 and n_sea == 2 and n_ct == 6)
+
+    # --- clustering degeneracy / resolution
+    p05 = load("p05_statistical_robustness.json")
+    A = p05["families"]["A_five_region"]
+    check("W35", "cluster survivors 12 at 168h, 8 at 336h",
+          A["summary"]["cluster_flip_168h"]["n_survive"] == 12
+          and A["summary"]["cluster_flip_336h"]["n_survive"] == 8)
+    thames = [c for c in A["comparisons"]
+              if c["region"] == "thames_north_sea"]
+    check("W35", "Thames 336h has 7 groups -> exact floor 0.0078125 > 0.0025",
+          all(c["cluster_flip_gap336h"]["n_groups"] == 7
+              for c in thames)
+          and 1 / 2 ** 7 == 0.0078125
+          and 1 / 2 ** 7 > 0.0025)
+
+    # --- variance ordering rival (descriptive, retired-split SD)
+    datum = load("p5_4_target_datum_audit.json")
+    w30 = load("wave30_expanded_five_region.json")
+    sds = [datum["regions"][r]["demeaned_train_std_m"] for r in REGIONS5]
+    deltas = []
+    for r in REGIONS5:
+        c = next(c for c in w30["primary_comparisons"]
+                 if c["region"] == r and c["variant"] == "standard"
+                 and c["architecture"] == "tcn")
+        deltas.append(c["mean_delta_pct"])
+    rho = stats.spearmanr(sds, deltas).statistic
+    check("W35", "variance ordering: TCN Spearman rho=0.9 (n=5, descriptive)",
+          abs(rho - 0.9) < 1e-9)
+    check("W35", "datum audit basis is retired train_rows=70137, not 2015-20",
+          all(datum["regions"][r]["train_rows"] == 70137 for r in REGIONS5))
+
+
 # ------------------------------------------------- Manuscript consistency
 def manuscript_text() -> None:
     """Manuscript-level consistency: corrected definitions and withdrawn
@@ -389,6 +584,9 @@ def manuscript_text() -> None:
     disc = (sec / "9-discussion.tex").read_text()
     prot = (sec / "3-protocol.tex").read_text()
     intro = (sec / "1-introduction.tex").read_text()
+    reg = (sec / "6-regional-effects.tex").read_text()
+    related = (sec / "2-related-work.tex").read_text()
+    del intro  # retained for future intro pins; not currently asserted
 
     # S1u25 definition vs implementation
     impl = (ROOT / "scripts" / "p2_utility_selection.py").read_text()
@@ -451,8 +649,47 @@ def manuscript_text() -> None:
           "8/8 cells negative" in sel and "8/8 cells positive" in sel)
     check("M", "5/6 significance claims present",
           "five of six with unit-bootstrap CIs" in sel)
-    check("M", "9/10 near-oracle selection claim present",
+    check("M", "9/10 near-oracle selection claim present (original pin)",
           "9 of 10" in sel)
+    check("M", "Wave35: 9/10 within 2.5 mm and 8/10 within 2.4 mm stated",
+          "within $2.5$~mm" in sel and "in 8 of 10" in sel)
+    check("M", "Wave35: selection reference regrets stated",
+          "2.07~mm" in sel and "9.10~mm" in sel and "3.63~mm" in sel)
+    check("M", "Wave35: random-null probabilities both reported",
+          "0.140" in sel and "0.047" in sel)
+    check("M", "Wave35: E2 dual-layer correction present",
+          "4 REJECTED / 6 INCONCLUSIVE" in fid
+          and "\\textsc{inconclusive\\_small\\_n}" in fid)
+    check("M", "Wave35: severity counts corrected to 2 SEA + 6 CHS/THA",
+          "two} Southeast" in reg.replace("\n", " ")
+          or ("two" in reg and "six" in reg and "Eight cells survive" in reg))
+    check("M", "Wave35: 336h 8/20 and Thames resolution disclosed in main",
+          "8/20" in reg.replace(" ", "") and "0.0078" in reg)
+    check("M", "Wave35: dose exploratory framing present",
+          "dose-dependent utility amplification" in disc
+          and "exploratory" in disc.lower())
+    check("M", "Wave35: variance-ordering rival present",
+          "rival" in disc.lower() and "0.90" in disc)
+    check("M", "Wave35: tide-model leakage and 461 km disclosed",
+          "tide-model error" in prot and "461" in prot)
+    check("M", "Wave35: Table 2 retired-split provenance corrected",
+          "retired 8:1:1" in prot and "70,137" in prot)
+    check("M", "Wave35: unsupported shorter-record claim withdrawn",
+          "shorter record" in disc and "withdrawn" in disc)
+    check("M", "Wave35: priority antecedent cited and no-first claim",
+          "cazaux2026does" in related and "We do not claim that any "
+          "individual component" in related)
+    check("M", "Wave35: verified CAS attribution (Ravuri & Vinyals) used",
+          "ravuri2019classification" in related)
+    abstract = (ROOT / "paper" / "main.tex").read_text().split(
+        "\\begin{abstract}")[1].split("\\end{abstract}")[0]
+    import re
+    plain = re.sub(r"\\[a-zA-Z]+\*?(\[[^\]]*\])?(\{[^{}]*\})?", " ",
+                   abstract)
+    words = [w for w in re.split(r"\s+", plain.replace("\\", " "))
+             if re.search(r"[A-Za-z0-9]", w)]
+    check("M", f"abstract <=300 rendered words (counted {len(words)})",
+          len(words) <= 300)
 
 
 def main() -> int:
@@ -460,7 +697,7 @@ def main() -> int:
           "verify_manuscript_numbers.py)")
     for fn in (study_a, fidelity_gate, fidelity_utility, study_d,
                stronger_baselines, study_e, datum_audit, census,
-               manuscript_text):
+               wave35_reanalysis, manuscript_text):
         print(f"\n== {fn.__name__}")
         fn()
     total = sum(counts.values())

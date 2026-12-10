@@ -12,21 +12,13 @@ bounding what the gains can mean.
 \subsection{The matched fidelity--utility matrix}
 \label{sec:fidelity-utility}
 
-\paragraph{Matched chain.} The test pairs each \emph{fidelity-scored}
-Flow Matching checkpoint with the \emph{downstream predictions it actually
-produced} through the Flow Matching augmentation arm under the primary-2024
-protocol: generator seed $\times$ augmentation ratio $\times$
-downstream architecture $\times$ downstream seed --- 24 matched
-pairs per region, \textbf{120 pairs total} (frozen fidelity checkpoints
-without downstream models are excluded). Fifteen fidelity
-summaries (scale ratio, Wasserstein-1, q95 exceedance ratio, peak KS
-statistic, peak timing MAE, each in the background, moderate-tail and
-extreme strata) are crossed with four downstream endpoint deltas (EP-0
-event span, EP-1A pre-onset, EP-2 at-peak, EP-3 all-window), giving
-\textbf{60 evaluated rank associations} (Spearman $\rho$ across the five
-regions' values). No multiplicity correction applies by design:
-this is a descriptive map, not an inferential family; the only claim it
-supports is the evaluated panel's failure to rank policies.
+\paragraph{Matched chain.} Each fidelity-scored FM checkpoint is paired
+with the downstream predictions it produced (generator seed $\times$
+ratio $\times$ architecture $\times$ downstream seed): 24 pairs per
+region, \textbf{120 total}; checkpoints without downstream models are
+excluded. Fifteen fidelity summaries (five metrics $\times$ three strata)
+cross four endpoint deltas, giving \textbf{60 rank associations} across
+five regions. This is a descriptive map, not an inferential family.
 
 \paragraph{Result.} The verdict split is decisive
 (Figure~\ref{fig:fid-utility}a):
@@ -36,8 +28,17 @@ not even directionally stable; \textbf{27/60
 ASSOCIATION\_INCONCLUSIVE\_SMALL\_N} --- five regions supply too few rank
 pairs for any confident statement; \textbf{6/60
 SIGN\_CONSISTENT\_DESCRIPTIVE} --- all six have $|\rho| \le 0.18$,
-involve the pre-onset and at-peak endpoints only, and carry the explicit
-contract \emph{descriptive only, no general claim}.
+involve the pre-onset and at-peak endpoints only; ``consistent'' means the
+five regional signs agree across those regions, while the six associations
+differ in direction from one another. The per-region rank input is only
+24 pairs built from \textbf{two distinct fidelity vectors} (one per
+generator seed), repeated across ratio, architecture and downstream seed;
+the effective fidelity sample is therefore far smaller than 24. With
+$n=24$ pairs, the approximate standard error of $\rho$ is 0.22: the 80\%
+minimum detectable $|\rho|$ is about 0.61 at nominal $\alpha=0.05$ and 0.91
+under a Bonferroni correction over 60 associations. The null result is
+thus partly an absence-of-evidence result at known low power, not proof
+that no fidelity--utility association exists.
 
 \begin{figure}[htbp]
 \centering
@@ -60,44 +61,25 @@ establishes downstream utility.}
 \label{fig:fid-utility}
 \end{figure}
 
-\paragraph{Interpretation.} In our experiments, the evaluated fidelity
-metrics did not reliably establish whether augmentation would improve
-downstream forecasting: a generator can be distributionally strong yet
-operationally useless (Thames), and distributionally imperfect yet
-regionally useful (Southeast Australia). The actionable alternative is
-not a better fidelity metric but a utility measurement --- validation-error-driven
-selection, tested directly in Section~\ref{sec:selection}. We draw no
-conclusion about fidelity metrics beyond the evaluated panel; a metric
-designed for event-level tail reconstruction is untested.
+\paragraph{Interpretation.} Evaluated marginal metrics did not reliably
+establish downstream benefit: a generator can be distributionally
+imperfect yet regionally useful (SE Australia), or comparatively
+bulk-compatible yet harmful (Thames). We conclude only for this panel and
+lineage; conditional event-tail metrics remain untested. The alternative
+is direct utility measurement through validation selection
+(Section~\ref{sec:selection}).
 
 \subsection{Design: five strategies under an exact 25\% budget}
 \label{subsec:matched-design}
 
-A second confound remains: the regional contrasts froze
-the augmentation ratio rather than budget-comparing strategies, so a gain
-could reflect \emph{more training data} rather than \emph{synthetic
-content}. Five
-regions $\times$ two downstream seeds $\times$ five strategies
-$= \mathbf{50}$ experimental cells, GRU forecaster, fixed budget
-(8{,}000 optimizer steps), frozen split and endpoints
-(Section~\ref{sec:protocol}). Test endpoints are scored on the
-\emph{primary-2024 event structure}, giving 53 window-eligible
-EP-0 units across the five regions (13 Charleston / 15 NY Bight / 11 US
-Gulf / 6 Southeast Australia / 8 Thames), a narrower basis than the
-2022--2024 units of Section~\ref{sec:regional}. The Flow Matching arm
-(S3fm25) draws from the frozen seed-42 generator of the same lineage (a
-provenance audit showed only generator seed 42 was ever consumed
-downstream), so the FM arm is single-generator-seed, and seed-level
-claims are deferred to Section~\ref{sec:selection-seed}. The strategies
-(Section~\ref{subsec:strategies}) are: S0 real-only; S1u25 uniform random duplication
-(25\% extra windows drawn uniformly with replacement); S1e25
-extreme-only oversampling; S2n25 history-noise perturbation; S3fm25 Flow
-Matching synthetic append. Every augmented strategy adds \emph{exactly
-25\% extra training windows} --- the budget rule removes training-set
-size as a confound, so the S3 versus (S1, S2) comparison isolates
-synthetic \emph{content} from \emph{quantity}, and the oversampling
-controls test whether re-sampling of real windows alone reproduces the
-FM effect.
+To separate synthetic content from training quantity, five regions
+$\times$ two downstream seeds $\times$ five strategies give 50 GRU cells
+at 8,000 steps under the frozen split. Endpoints use the 2024 event
+structure (53 units: 13/15/11/6/8 by region), narrower than 2022--2024.
+The FM arm uses generator seed 42 only. Every augmented strategy adds
+exactly 25\% windows, so S3 versus S1/S2 isolates content from quantity;
+S1u25 uniform random duplication and the other controls are defined in
+Section~\ref{subsec:strategies}.
 
 \subsection{What the budget-matched comparison shows}
 \label{subsec:matched-results}
@@ -105,23 +87,27 @@ FM effect.
 Table~\ref{tab:matched-controls} reports every cell's EP-0 event-span unit
 MAE; Figure~\ref{fig:selection} visualises the same cells with the
 selection overlay. Three patterns
-matter. \textbf{Non-generative controls do not reproduce the FM effect.}
-In Charleston --- where the regional analysis found the FM benefit --- the
-matched duplication, oversampling and noise controls are harmful or null
-(ds42: S1u25 $0.1082$~m and S1e25 $0.1062$~m versus S0 $0.1038$~m, while
-S3fm25 $0.0900$~m). In Southeast Australia the extreme-only control helps
-(ds42: S1e25 $0.0567$~m versus S0 $0.0594$~m), showing part of the
-regional ``augmentation'' effect is recoverable without any generator ---
-a content distinction the unmatched regional design could not see.
-\textbf{The Thames harm survives budget matching:} S3fm25 is harmful in
-Thames under the exact 25\% budget as well (ds42: $0.2069$~m versus S0
-$0.1976$~m; ds99: $0.2057$~m versus $0.1977$~m), confirming a content
-effect, not a budget artefact. \textbf{History-noise is a near-clean
-null-to-mild control:} S2n25 is never the best strategy on test in any
-region--seed cell, bounding the contribution of mere data perturbation;
-it is, however, the worst of the five strategies in one cell (Southeast
-Australia ds42: $0.0624$~m versus S0 $0.0594$~m), so a ``never worst''
-statement would be false.
+matter. \textbf{Non-generative controls reproduce substantial parts of
+the FM effect in several cells, but not the Thames harm.} In Charleston
+the matched duplication and oversampling controls are harmful or null
+(ds42: S1u25 $0.1082$~m and S1e25 $0.1062$~m versus S0 $0.1038$~m),
+while history noise recovers about 69\% of the FM gain (S2n25 $0.0943$~m
+versus S3fm25 $0.0900$~m); at ds99 it recovers about 54\%. In NY Bight
+ds42, history noise reaches $0.1217$~m versus FM $0.1212$~m --- a 0.46~mm
+gap, i.e.\ about 97\% of the FM gain is reproduced without a generator
+--- whereas at ds99 it recovers only about 5\%. In Southeast Australia the
+extreme-only control recovers about 96\% of the small FM gain at ds42
+($0.0567$ versus $0.0566$~m), and history noise about 65\% at ds99. These
+fractions are descriptive ratios of paired mean differences on 6--15
+units, not mediated-effect estimates. \textbf{The Thames harm is
+FM-specific under budget matching:} S3fm25 is harmful (ds42: $0.2069$~m
+versus S0 $0.1976$~m; ds99: $0.2057$~m versus $0.1977$~m) while the best
+non-generative control is slightly beneficial in both cells, so the
+harm is not explained by added quantity, duplication, oversampling or
+history noise. \textbf{History-noise is not uniformly harmless:} it is
+never the best strategy on test, but it is the worst in Southeast
+Australia ds42 ($0.0624$~m versus S0 $0.0594$~m), so neither ``controls
+never reproduce FM'' nor ``noise is only a null control'' is tenable.
 
 \begin{table}[htbp]
 \centering
@@ -182,26 +168,12 @@ Thames     & 0.7241 & 0.2271 & 0.2648 & \textbf{0.2012} &
 \label{tab:stronger-baselines}
 \end{table}
 
-The result splits by region, sharply. In Charleston,
-\textbf{the linear ridge beats the learned real-only GRU anchor by
-$0.0227$~m ($\approx 20\%$ of the GRU's error), CI $[+0.008, +0.038]$,
-leave-one-event-out range $[+0.019, +0.025]$} --- a multi-output linear
-model outperforms the network all augmentation arms are asked to improve.
-In Thames the ordering reverses, equally unambiguously: the GRU beats the
-ridge by $0.0259$~m, CI $[-0.039, -0.011]$, LOEO range $[-0.032, -0.023]$.
-Persistence is far worse everywhere, so both learned anchors clear the
-trivial floor. The ridge serves as a fixed reference for anchor quality
-only: no augmentation arm is defined for it, and whether appending
-synthetic observations to a ridge fit would help or harm was not evaluated in this study; the
-question is open, and we do not speculate about its answer.
-
-Two conclusions follow, and both qualify the regional analysis. First, the
-practical meaning of an augmentation gain depends on the anchor's
-strength: the Charleston FM benefit ($\approx -0.006$ to $-0.023$~m in
-Section~\ref{sec:selection-seed}) does not close the ridge's $0.023$~m
-advantage over the GRU, so in Charleston the \emph{model-class} choice
-dominates the \emph{augmentation} choice. Second, neither a linear model
-nor gradient-boosted trees dominates everywhere --- the Thames reversal
-shows the learned forecaster earns its complexity exactly where the linear
-model's shared per-position mapping fails. Both statements are regional,
-and the selection rule of Section~\ref{sec:selection} operationalises them.
+In Charleston the ridge beats the GRU anchor by $0.0227$~m (about 20\% of
+its error; CI $[+0.008,+0.038]$); in Thames the GRU beats it by
+$0.0259$~m (CI $[-0.039,-0.011]$); persistence is much worse. No
+augmentation arm is defined for ridge, so whether appending synthetic
+observations to a ridge fit would help or harm was not evaluated in this
+study. In Charleston the FM gain does not close
+the ridge gap: model class dominates augmentation there. The Thames
+reversal shows no model class dominates everywhere. These are regional
+statements, operationalised by selection below.

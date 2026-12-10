@@ -10,28 +10,18 @@ so differences isolate the augmentation content.
 
 \subsection{Generators}
 \label{subsec:generators}
-Seven conditional generator configurations are used across the programme,
-all conditioned on the 96\,h history of the non-tidal residual:
-(1) \textbf{Flow Matching (standard)}, a velocity-field network (27{,}937
-parameters) regressing the conditional velocity on straight-line
-interpolants \citep{lipman2023flow}, sampled by fixed-step Euler
-integration; (2) \textbf{Tail-aware Flow Matching}, the same architecture
-with a re-weighted objective emphasising high-magnitude target windows;
-(3) \textbf{Conditional VAE} (63{,}273 parameters)
-\citep{kingma2014autoencoding} with a latent sampled from
-$\mathcal{N}(0,I)$; (4) \textbf{TimeGrad}, an autoregressive DDPM rolled
-out over the horizon (7{,}177-parameter denoiser)
-\citep{rasul2021timegrad}; (5) \textbf{Conditional DDPM}, single-shot
-denoising \citep{ho2020denoising}; (6) \textbf{Conditional WGAN-GP}, a
-generator (30{,}401 parameters) with a gradient-penalty critic (25{,}185
-parameters; 55{,}586 total, always reported separately)
-\citep{gulrajani2017wgangp}; (7) \textbf{Diffusion-TS}, trend/seasonal/
-residual decomposition with the residual diffused by a ResidualDenoiser
-(39{,}425 parameters) \citep{yuan2024diffusionts}. By design
-Diffusion-TS's decomposition is defined on the \emph{total} water level;
-residual-space scores are obtained via tide subtraction and are not
-directly comparable to the residual-native families
-(Section~\ref{sec:fidelity}).
+Seven configurations condition on the 96\,h residual history:
+\textbf{standard Flow Matching} (27,937 parameters; velocity regression on
+straight-line interpolants, Euler sampling; \citealp{lipman2023flow}),
+\textbf{tail-aware FM} (same network, high-magnitude-weighted objective),
+\textbf{conditional VAE} \citep{kingma2014autoencoding},
+\textbf{TimeGrad} \citep{rasul2021timegrad}, \textbf{conditional DDPM}
+\citep{ho2020denoising}, \textbf{WGAN-GP}
+\citep{gulrajani2017wgangp} and \textbf{Diffusion-TS}
+\citep{yuan2024diffusionts}; parameter counts and training details are in
+Supplementary Section~S3. Diffusion-TS decomposes \emph{total} water
+level, so its residual-space scores are obtained by tide subtraction and
+are not directly comparable to residual-native families.
 
 \paragraph{Fairness contract.} Every family is trained with the same
 fixed defaults --- ten epochs, batch size 256, identical optimiser
@@ -51,15 +41,10 @@ convolutions (dilation $\{1,2,4,8\}$) with a receptive field covering the
 full 96-hour history and projects the final hidden state to all 72
 horizons at once (non-autoregressive).
 
-\paragraph{Stronger simple baselines (honesty bound).} Because a learned
-forecaster must beat simple baselines before augmentation deltas acquire
-meaning, the matched-budget study audits a multi-output \textbf{linear
-ridge} (per-position ridge regression on the 96\,h history,
-validation-only regularisation calibration) and \textbf{LightGBM} with
-validation-only early stopping, under the identical protocol and endpoint;
-persistence is reported as a floor. They receive no
-augmentation and bound the practical meaning of every augmentation effect
-(Section~\ref{sec:matched}).
+\paragraph{Stronger baselines.} A per-position multi-output ridge
+(validation-tuned regularisation), LightGBM (validation early stopping)
+and persistence are evaluated without augmentation under the same
+protocol, bounding anchor quality (Section~\ref{sec:matched}).
 
 \subsection{Augmentation strategies under an exactly matched budget}
 \label{subsec:strategies}
@@ -70,26 +55,17 @@ augmented strategy adds precisely 25\% extra training windows}, so
 rankings cannot be confounded by budget.
 
 \begin{enumerate}
-    \item \textbf{S0 --- Real-only.} No augmentation; the baseline.
-    \item \textbf{S1u25 --- Uniform random duplication.} 25\% extra training
-    windows are drawn uniformly at random from the real training set
-    \emph{with replacement} and appended
-    (\texttt{rng.integers(0, n, k)} in
-    \texttt{scripts/p2\_utility\_selection.py}); the training-set size grows
-    by exactly 25\% while the window distribution is unchanged --- no
-    re-weighting, no extreme emphasis, no synthetic data.
-    \item \textbf{S1e25 --- Extreme-only oversampling.} Only the windows
-    whose targets exceed the train-only $q95_{\text{pos}}$ threshold are
-    resampled (with replacement), again matched to the same exact 25\%
-    appended-window budget.
-    \item \textbf{S2n25 --- History-noise perturbation.} Training histories
-    (never targets) are perturbed with additive Gaussian noise whose
-    standard deviation is 30\% of the train-only residual SD; 25\% extra
-    perturbed windows are appended.
-    \item \textbf{S3fm25 --- Flow Matching synthetic append.} 25\% extra
-    windows are drawn from the frozen standard Flow Matching generator
-    conditioned on real training histories (generator seeds as declared per
-    study).
+    \item \textbf{S0 --- Real-only.}
+    \item \textbf{S1u25 --- Uniform random duplication.} 25\% extra
+    windows drawn uniformly with replacement, leaving the distribution
+    unchanged.
+    \item \textbf{S1e25 --- Extreme-only oversampling.} Same budget from
+    targets above the train-only $q95_{\text{pos}}$.
+    \item \textbf{S2n25 --- History noise.} Append 25\% copies whose
+    histories (never targets) receive Gaussian noise with SD 30\% of the
+    train-only residual SD.
+    \item \textbf{S3fm25 --- FM append.} 25\% synthetic windows from the
+    frozen standard FM generator conditioned on real training histories.
 \end{enumerate}
 
 S1u25/S1e25/S2n25 are non-generative controls: if the Flow Matching benefit
@@ -117,17 +93,12 @@ companion endpoints and the selection criterion's divergence from the
 headline are in the supplementary information and
 Section~\ref{sec:selection}.
 
-\textbf{Inference.} All primary tests are per-event-unit paired
-comparisons within region and architecture: seed-averaged per-unit deltas
-with sign-flip permutation $p$, paired bootstrap 95\% CIs resampling
-\emph{units} (never windows), and storm-group cluster-block CIs wherever
-same-storm clustering is plausible
-(Section~\ref{subsec:census}). The five multiple-testing families
-are declared before their tests and never pooled: 20 primary augmentation
-contrasts (Bonferroni $\alpha = 0.0025$); 10 architecture-interaction
-contrasts (Bonferroni $\alpha = 0.005$); per-arm regional-homogeneity
-tests under a cluster-block bootstrap null; 20 severity Spearman
-correlations (Holm-corrected); and descriptive selection-regret
-diagnostics over 10 region--seed cells. Every run records
-commit SHA, data and split-manifest hashes, seed lists, optimizer
-parameters and checkpoint SHA.
+\textbf{Inference.} Primary tests are within-region paired event-unit
+sign-flip tests with unit-bootstrap 95\% CIs (never window resampling)
+and cluster sensitivity (Section~\ref{subsec:census}). Declared, unpooled
+families are: 20 primary contrasts (Bonferroni $\alpha=0.0025$), 10
+architecture interactions ($0.005$), four regional-homogeneity tests, 20
+severity correlations (Holm), and descriptive selection regrets over 10
+cells. Monte-Carlo $p$-values have a $10^{-4}$ resolution floor at $10^4$
+draws; the $10^6$-draw re-audit is in Supplementary Section~S7. Runs record
+commit, manifest hashes, seeds and checkpoint SHA.

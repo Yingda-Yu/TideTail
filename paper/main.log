@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.6.15)  9 DEC 2026 06:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.6.15)  10 DEC 2026 22:43
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -563,103 +563,83 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (./sections/1-introduction.tex [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2]) (./sections/2-related
--work.tex [3]) (./sections/3-protocol.tex
-[4]
-<figures/W33_fig1_framework.pdf, id=316, 379.04863pt x 237.04561pt>
+-work.tex [3] [4]) (./sections/3-protocol.tex
+<figures/W33_fig1_framework.pdf, id=352, 379.04863pt x 237.04561pt>
 File: figures/W33_fig1_framework.pdf Graphic file (type pdf)
 <use figures/W33_fig1_framework.pdf>
-Package pdftex.def Info: figures/W33_fig1_framework.pdf  used on input line 18.
+Package pdftex.def Info: figures/W33_fig1_framework.pdf  used on input line 14.
 
 (pdftex.def)             Requested size: 469.75502pt x 293.78159pt.
- [5] [6 <./figures/W33_fig1_framework.pdf>]
-<figures/W33_fig2_regions.pdf, id=360, 510.97151pt x 387.89093pt>
+
+[5] [6 <./figures/W33_fig1_framework.pdf>] [7]
+<figures/W33_fig2_regions.pdf, id=405, 510.97151pt x 387.89093pt>
 File: figures/W33_fig2_regions.pdf Graphic file (type pdf)
 <use figures/W33_fig2_regions.pdf>
-Package pdftex.def Info: figures/W33_fig2_regions.pdf  used on input line 144.
+Package pdftex.def Info: figures/W33_fig2_regions.pdf  used on input line 145.
 (pdftex.def)             Requested size: 469.75502pt x 356.59763pt.
 ) (./sections/4-method.tex
-Overfull \hbox (6.23882pt too wide) in paragraph at lines 184--1
- []\OT1/cmr/bx/n/12 Storm-group gran-u-lar-ity.[] \OT1/cmr/m/n/12 Cluster-robus
-t sen-si-tiv-ity checks use storm-group clus-ter blocks
- []
-
-[7] [8 <./figures/W33_fig2_regions.pdf>] [9]
-Overfull \hbox (52.83806pt too wide) in paragraph at lines 74--81
-\OT1/cmr/m/n/12 uni-formly at ran-dom from the real train-ing set \OT1/cmr/m/it
-/12 with re-place-ment \OT1/cmr/m/n/12 and ap-pended (\OT1/cmtt/l/it/12 rng.int
-egers(0,
- []
-
-[10]) (./sections/6-regional-effects.tex [11]
-<figures/W33_fig4_forest.pdf, id=442, 463.43216pt x 318.12451pt>
+[8] [9 <./figures/W33_fig2_regions.pdf>] [10])
+(./sections/6-regional-effects.tex [11]
+<figures/W33_fig4_forest.pdf, id=480, 432.5875pt x 318.12451pt>
 File: figures/W33_fig4_forest.pdf Graphic file (type pdf)
 <use figures/W33_fig4_forest.pdf>
-Package pdftex.def Info: figures/W33_fig4_forest.pdf  used on input line 61.
-(pdftex.def)             Requested size: 469.75502pt x 322.47792pt.
+Package pdftex.def Info: figures/W33_fig4_forest.pdf  used on input line 70.
+(pdftex.def)             Requested size: 469.75502pt x 345.4722pt.
  [12] [13 <./figures/W33_fig4_forest.pdf>]
-<figures/W33_fig7_arch_severity.pdf, id=478, 472.31155pt x 231.65135pt>
+<figures/W33_fig7_arch_severity.pdf, id=514, 419.52045pt x 244.6912pt>
 File: figures/W33_fig7_arch_severity.pdf Graphic file (type pdf)
 <use figures/W33_fig7_arch_severity.pdf>
 Package pdftex.def Info: figures/W33_fig7_arch_severity.pdf  used on input line
- 142.
-(pdftex.def)             Requested size: 469.75502pt x 230.41008pt.
- [14 <./figures/W33_fig7_arch_severity.pdf>]
-Overfull \hbox (1.48077pt too wide) in paragraph at lines 167--185
+ 149.
+(pdftex.def)             Requested size: 469.75502pt x 274.00371pt.
+
+Overfull \hbox (1.48077pt too wide) in paragraph at lines 172--193
 \OT1/cmr/m/n/12 block boot-strap null (storm groups merged at the 168h declus-t
 er-ing gap, cor-rected resampled-
  []
 
-) (./sections/5-fidelity.tex [15]
-<figures/W33_fig3_fidelity_matrix.pdf, id=514, 479.59802pt x 249.65964pt>
+[14] [15 <./figures/W33_fig7_arch_severity.pdf>]) (./sections/5-fidelity.tex
+[16]
+<figures/W33_fig3_fidelity_matrix.pdf, id=546, 479.59802pt x 252.83775pt>
 File: figures/W33_fig3_fidelity_matrix.pdf Graphic file (type pdf)
 <use figures/W33_fig3_fidelity_matrix.pdf>
 Package pdftex.def Info: figures/W33_fig3_fidelity_matrix.pdf  used on input li
-ne 62.
-(pdftex.def)             Requested size: 469.75502pt x 244.53523pt.
-) (./sections/7-matched-controls.tex [16]
-[17 <./figures/W33_fig3_fidelity_matrix.pdf>]
-<figures/W33_fig5_fid_utility.pdf, id=547, 409.54903pt x 261.62311pt>
+ne 52.
+(pdftex.def)             Requested size: 469.75502pt x 247.64813pt.
+ [17 <./figures/W33_fig3_fidelity_matrix.pdf>])
+(./sections/7-matched-controls.tex
+<figures/W33_fig5_fid_utility.pdf, id=573, 414.18689pt x 266.3401pt>
 File: figures/W33_fig5_fid_utility.pdf Graphic file (type pdf)
 <use figures/W33_fig5_fid_utility.pdf>
 Package pdftex.def Info: figures/W33_fig5_fid_utility.pdf  used on input line 4
-4.
-(pdftex.def)             Requested size: 469.75502pt x 300.09377pt.
- [18] [19 <./figures/W33_fig5_fid_utility.pdf>] [20]) (./sections/8-selection-s
-eed.tex [21]
-<figures/W33_fig6_selection.pdf, id=604, 499.3274pt x 272.70016pt>
+5.
+(pdftex.def)             Requested size: 469.75502pt x 302.0906pt.
+ [18] [19 <./figures/W33_fig5_fid_utility.pdf>]) (./sections/8-selection-seed.t
+ex [20] [21]
+<figures/W33_fig6_selection.pdf, id=626, 521.91238pt x 432.56293pt>
 File: figures/W33_fig6_selection.pdf Graphic file (type pdf)
 <use figures/W33_fig6_selection.pdf>
-Package pdftex.def Info: figures/W33_fig6_selection.pdf  used on input line 38.
+Package pdftex.def Info: figures/W33_fig6_selection.pdf  used on input line 46.
 
-(pdftex.def)             Requested size: 469.75502pt x 256.55455pt.
- [22 <./figures/W33_fig6_selection.pdf>] [23]
-Overfull \hbox (31.04959pt too wide) in paragraph at lines 122--133
- []\OT1/cmr/bx/n/12 Result 2: vari-ance de-com-po-si-tion.[] \OT1/cmr/m/n/12 Wh
-ere the ef-fect is ben-e-fi-cial (Charleston), \OT1/cmr/bx/n/12 downstream-
- []
-
-) (./sections/9-discussion.tex [24]
-Overfull \hbox (8.13863pt too wide) in paragraph at lines 54--62
-[]\OT1/cmr/m/n/12 The matched fidelity--utility anal-y-sis like-wise does not s
-up-port us-ing the eval-u-ated marginal
- []
-
-[25] [26]) (./sections/10-conclusion.tex) [27] (./main.bbl [28] [29] [30]
-[31]) [32] (./main.aux)
+(pdftex.def)             Requested size: 469.75502pt x 389.33604pt.
+ [22] [23 <./figures/W33_fig6_selection.pdf>]) (./sections/9-discussion.tex [24
+] [25] [26])
+(./sections/10-conclusion.tex [27]) [28] (./main.bbl [29] [30] [31] [32])
+[33] (./main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 9777C56123E9372FBE69B2DF6FF6A5C1;9717.
+(rerunfilecheck)             Checksum: 0DCD53855E9E72E7AD4B324630B42342;10105.
  ) 
 Here is how much of TeX's memory you used:
- 10977 strings out of 479654
- 171381 string characters out of 5883416
- 477408 words of memory out of 5000000
- 28737 multiletter control sequences out of 15000+600000
- 484104 words of font info for 86 fonts, out of 8000000 for 9000
+ 11023 strings out of 479654
+ 172505 string characters out of 5883416
+ 478385 words of memory out of 5000000
+ 28772 multiletter control sequences out of 15000+600000
+ 483483 words of font info for 84 fonts, out of 8000000 for 9000
  309 hyphenation exceptions out of 8191
- 60i,15n,63p,1418b,516s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,15n,63p,1370b,520s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dis
@@ -676,10 +656,10 @@ ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/share/texlive/texmf-dis
 t/fonts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texmf/fonts/type1/publi
 c/cm-super/sfrm1200.pfb>
-Output written on main.pdf (32 pages, 5149979 bytes).
+Output written on main.pdf (33 pages, 5163118 bytes).
 PDF statistics:
- 784 PDF objects out of 1000 (max. 8388607)
- 653 compressed objects within 7 object streams
- 154 named destinations out of 1000 (max. 500000)
- 348 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 812 PDF objects out of 1000 (max. 8388607)
+ 684 compressed objects within 7 object streams
+ 167 named destinations out of 1000 (max. 500000)
+ 356 words of extra memory for PDF output out of 10000 (max. 10000000)
 

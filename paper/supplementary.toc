@@ -8,13 +8,13 @@
 \contentsline {subsection}{\numberline {2.4}Noise schedule and training objective (historical pilot)}{6}{subsection.2.4}%
 \contentsline {subsection}{\numberline {2.5}Seven families under one matched budget: the historical pilot benchmark}{6}{subsection.2.5}%
 \contentsline {subsection}{\numberline {2.6}Four generators under the historical fidelity gate}{7}{subsection.2.6}%
-\contentsline {section}{\numberline {3}Historical candidate zoo under the retired split}{9}{section.3}%
+\contentsline {section}{\numberline {3}Historical candidate zoo under the retired split}{7}{section.3}%
 \contentsline {subsection}{\numberline {3.1}Three defects in the earlier significance analysis}{9}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}Historical aggregates}{9}{subsection.3.2}%
 \contentsline {section}{\numberline {4}Historical physics-prior studies}{12}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Physics-guided Flow Matching (two regions, corrected run)}{12}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Six-arm physics ablation}{12}{subsection.4.2}%
-\contentsline {section}{\numberline {5}Bounded tail-calibration extension (historical, exploratory)}{14}{section.5}%
+\contentsline {section}{\numberline {5}Bounded tail-calibration extension (historical, exploratory)}{13}{section.5}%
 \contentsline {section}{\numberline {6}Withdrawn claim: 100\%-budget seed robustness}{15}{section.6}%
 \contentsline {paragraph}{What was claimed.}{15}{section*.2}%
 \contentsline {paragraph}{Why it is withdrawn.}{15}{section*.3}%
@@ -26,4 +26,9 @@
 \contentsline {subsection}{\numberline {8.1}Fidelity metric panel (Study B)}{19}{subsection.8.1}%
 \contentsline {subsection}{\numberline {8.2}Frozen-split window counts and embargo internals}{19}{subsection.8.2}%
 \contentsline {subsection}{\numberline {8.3}Census merge-rule sensitivity}{19}{subsection.8.3}%
-\contentsline {section}{\numberline {9}Provenance and reproduction}{19}{section.9}%
+\contentsline {subsection}{\numberline {8.4}Wave 3.5 retrospective re-analyses}{19}{subsection.8.4}%
+\contentsline {section}{\numberline {9}Wave 3.5 detailed re-analysis tables}{20}{section.9}%
+\contentsline {paragraph}{Selection null and correlation.}{20}{section*.4}%
+\contentsline {paragraph}{Descriptive pooled effects.}{20}{section*.5}%
+\contentsline {paragraph}{Target-variance ordering.}{23}{section*.6}%
+\contentsline {section}{\numberline {10}Provenance and reproduction}{23}{section.10}%

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.6.15)  9 DEC 2026 05:58
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.6.15)  10 DEC 2026 22:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -584,19 +584,19 @@ Overfull \hbox (2.24193pt too wide) in paragraph at lines 112--118
 s-clo-sure in the project repos-
  []
 
-<figures/W33S1_event_census.pdf, id=166, 430.0893pt x 199.38094pt>
+<figures/W33S1_event_census.pdf, id=177, 430.0893pt x 199.38094pt>
 File: figures/W33S1_event_census.pdf Graphic file (type pdf)
 <use figures/W33S1_event_census.pdf>
 Package pdftex.def Info: figures/W33S1_event_census.pdf  used on input line 122
 .
 (pdftex.def)             Requested size: 469.75502pt x 217.78027pt.
 [4 <./figures/W33S1_event_census.pdf>]
-<figures/W33S6_numerical_failures.pdf, id=188, 444.35071pt x 203.54042pt>
+<figures/W33S6_numerical_failures.pdf, id=198, 461.99475pt x 203.54042pt>
 File: figures/W33S6_numerical_failures.pdf Graphic file (type pdf)
 <use figures/W33S6_numerical_failures.pdf>
 Package pdftex.def Info: figures/W33S6_numerical_failures.pdf  used on input li
 ne 189.
-(pdftex.def)             Requested size: 366.40834pt x 167.83905pt.
+(pdftex.def)             Requested size: 366.40834pt x 161.43495pt.
  [5]
 Overfull \hbox (17.71938pt too wide) in paragraph at lines 223--234
 \OT1/cmr/m/n/12 training \OT1/cmr/m/it/12 unit Gaus-sian ep-silon \OT1/cmr/m/n/
@@ -613,112 +613,162 @@ con-di-tional VAE, TimeGrad,
  []
 
 [6 <./figures/W33S6_numerical_failures.pdf>]
-<figures/W33S4_fidelity_matrix_full.pdf, id=222, 472.46513pt x 505.94698pt>
+<figures/W33S4_fidelity_matrix_full.pdf, id=232, 472.46513pt x 505.94698pt>
 File: figures/W33S4_fidelity_matrix_full.pdf Graphic file (type pdf)
 <use figures/W33S4_fidelity_matrix_full.pdf>
 Package pdftex.def Info: figures/W33S4_fidelity_matrix_full.pdf  used on input 
 line 306.
 (pdftex.def)             Requested size: 469.75502pt x 503.06612pt.
  [7] [8 <./figures/W33S4_fidelity_matrix_full.pdf>]
-<figures/W33S3_architecture_region.pdf, id=253, 432.63506pt x 199.5526pt>
+<figures/W33S3_architecture_region.pdf, id=263, 432.63506pt x 199.5526pt>
 File: figures/W33S3_architecture_region.pdf Graphic file (type pdf)
 <use figures/W33S3_architecture_region.pdf>
 Package pdftex.def Info: figures/W33S3_architecture_region.pdf  used on input l
 ine 379.
 (pdftex.def)             Requested size: 446.26582pt x 205.8429pt.
-<figures/W33S10_baseline_seed_variance.pdf, id=254, 419.8404pt x 199.5526pt>
+<figures/W33S10_baseline_seed_variance.pdf, id=264, 419.8404pt x 199.5526pt>
 File: figures/W33S10_baseline_seed_variance.pdf Graphic file (type pdf)
 <use figures/W33S10_baseline_seed_variance.pdf>
 Package pdftex.def Info: figures/W33S10_baseline_seed_variance.pdf  used on inp
 ut line 389.
 (pdftex.def)             Requested size: 422.77664pt x 200.95885pt.
- [9] [10 <./figures/W33S3_architecture_region.pdf> <./figures/W33S10_baseline_s
-eed_variance.pdf>]
-<figures/W33S5_representative_extremes.pdf, id=309, 451.48738pt x 350.81941pt>
+<figures/W33S5_representative_extremes.pdf, id=265, 451.48738pt x 350.81941pt>
 File: figures/W33S5_representative_extremes.pdf Graphic file (type pdf)
 <use figures/W33S5_representative_extremes.pdf>
 Package pdftex.def Info: figures/W33S5_representative_extremes.pdf  used on inp
 ut line 407.
 (pdftex.def)             Requested size: 446.26582pt x 346.77164pt.
- [11 <./figures/W33S5_representative_extremes.pdf>]
+ [9] [10 <./figures/W33S3_architecture_region.pdf> <./figures/W33S10_baseline_s
+eed_variance.pdf>] [11 <./figures/W33S5_representative_extremes.pdf>]
 Overfull \hbox (59.14532pt too wide) in paragraph at lines 484--508
  [][] 
  []
 
-[12] [13]
+[12]
 Overfull \hbox (53.94269pt too wide) in paragraph at lines 528--528
 []\OT1/cmr/bx/n/17.28 Bounded tail-calibration ex-ten-sion (his-tor-i-cal, ex-p
 loratory) 
  []
 
-<figures/W33S7_physics_ablation.pdf, id=344, 439.71338pt x 241.05734pt>
+[13]
+<figures/W33S7_physics_ablation.pdf, id=354, 439.71338pt x 241.05734pt>
 File: figures/W33S7_physics_ablation.pdf Graphic file (type pdf)
 <use figures/W33S7_physics_ablation.pdf>
 Package pdftex.def Info: figures/W33S7_physics_ablation.pdf  used on input line
  548.
 (pdftex.def)             Requested size: 469.75502pt x 257.5389pt.
-[14 <./figures/W33S7_physics_ablation.pdf>]
-<figures/W33S8_seed_robustness_detail.pdf, id=365, 436.0198pt x 244.8352pt>
+ [14 <./figures/W33S7_physics_ablation.pdf>]
+<figures/W33S8_seed_robustness_detail.pdf, id=375, 438.06651pt x 237.87433pt>
 File: figures/W33S8_seed_robustness_detail.pdf Graphic file (type pdf)
 <use figures/W33S8_seed_robustness_detail.pdf>
 Package pdftex.def Info: figures/W33S8_seed_robustness_detail.pdf  used on inpu
 t line 606.
-(pdftex.def)             Requested size: 469.75502pt x 263.7867pt.
+(pdftex.def)             Requested size: 469.75502pt x 255.08197pt.
  [15] [16 <./figures/W33S8_seed_robustness_detail.pdf>]
-Overfull \hbox (15.26152pt too wide) in paragraph at lines 644--648
+Overfull \hbox (15.26152pt too wide) in paragraph at lines 648--652
 \OT1/cmr/m/n/12 Threshold-event met-rics (pre-ci-sion/recall/FPR/FAR) are aux-i
 l-iary; FPR fol-lows FP/(FP+TN),
  []
 
 
-Overfull \hbox (15.91508pt too wide) in paragraph at lines 644--648
+Overfull \hbox (15.91508pt too wide) in paragraph at lines 648--652
 \OT1/cmr/m/n/12 not FP/(TP+FP) (the lat-ter is FAR). All thresh-old de-nom-i-na
 -tors are ex-plicit (zero-denominator
  []
 
-<figures/W33S9_storm_group_sensitivity.pdf, id=392, 439.13403pt x 251.28731pt>
+<figures/W33S9_storm_group_sensitivity.pdf, id=402, 439.13403pt x 251.28731pt>
 File: figures/W33S9_storm_group_sensitivity.pdf Graphic file (type pdf)
 <use figures/W33S9_storm_group_sensitivity.pdf>
 Package pdftex.def Info: figures/W33S9_storm_group_sensitivity.pdf  used on inp
-ut line 687.
+ut line 694.
 (pdftex.def)             Requested size: 469.75502pt x 268.8134pt.
 [17] [18 <./figures/W33S9_storm_group_sensitivity.pdf>]
-Overfull \hbox (11.72054pt too wide) in paragraph at lines 708--716
+Overfull \hbox (11.72054pt too wide) in paragraph at lines 715--727
 \OT1/cmr/m/n/12 Windows are scored on the full met-ric panel: gen-er-ated/real 
 scale and range ra-tios, Wasserstein-
  []
 
+
+Overfull \hbox (13.67142pt too wide) in paragraph at lines 760--772
+\OT1/cmr/m/n/12 Three de-rived anal-y-ses use only frozen ar-ti-facts and are e
+x-plic-itly \OT1/cmr/bx/n/12 ret-ro-spec-tive/exploratory\OT1/cmr/m/n/12 :
+ []
+
 [19]
-Overfull \hbox (11.89522pt too wide) in paragraph at lines 772--772
+<figures/W35S11_severity_heatmap.pdf, id=435, 466.38242pt x 178.65558pt>
+File: figures/W35S11_severity_heatmap.pdf Graphic file (type pdf)
+<use figures/W35S11_severity_heatmap.pdf>
+Package pdftex.def Info: figures/W35S11_severity_heatmap.pdf  used on input lin
+e 775.
+(pdftex.def)             Requested size: 469.75502pt x 179.94728pt.
+<figures/W35_fig8_dose_response.pdf, id=436, 483.02332pt x 250.51593pt>
+File: figures/W35_fig8_dose_response.pdf Graphic file (type pdf)
+<use figures/W35_fig8_dose_response.pdf>
+Package pdftex.def Info: figures/W35_fig8_dose_response.pdf  used on input line
+ 789.
+(pdftex.def)             Requested size: 469.75502pt x 243.64233pt.
+ (./review/wave35/SI_TABLES.tex)
+Overfull \hbox (2.49326pt too wide) in paragraph at lines 814--821
+ []\OT1/cmr/bx/n/12 Selection null and cor-re-la-tion.[] \OT1/cmr/m/n/12 Over 2
+00,000 uni-form ran-dom se-lec-tions (seed 20261210),
+ []
+
+
+Overfull \hbox (1.81651pt too wide) in paragraph at lines 822--828
+\OT1/cmr/m/n/12 in mm are +1.91/+0.87/+1.96/+0.95 for standard-GRU/standard-TCN
+/tail-GRU/tail-TCN
+ []
+
+[20 <./figures/W35S11_severity_heatmap.pdf>] [21 <./figures/W35_fig8_dose_respo
+nse.pdf>] [22]
+Overfull \hbox (55.54524pt too wide) in paragraph at lines 829--833
+ []\OT1/cmr/bx/n/12 Target-variance or-der-ing.[] \OT1/cmr/m/n/12 De-meaned SDs
+ (re-tired 80% au-dit) are 0.215/0.193/0.207/0.096/0.549 m
+ []
+
+
+Overfull \hbox (11.89522pt too wide) in paragraph at lines 864--864
 []\OT1/cmtt/l/it/12 python3 scripts/make_wave33_figures.py          # redesigne
 d main-text figures[] 
  []
 
 
-Overfull \hbox (11.89522pt too wide) in paragraph at lines 772--772
+Overfull \hbox (18.07022pt too wide) in paragraph at lines 864--864
 []\OT1/cmtt/l/it/12 python3 scripts/make_wave33_si_figures.py       # supplemen
-tary figures S1--S9[] 
+tary figures S1--S10[] 
+ []
+
+
+Overfull \hbox (48.94524pt too wide) in paragraph at lines 864--864
+[]\OT1/cmtt/l/it/12 python3 scripts/wave35_targeted_reanalysis.py   # retrospec
+tive dose/selection/stats[] 
+ []
+
+
+Overfull \hbox (48.94524pt too wide) in paragraph at lines 864--864
+[]\OT1/cmtt/l/it/12 python3 scripts/make_wave33_figures.py           # incl. do
+se + S10 severity heatmap[] 
  []
 
 (./supplementary.bbl
 
 Package natbib Warning: Empty `thebibliography' environment on input line 8.
 
-) [20] (./supplementary.aux)
+) [23] (./supplementary.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `supplementary.out' has not changed.
-(rerunfilecheck)             Checksum: 060132E513CCF3783668CB815256EA3D;7155.
+(rerunfilecheck)             Checksum: 393E9B7C79721B449CDD7C41799D2112;7629.
  ) 
 Here is how much of TeX's memory you used:
- 10686 strings out of 479654
- 165700 string characters out of 5883416
- 469735 words of memory out of 5000000
- 28555 multiletter control sequences out of 15000+600000
- 483966 words of font info for 85 fonts, out of 8000000 for 9000
+ 10732 strings out of 479654
+ 166711 string characters out of 5883416
+ 471797 words of memory out of 5000000
+ 28580 multiletter control sequences out of 15000+600000
+ 484583 words of font info for 87 fonts, out of 8000000 for 9000
  309 hyphenation exceptions out of 8191
- 60i,12n,63p,781b,404s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 60i,12n,63p,834b,404s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texlive/texmf-di
@@ -737,10 +787,10 @@ ist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/share/texlive/texmf-dist/fo
 nts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texlive/texmf-dist/fonts/ty
 pe1/public/amsfonts/symbols/msbm10.pfb></usr/share/texmf/fonts/type1/public/cm-
 super/sfrm1200.pfb>
-Output written on supplementary.pdf (20 pages, 473590 bytes).
+Output written on supplementary.pdf (23 pages, 527426 bytes).
 PDF statistics:
- 525 PDF objects out of 1000 (max. 8388607)
- 387 compressed objects within 4 object streams
- 73 named destinations out of 1000 (max. 500000)
- 262 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 596 PDF objects out of 1000 (max. 8388607)
+ 432 compressed objects within 5 object streams
+ 86 named destinations out of 1000 (max. 500000)
+ 288 words of extra memory for PDF output out of 10000 (max. 10000000)
 

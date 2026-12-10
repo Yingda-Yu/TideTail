@@ -5,31 +5,43 @@ This study examined whether conditional generative augmentation improves
 extreme-event forecasting of the non-tidal coastal water-level residual.
 Across five regions, two forecasting architectures and a matched
 augmentation design, the answer is conditional rather than universal.
-Twelve of 20 pre-specified contrasts survive Bonferroni correction under
-the primary within-region event-unit analysis, with six improvements and
-six degradations. The strongest regional contrast is between Southeast
-Australia, where all four evaluated cells improve, and Thames/North Sea,
-where all four worsen. These results describe region-specific event units;
-they do not establish independence across meteorological storms affecting
-multiple regions.
+Twelve of 20 protocol-frozen contrasts survive Bonferroni correction under
+the primary unit-level analysis, with six improvements and six
+degradations; at the informative 336\,h grouping only 8 survive, and the
+Thames cluster test cannot reach the corrected threshold with seven
+groups. The strongest regional contrast is between Southeast Australia,
+where all four evaluated cells improve, and Thames/North Sea, where all
+four worsen. These results describe region-specific event units; they do
+not establish independence across meteorological storms affecting
+multiple regions, and target-dispersion and tide-reference differences
+remain viable rival explanations for the sign pattern.
 
 The evaluated generator-fidelity metrics do not reliably rank downstream
 predictive utility in this experimental programme. Numerical checkpoint
-compatibility is not scientific fidelity, and the extreme-stratum results
-remain partly rejected and largely inconclusive. Validation-error-based
-selection is close to the retrospective test-set oracle in nine of ten
-region--seed cells, but the Gulf Coast seed-42 failure demonstrates that
-validation selection is fallible, particularly when its all-window
-objective differs from the event-span test endpoint.
+compatibility is not scientific fidelity. At event level no Flow Matching
+cell is accepted, four of ten per family carry an explicit historical
+gate rejection, and all remain underpowered (2--3 events); the evaluated
+legacy metrics do not rank utility, with only two distinct fidelity
+vectors per region. Validation-error-based selection has lower mean
+regret than random or fixed alternatives but mixed null evidence, and the
+Gulf Coast seed-42 failure demonstrates that it is fallible, particularly
+when its all-window objective differs from the event-span test endpoint.
+An exploratory dose audit finds signed-effect amplification in 8 of 10
+region--architecture series, with two GRU exceptions; this is a hypothesis,
+not a causal or confirmatory dose--response law.
 
 The contribution is an event-aware, budget-matched evaluation and a
 validation-driven analysis of when synthetic data should be used in a
-scientific forecasting pipeline. The evidence supports evaluating
-augmentation by its downstream task value rather than by distributional
-scores alone. It does not establish a new generative architecture,
-universal augmentation benefit, a causal physical explanation,
-prospective validation or operational storm-surge forecasting. An
-untouched future-period evaluation, broader generator-seed coverage and
-more powerful event-level tail diagnostics are necessary next steps before
+scientific forecasting pipeline, complementing prior evidence of
+architecture-dependent augmentation effects and fidelity--utility
+divergence in generic time-series, image and tabular settings. The
+evidence supports evaluating augmentation by its downstream task value
+rather than by distributional scores alone or at one operating dose. It
+does not establish a new generative architecture, universal augmentation
+benefit, priority for any individual evaluation component, a causal
+physical explanation, prospective validation or operational storm-surge
+forecasting. An untouched future-period evaluation, broader
+generator-seed coverage, dose-resolved non-generative controls and more
+powerful event-level tail diagnostics are necessary next steps before
 these findings can be generalised beyond the five regions and protocols
 studied here.

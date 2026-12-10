@@ -18,49 +18,56 @@ One convention divergence: the \emph{selection criterion} is validation
 validation error is the only pre-test quantity, and the regret quantifies
 its consequences.
 
-\subsection{Result: near-oracle in 9 of 10 cells, one instructive failure}
+\subsection{Result: low mean regret, one large failure, mixed null evidence}
 \label{subsec:selection-result}
 
-Figure~\ref{fig:selection} overlays the selection decisions on
-the 50 matched cells (6--15 EP-0 units per region--seed cell,
-Section~\ref{subsec:matched-design}). \textbf{In 9 of 10 region--seed
-cells the validation-only rule selects a policy whose retrospective EP-0
-error is within $0.0024$~m of the best-on-test policy}; the regrets are
-descriptive diagnostics without uncertainty intervals --- at 6--15 units
-per cell a single event moves a regret materially. Flow Matching is
-selected in 6 of 10 cells (Charleston both, NY Bight both, US Gulf both);
-the rule diversifies to S1u25 (Thames ds42), S0 (Thames ds99,
-SE-Australia ds99) and S1e25 (SE-Australia ds42) where validation says
-so.
+Figure~\ref{fig:selection} summarises the 50 matched cells (6--15 EP-0
+units per region--seed). \textbf{9 of 10 selected policies are within $2.5$~mm of the test oracle} (in 8 of 10 within 2.4~mm; largest non-failure
+regret 2.425~mm); the tenth is the 16.97~mm Gulf failure below. Regrets
+are descriptive and the oracle is the in-sample minimum of five noisy
+estimates. FM is selected in six cells; the rule diversifies in the other
+four (S1u25, S0 twice, S1e25).
+
+Mean regret is \textbf{2.07~mm}, versus 9.10~mm for expected uniform-random
+choice, 9.61~mm for always real-only and 3.63~mm for always FM; much of the
+advantage is avoiding Thames FM, worst on validation in both seeds. Under
+a 200,000-draw uniform-random null on observed test errors,
+$P(\text{mean regret}\le2.07\text{ mm})=0.140$, while
+$P(\ge9$ cells within 2.5~mm$)=0.047$ (full distribution and correlations
+in Supplementary Section~S9). Mean-regret superiority is therefore not
+unusual at 5\%, and the count statistic is marginal; the null ignores EP-0
+sampling error and is misspecified because validation/test errors
+correlate strongly. We call selection \emph{informative but fallible}.
+Only the pre-declared all-window criterion is stored; no validation
+event-span values exist and no alternative rule was tuned.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/W33_fig6_selection.pdf}
-\caption{Validation-based selection over the 50 matched cells (RQ4). Rows
-are the ten region--seed cells; columns are the five strategies.
-(a) 2021 validation all-window MAE (m) --- the selection criterion --- with
-the validation-selected policy boxed in each row. (b) Retrospective test
-EP-0 event-span unit MAE (mm) with the validation-selected policy boxed
-(solid) and the test-oracle policy marked (teal dashed); agreement of the
-two boxes in a row means zero regret. (c) Oracle regret of the
-validation-selected policy in millimetres against the 2.4\,mm reference
-line: nine cells fall at or below the line, and the one failure --- US
-Gulf Coast downstream seed 42, where validation selected S3fm25 while
-real-only S0 was best on test --- is highlighted. Regret values are
-descriptive diagnostics on 6--15 event units per cell.}
+\caption{Validation-based selection over the 50 matched cells (RQ4).
+Columns are the ten region--downstream-seed cells; rows are the five
+strategies. (a) 2021 validation all-window MAE (m) --- the selection
+criterion --- with the selected policy boxed. (b) Retrospective test EP-0
+event-span unit MAE (mm) with the selected policy boxed (solid) and the
+test-oracle policy marked (teal dashed); agreement in a column means zero
+regret. (c) Oracle regret of the selected policy in millimetres against
+the 2.5\,mm reference line; diamonds mark the per-cell expected regret of
+uniform random selection. Nine cells are at or below 2.5\,mm (eight at or
+below 2.4\,mm); the single failure --- US Gulf Coast ds42, where validation
+selected S3fm25 while real-only S0 was best on test --- is highlighted.
+Regret values are descriptive diagnostics on 6--15 event units per cell;
+the oracle is non-deployable and in-sample optimistic.}
 \label{fig:selection}
 \end{figure}
 
-\paragraph{The tenth cell.} US Gulf Coast ds42 is the failure: validation
-selects S3fm25 (validation all-window MAE $0.0927$~m, comfortably the
-best of five strategies), but on the retrospective test the selected
-policy scores $0.1515$~m against $0.1345$~m for real-only S0 --- a regret
-of $+0.0170$~m, \emph{worse than not augmenting at all}. The validation
-signal was not noisy; it was \emph{wrong}: the synthetic windows fit the
-2021 validation distribution well while degrading event-span accuracy on
-2022--2024 events. Validation-driven selection recovers the right policy
-almost always, \emph{not} always --- a stronger, more transferable
-statement than any fidelity ranking in Section~\ref{sec:fidelity-utility}.
+\paragraph{The tenth cell.} Gulf ds42 selects S3fm25 (validation
+$0.0927$~m, 6.4~mm below the next strategy) but scores $0.1515$~m on test
+versus $0.1345$~m for S0: $+16.97$~mm regret, worse than no augmentation.
+No per-event post-mortem or validation event-span values exist, so no
+mechanism is claimed. Gulf S0 itself varies by 33.2~mm across downstream
+seeds, exceeding the regret; and one failure in ten gives a
+Clopper--Pearson 95\% interval of roughly 0.3--44.5\%. ``9/10'' is not a
+precise reliability estimate.
 
 \subsection{Corrected seed robustness}
 \label{sec:selection-seed}
@@ -76,60 +83,31 @@ ${\sim}+0.006$--$0.011$~m; the earlier comparison mostly measured the
 unmatched budget, not seed sensitivity. The historical artifact is
 preserved and labelled; supplementary Section~S6 records the withdrawal.
 
-\paragraph{Corrected design.} The corrected comparison uses the exact
-25\% matched budget of Section~\ref{subsec:matched-design} and \textbf{four
-generator seeds}: the existing seed 42 (imported from the matched-budget
-study's frozen predictions, SHA-traced) plus three new predetermined seeds
-$\{2, 3, 5\}$, each trained with the \emph{same} two-epoch, batch-256,
-lr-$10^{-3}$ recipe that produced the seed-42 lineage
-(SHA256-recorded) --- recipe-homogeneous, though not the
-benchmark's ten-epoch fairness contract (Section~\ref{subsec:generators}).
-Each generator seed is crossed with downstream seeds $\{42,
-99\}$: six new cells per region plus the two seed-42 references,
-evaluated in Charleston (beneficial) and Thames/North Sea (harmful).
-Inference adds a storm-group
-cluster-block CI alongside the per-unit bootstrap CI. A grouping-level
-caveat: at 48\,h the rule merges \emph{no} units (group counts equal the
-eligible unit counts, 13 in Charleston, 8 in Thames), so the 48\,h
-cluster CI merely re-runs the per-unit bootstrap and is
-not independent cluster-robustness evidence. A post-hoc
-sensitivity check on the same frozen per-event differences
-(\texttt{p3\_storm\_group\_sensitivity.json}) shows that a 168\,h rule
-also merges nothing and only the 336\,h rule produces actual merging
-(9 groups in Charleston, 5 in Thames). At 336\,h all eight cells keep
-their sign in both regions, the Charleston CI-exclusion count drops to
-4/6 new cells and the Thames count stays 5/6, with Thames at the
-five-group floor --- too few clusters for confident cluster-level
-inference. We therefore report the per-unit CI as primary, mark
-cluster-level sensitivity as direction-only, and make no
-cluster-robustness claim at a grouping level that was not actually
-merged.
+\paragraph{Corrected design.} The corrected comparison uses the exact 25\%
+budget, four generator seeds (42 plus predetermined $\{2, 3, 5\}$), the
+same two-epoch recipe as the seed-42 lineage (not the benchmark's
+ten-epoch contract), downstream seeds $\{42,99\}$, and Charleston and
+Thames only. At 48\,h the rule merges \emph{no} units, and 168\,h also
+merges nothing, so those ``cluster'' CIs are unit bootstraps, not
+independent clustering evidence;
+only post-hoc 336\,h merging is real (9 Charleston groups, 5 Thames).
+All cells keep their sign at 336\,h; CI exclusions drop to 4/6 in
+Charleston and remain 5/6 in Thames, whose five groups are at the
+estimability floor. Per-unit CIs are primary and cluster sensitivity is
+direction-only.
 
-\paragraph{Result 1: direction robustness.} Both regional effects are
-\textbf{direction-robust across all four generator seeds and both
-downstream seeds} (Figure~\ref{fig:arch-severity}c):
-\textbf{Charleston: 8/8 cells negative} --- the six new cells give deltas
-$-0.0063$ to $-0.0228$~m, five of six with unit-bootstrap CIs excluding
-zero; at the 336\,h grouping (9 clusters) 4/6 new cells remain
-CI-excluding-zero and every cell keeps its sign. \textbf{Thames: 8/8 cells positive}
---- the six new cells give $+0.0064$ to $+0.0113$~m, five of six with
-unit-bootstrap CIs excluding zero (GS3/ds42 crosses zero); at the 336\,h
-grouping (5 clusters, at the estimability floor) 5/6 new cells still
-exclude zero and every cell keeps its sign, but cluster-level inference
-at this granularity is marked inconclusive. The Thames harm is small
-under the matched budget but direction-stable in every cell.
-
-\paragraph{Result 2: variance decomposition.} Where the effect is
-beneficial (Charleston), \textbf{downstream-initialisation variance
-dominates generator-seed variance}: $\mathrm{Var}_{\text{downstream}} =
-1.8\times10^{-5}$ versus $\mathrm{Var}_{\text{generator}} =
-8.8\times10^{-6}$. Where the effect is harmful (Thames), generator-seed
-variance is vanishingly small ($4.0\times10^{-7}$; downstream variance
-$3.8\times10^{-9}$) --- the harm is a property of the region and the
-augmentation content, not of any particular random draw. Practically:
-single-generator-seed augmentation studies are uninterpretable exactly
-where augmentation helps; where it harms, the sign is not a seed artefact
-and will not be re-tuned away.
+\paragraph{Results.} Both effects are direction-robust across all four
+generator seeds and both downstream seeds (Figure~\ref{fig:arch-severity}b):
+\textbf{Charleston: 8/8 cells negative} (new-cell deltas $-0.0063$ to
+$-0.0228$~m; five of six with unit-bootstrap CIs excluding zero; 4/6 at
+336\,h) and \textbf{Thames: 8/8 cells positive} ($+0.0064$ to $+0.0113$~m;
+five of six excluding zero; 5/6 at 336\,h,
+cluster inference inconclusive). Variance components from three
+generator-seed and two downstream-seed means suggest downstream
+initialisation dominates in Charleston ($1.8\times10^{-5}$ versus
+$8.8\times10^{-6}$) while generator-seed variance is small in Thames
+($4.0\times10^{-7}$ versus $3.8\times10^{-9}$ downstream), but with 1--2
+degrees of freedom and no intervals these ratios are qualitative only.
 
 \paragraph{Scope.} The seed-robustness design covers one generator family
 (standard Flow Matching, two-epoch recipe) in Charleston and Thames at the

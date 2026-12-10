@@ -638,8 +638,12 @@ is declared rather than hidden:
     The selection rule of Study D optimises validation \textbf{all-window}
     error (the EP-3 convention on validation data) while the headline is
     EP-0 on the retrospective test; the oracle-regret diagnostic exists
-    precisely to quantify what this divergence costs, and it costs
-    $\le 0.0024$~m in 9 of 10 cells (US Gulf ds42: $+0.0170$~m).
+    precisely to quantify what this divergence costs. Mean regret over
+    the ten cells is 2.07~mm (random-choice expectation 9.10~mm; always-FM
+    3.63~mm); nine cells are within 2.5~mm, eight within 2.4~mm, and US
+    Gulf ds42 contributes $+0.0170$~m. The validation criterion is the
+    only selection rule stored or evaluated; no validation EP-0 values
+    exist in the frozen artifact, and no alternative rule was tuned.
 \end{itemize}
 Threshold-event metrics (precision/recall/FPR/FAR) are auxiliary; FPR
 follows FP/(FP+TN), not FP/(TP+FP) (the latter is FAR). All threshold
@@ -673,13 +677,16 @@ which are annotated, not deleted, so the error remains traceable.
     subtraction and reports them separately.
     \item \textbf{Storm-group clustering granularity.} The per-unit
     sign-flip null assumes joint exchangeability of the delta vector, which
-    same-storm clustering violates (inter-cluster gaps below the 168\,h
-    declustering gap occur in three of five regions). The cluster-level
-    re-analysis reproduces the 12/20 and 4/10 headline counts; at the
-    coarser 336\,h sensitivity grouping the Thames effects weaken (8/20)
-    and no physics-primary contrast survives. The 168\,h rule is the
-    pre-specified granularity; all 2022--2024 inference is retrospective at
-    every granularity.
+    same-storm clustering can violate. At 168\,h the grouping actually
+    merges no units in four of five primary regions and only two of 32
+    Thames units, so the reproduced 12/20 count is effectively unit-level;
+    at the coarser 336\,h grouping only 8/20 survive and no physics-primary
+    contrast survives. Thames then has seven groups, whose exact sign-flip
+    resolution $1/2^7=0.0078$ exceeds the Bonferroni threshold 0.0025, so
+    cluster-level significance is structurally unattainable there. The
+    168\,h rule was fixed internally before the aggregate results; all
+    2022--2024 inference is retrospective at every granularity, and the
+    336\,h rule is a post-hoc sensitivity analysis.
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -708,8 +715,12 @@ same immutable artifacts.
 Windows are scored on the full metric panel: generated/real scale and range
 ratios, Wasserstein-1 distance, mean bias, $q95$ and $q99$ exceedance
 ratios, autocorrelation RMSE, power-spectral deviation, peak KS statistic,
-peak timing and duration errors, sample diversity, exact and near-duplicate
-ratios, and nearest-neighbour distance to the training set. Each checkpoint
+peak-timing MAE, sample diversity, exact and near-duplicate ratios, and
+nearest-neighbour distance to the training set. No duration, rise/decay
+asymmetry or multi-peak score is computed in the executed evaluation path:
+the rise/decay helper exists in the library but is not called by
+\texttt{quality.evaluate()}, and surge--tide phase interaction is outside
+a residual-only generator's output space. Each checkpoint
 is re-loaded with a strict state-dict load, verified finite, and sampled
 deterministically (three draws per conditioning history; repeat calls
 reproduce identical outputs).
@@ -738,9 +749,87 @@ across the train/validation/test boundaries.
 Under a looser rule merging POT-cluster/TC pairs whose peaks lie within
 $\tau$ hours: $\tau = 24$\,h gives 676 union units ($-0.4\%$), $\tau =
 48$\,h gives 667 ($-1.8\%$), $\tau = 72$\,h gives 665 ($-2.1\%$). The
-frozen matching rule (strict interval overlap, greedy one-to-one,
-deterministic order, no tolerance parameter) is used for all reported
-results.
+frozen matching rule (TC record date inside the POT cluster interval,
+greedy one-to-one, deterministic order) is used for all reported results.
+For the sensitivity sweep only, $\tau$ is a peak-proximity tolerance; the
+primary rule itself has no tolerance parameter.
+
+\subsection{Wave 3.5 retrospective re-analyses}
+\label{sec:si-w35}
+
+Three derived analyses use only frozen artifacts and are explicitly
+\textbf{retrospective/exploratory}: (i) the dose audit over all 120 pairs
+at ratios 0.10/0.25/0.50, with every region, architecture and seed
+reported in Fig.~\ref{fig:si-dose}; (ii) the selection reference/random-null
+audit (200,000 uniform draws, seed 20261210) and failure-rate interval; and
+(iii) the severity Holm recomputation, MDE approximations, cluster counts,
+calendar-adjacency overlap census and target-variance correlation. The
+frozen analysis protocol is \texttt{paper/review/wave35/
+ANALYSIS\_PROTOCOL\_FROZEN.md}; the reproducible script is
+\texttt{scripts/wave35\_targeted\_reanalysis.py}, and its JSON outputs and
+input SHA-256 pins are in \texttt{paper/review/wave35/}. No rule was tuned
+on test outcomes, and none of these analyses is confirmatory.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W35S11_severity_heatmap.pdf}
+\caption{Severity dependence at full print size (formerly main Fig.~7b).
+Spearman $\rho$ between per-event augmentation delta and event peak
+residual for all four arms and five regions. Boxes mark Holm-adjusted
+$p<0.05$ over the 20-cell family using the stored permutation $p$-values:
+8 cells (2 Southeast Australia GRU arms; 6 Charleston/Thames cells).
+Positive values mean the delta increases with severity (benefit shrinks
+or harm grows); negative values mean harm concentrates in weaker events.
+Associational only.}
+\label{fig:si-severity}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/W35_fig8_dose_response.pdf}
+\caption{Exploratory dose--response audit (2024 matched artifact), all five
+regions and both architectures. Points are mean relative EP-0 delta vs
+paired real-only over the four generator/downstream-seed runs at each
+ratio (10/25/50\%); dashed series are non-monotone (NY Bight GRU and SE
+Australia GRU). Eight of ten region--architecture series are strictly
+monotone in the signed effect. No trend significance or causal mechanism
+is claimed: dose was not independently randomised, runs share test units,
+and non-generative controls exist only at 25\%. Artifact:
+\texttt{p1\_fidelity\_utility\_matrix.json}; derived values:
+\texttt{paper/review/wave35/DOSE\_RESPONSE\_RESULTS.json}.}
+\label{fig:si-dose}
+\end{figure}
+
+
+\section{Wave 3.5 detailed re-analysis tables}
+\label{sec:si-w35-tables}
+
+This section reports the complete numbers summarised in the main text.
+All tables are generated from the frozen artifacts by
+\texttt{scripts/wave35\_targeted\_reanalysis.py}; no value is typed by
+hand.
+
+\input{review/wave35/SI_TABLES.tex}
+
+\paragraph{Selection null and correlation.} Over 200,000 uniform random
+selections (seed 20261210), mean regret has mean 9.10~mm, SD 5.82~mm and
+5/50/95\% quantiles 1.41/9.96/17.96~mm. $P(\text{mean regret}\le2.07) =
+0.140$ and $P(\ge9$ cells $\le2.5$~mm$)=0.047$. Validation and test errors
+correlate at pooled Pearson $r=0.934$, Spearman $\rho=0.840$ (mean
+within-cell $\rho=0.63$). The Gulf S0 seed spread is 33.18~mm; the 1/10
+failure Clopper--Pearson interval is [0.25\%, 44.50\%].
+
+\paragraph{Descriptive pooled effects.} On the 2022--2024 primary basis,
+unit-weighted mean deltas in mm are +1.91/+0.87/+1.96/+0.95 for
+standard-GRU/standard-TCN/tail-GRU/tail-TCN (equal-region:
++2.05/+0.89/+2.10/+0.98). On the 2024 matched basis, equal region/run
+mean relative deltas at 10/25/50\% are $-4.35/-8.58/-9.21\%$. These are
+different test bases and neither supports pooled inference.
+
+\paragraph{Target-variance ordering.} Demeaned SDs (retired 80\% audit)
+are 0.215/0.193/0.207/0.096/0.549~m for NY/Gulf/Charleston/SEA/Thames.
+Spearman correlations with mean delta are 0.70 for three arms and 0.90
+for standard TCN ($n=5$; nominal uncorrected $p=0.188$ and $0.037$).
 
 \section{Provenance and reproduction}
 \label{sec:si-provenance}
@@ -767,7 +856,10 @@ python3 scripts/wave27_expanded_eval.py
 python3 scripts/make_wave27_figures.py
 python3 scripts/make_p5_figures.py              # Study D/E figures
 python3 scripts/make_wave33_figures.py          # redesigned main-text figures
-python3 scripts/make_wave33_si_figures.py       # supplementary figures S1--S9
+python3 scripts/make_wave33_si_figures.py       # supplementary figures S1--S10
+python3 scripts/wave35_targeted_reanalysis.py   # retrospective dose/selection/stats
+python3 scripts/make_wave33_figures.py           # incl. dose + S10 severity heatmap
+python3 scripts/verify_manuscript_numbers.py     # 159 assertions
 cd paper && latexmk -pdf main.tex && latexmk -pdf supplementary.tex
 \end{verbatim}
 
