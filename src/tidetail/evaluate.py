@@ -244,6 +244,8 @@ def bootstrap_ci(values: Sequence[float], n_boot: int = 200,
 def _paired_float(value: object) -> float:
     """Convert a supported scalar without confusing overflow with missingness."""
     kind = type(value)
+    if isinstance(value, (np.datetime64, np.timedelta64)):
+        raise TypeError("temporal paired input is unsupported")
     if kind is Decimal:
         if value.is_snan():
             raise ValueError("signaling Decimal NaN is unsupported")
@@ -271,7 +273,10 @@ def _paired_float(value: object) -> float:
 
 
 def _paired_values(values: Sequence[float]) -> np.ma.MaskedArray:
-    """Convert only unmasked elements; never evaluate masked payloads."""
+    """Reject temporal dtype before conversion; skip masked object payloads."""
+    dtype = getattr(values, "dtype", None)
+    if getattr(dtype, "kind", None) in ("M", "m"):
+        raise TypeError("temporal paired input dtype is unsupported")
     raw = np.ma.asarray(values, dtype=object)
     if raw.ndim != 1:
         raise ValueError("paired inputs must be one-dimensional event sequences")
@@ -294,12 +299,14 @@ def paired_bootstrap_diff(values_a: Sequence[float], values_b: Sequence[float],
     Nonfinite or explicitly masked values exclude the event from both methods.
     Unmasked scalar types are bool, int, float, Decimal, Fraction, and NumPy
     boolean/integer/floating scalars. Conversion to float64 can lose precision;
-    finite inputs that overflow it raise FloatingPointError. Masked payloads are
-    not inspected. Other scalar types are rejected.
+    finite inputs that overflow it raise FloatingPointError. Temporal array dtypes
+    are rejected even when masked; unmasked temporal scalar values are rejected.
+    Masked object payloads are not inspected. Other scalar types are rejected.
     n_boot must be a positive integer and 0 < alpha < 1 after conversion.
     Nonfinite difference, mean, or bootstrap quantile raises FloatingPointError.
     """
-    if isinstance(n_boot, (bool, np.bool_)) or not isinstance(n_boot, (int, np.integer)):
+    if (isinstance(n_boot, (bool, np.bool_, np.timedelta64))
+            or not isinstance(n_boot, (int, np.integer))):
         raise TypeError("n_boot must be a positive integer")
     if n_boot <= 0:
         raise ValueError("n_boot must be a positive integer")
