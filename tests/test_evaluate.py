@@ -8,7 +8,10 @@ All tests run with PYTHONPATH=src python3 -m pytest tests/test_evaluate.py -v
 """
 from __future__ import annotations
 
+from decimal import Decimal
+from fractions import Fraction
 import numpy as np
+import pytest
 
 from tidetail.evaluate import (
     bootstrap_ci,
@@ -218,6 +221,177 @@ class TestBootstrapCI:
         # All resampled means of constant -1 are exactly -1
         assert abs(result["diff_lo"] - (-1.0)) < 1e-12
         assert abs(result["diff_hi"] - (-1.0)) < 1e-12
+
+
+class TestPairedBootstrapAlignment:
+    def test_explicit_mask_preserved_when_both_methods_exclude_a_pair(self):
+        a = np.ma.array([999, 10, 20, 30], mask=[True, False, False, False])
+        b = np.ma.array([0, 10, 20, 30], mask=[True, False, False, False])
+        result = paired_bootstrap_diff(a, b, n_boot=50, seed=7)
+        assert result == {"diff_mean": 0.0, "diff_lo": 0.0, "diff_hi": 0.0, "n_pairs": 3.0}
+
+    def test_explicit_masks_exclude_pairs_jointly_with_nonfinite_values(self):
+        a = np.ma.array([999, 10, 20, 30, np.inf, 50],
+                        mask=[True, False, False, False, False, False])
+        b = np.ma.array([0, 10, 20, 30, 40, -999],
+                        mask=[False, False, False, False, False, True])
+        result = paired_bootstrap_diff(a, b, n_boot=50, seed=7)
+        assert result == {"diff_mean": 0.0, "diff_lo": 0.0, "diff_hi": 0.0, "n_pairs": 3.0}
+
+    @pytest.mark.parametrize("missing", [np.nan, np.inf, -np.inf])
+    def test_asymmetric_missing_events_preserve_pairs(self, missing):
+        result = paired_bootstrap_diff(
+            [missing, 10, 20, 30, 40], [0, 10, 20, 30, missing],
+            n_boot=50, seed=7,
+        )
+        assert result == {
+            "diff_mean": 0.0, "diff_lo": 0.0, "diff_hi": 0.0, "n_pairs": 3.0,
+        }
+
+    @pytest.mark.parametrize(
+        "a,b,n_pairs",
+        [
+            ([1, np.nan, 3, 4], [1, 2, np.nan, 4], 2.0),
+            ([np.nan, 1, np.nan, 2, np.nan, 3],
+             [1, np.nan, 2, np.nan, 3, np.nan], 0.0),
+            ([], [], 0.0),
+        ],
+    )
+    def test_insufficient_complete_pairs_return_nan(self, a, b, n_pairs):
+        result = paired_bootstrap_diff(a, b, n_boot=50, seed=7)
+        assert result["n_pairs"] == n_pairs
+        assert all(np.isnan(result[key]) for key in ("diff_mean", "diff_lo", "diff_hi"))
+
+    @pytest.mark.parametrize(
+        "a,b", [([1, 2, 3, 4], [1, 2, 3]), ([1, 2, 3], [1, 2, 3, 4])],
+    )
+    def test_unequal_event_counts_are_rejected(self, a, b):
+        with pytest.raises(ValueError):
+            paired_bootstrap_diff(a, b, n_boot=50, seed=7)
+
+    def test_non_vector_event_inputs_are_rejected(self):
+        with pytest.raises(ValueError):
+            paired_bootstrap_diff([[1], [2], [3]], [[1], [2], [3]], n_boot=50, seed=7)
+
+
+class TestPairedBootstrapInputValidation:
+    @pytest.mark.parametrize("value", [Decimal("1e400"), 10**400, Fraction(10**400, 3)])
+    def test_finite_values_overflowing_float64_are_rejected(self, value):
+        with np.errstate(all="raise"):
+            with pytest.raises(FloatingPointError, match="overflows float64"):
+                paired_bootstrap_diff([value, 1, 2, 3], [0, 1, 2, 3], n_boot=3)
+            np.testing.assert_equal(np.geterr()["over"], "raise")
+
+    def test_wide_float_overflow_rejected_when_available(self):
+        if np.finfo(np.longdouble).max <= np.finfo(np.float64).max:
+            pytest.skip("longdouble has no wider exponent range")
+        wide = np.longdouble("1e400")
+        with np.errstate(all="raise"):
+            with pytest.raises(FloatingPointError, match="overflows float64"):
+                paired_bootstrap_diff([wide, 1, 2, 3], [0, 1, 2, 3], n_boot=3)
+
+    def test_masked_bad_payload_is_not_converted(self):
+        class BadPayload:
+            def __float__(self):
+                raise AssertionError("masked payload was evaluated")
+
+        a = np.ma.array([10**400, BadPayload(), 1, 2, 3],
+                        mask=[True, True, False, False, False], dtype=object)
+        result = paired_bootstrap_diff(a, [0, 0, 1, 2, 3], n_boot=3)
+        np.testing.assert_equal(result["n_pairs"], 3.0)
+        np.testing.assert_equal(result["diff_mean"], 0.0)
+
+    def test_unmasked_invalid_payload_is_not_hidden_by_other_side_mask(self):
+        a = np.ma.array([0, 1, 2, 3], mask=[True, False, False, False])
+        with pytest.raises(FloatingPointError, match="overflows float64"):
+            paired_bootstrap_diff(a, [Decimal("1e400"), 1, 2, 3], n_boot=3)
+
+    @pytest.mark.parametrize("value", ["1", None, object(), 1+0j, Decimal("sNaN")])
+    def test_unclassifiable_or_unsupported_values_rejected(self, value):
+        with pytest.raises((ValueError, TypeError, FloatingPointError)):
+            paired_bootstrap_diff([value, 1, 2, 3], [0, 1, 2, 3], n_boot=3)
+
+    def test_supported_numeric_types_and_nonfinite_values(self):
+        a = [1, 2.0, np.float32(3), np.int64(4), Decimal("5.0"), Fraction(6, 1),
+             Decimal("NaN"), np.inf]
+        b = [1, 2, 3, 4, 5, 6, 7, 8]
+        result = paired_bootstrap_diff(a, b, n_boot=np.int64(3), alpha=0.05)
+        np.testing.assert_equal(result["n_pairs"], 6.0)
+        np.testing.assert_equal(result["diff_mean"], 0.0)
+
+    def test_finite_underflow_stays_a_pair_and_decimal_infinity_is_missing(self):
+        result = paired_bootstrap_diff(
+            [Decimal("1e-400"), 1, 2, 3, Decimal("Infinity")],
+            [0, 1, 2, 3, 4], n_boot=3, alpha=Fraction(1, 20),
+        )
+        np.testing.assert_equal(result["n_pairs"], 4.0)
+        np.testing.assert_equal(result["diff_mean"], 0.0)
+
+    def test_alpha_out_of_range_is_rejected_for_sufficient_pairs(self):
+        with pytest.raises(ValueError, match="alpha"):
+            paired_bootstrap_diff([1, 2, 3], [1, 2, 3], n_boot=3, alpha=1.5)
+
+    @pytest.mark.parametrize("alpha", [1.5, 0, 1, -0.1, np.nan, np.inf, True, "0.05", Decimal("1e-400")])
+    def test_invalid_alpha_rejected_even_with_too_few_pairs(self, alpha):
+        with pytest.raises((ValueError, TypeError, FloatingPointError)):
+            paired_bootstrap_diff([1], [1], n_boot=1, alpha=alpha)
+
+    @pytest.mark.parametrize("n_boot", [0, -1, 1.0, True, np.bool_(True), None, "5"])
+    def test_invalid_n_boot_rejected_even_with_too_few_pairs(self, n_boot):
+        with pytest.raises((ValueError, TypeError)):
+            paired_bootstrap_diff([1], [1], n_boot=n_boot)
+
+
+class TestPairedBootstrapArithmetic:
+    def test_insufficient_pairs_remain_undefined_without_arithmetic(self):
+        result = paired_bootstrap_diff([1e308] * 2, [-1e308] * 2, n_boot=5)
+        np.testing.assert_equal(result["n_pairs"], 2.0)
+        np.testing.assert_equal(
+            np.isnan([result["diff_mean"], result["diff_lo"], result["diff_hi"]]),
+            [True, True, True],
+        )
+
+    def test_nonfinite_difference_from_finite_operands_fails_closed(self):
+        with pytest.raises(FloatingPointError, match="paired differences"):
+            paired_bootstrap_diff([1e308] * 3, [-1e308] * 3, n_boot=5)
+
+    def test_nonfinite_observed_mean_fails_closed(self):
+        with pytest.raises(FloatingPointError, match="observed mean"):
+            paired_bootstrap_diff([1e308] * 3, [0.0] * 3, n_boot=5)
+
+    def test_nonfinite_bootstrap_mean_fails_closed(self, monkeypatch):
+        class RepeatingFirst:
+            def integers(self, low, high, size):
+                return np.zeros(size, dtype=int)
+
+        monkeypatch.setattr(np.random, "default_rng", lambda seed: RepeatingFirst())
+        with pytest.raises(FloatingPointError, match="bootstrap mean"):
+            paired_bootstrap_diff([1e308, -1e308, 0.0], [0.0] * 3, n_boot=1)
+
+    def test_nonfinite_quantile_fails_closed(self, monkeypatch):
+        monkeypatch.setattr(np, "quantile", lambda *args, **kwargs: float("nan"))
+        with pytest.raises(FloatingPointError, match="bootstrap quantile"):
+            paired_bootstrap_diff([1.0, 2.0, 3.0], [0.0] * 3, n_boot=5)
+
+    def test_global_numpy_raise_policy_does_not_change_failure_class(self):
+        with np.errstate(over="raise", invalid="raise"):
+            with pytest.raises(FloatingPointError, match="paired differences"):
+                paired_bootstrap_diff([1e308] * 3, [-1e308] * 3, n_boot=5)
+            np.testing.assert_equal(np.geterr()["over"], "raise")
+            np.testing.assert_equal(np.geterr()["invalid"], "raise")
+
+    def test_finite_seeded_result_keeps_original_bootstrap_algorithm(self):
+        a = np.array([4.0, 6.0, 8.0, 12.0])
+        b = np.array([5.0, 6.0, 10.0, 9.0])
+        diffs = a-b
+        rng = np.random.default_rng(7)
+        samples = sorted(float(np.mean(diffs[rng.integers(0, 4, size=4)]))
+                         for _ in range(50))
+        expected = [float(np.mean(diffs)), float(np.quantile(samples, 0.025)),
+                    float(np.quantile(samples, 0.975)), 4.0]
+        result = paired_bootstrap_diff(a, b, n_boot=50, seed=7)
+        np.testing.assert_equal([result["diff_mean"], result["diff_lo"],
+                                 result["diff_hi"], result["n_pairs"]], expected)
 
 
 # ==========================================================================
