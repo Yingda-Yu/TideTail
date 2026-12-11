@@ -275,6 +275,74 @@ class TestPairedBootstrapAlignment:
 
 
 class TestPairedBootstrapInputValidation:
+    @pytest.mark.parametrize('kind', ['timedelta64', 'datetime64'])
+    @pytest.mark.parametrize('unit', ['D', 's', 'ms', 'us', 'ns'])
+    @pytest.mark.parametrize('side', ['a', 'b'])
+    def test_temporal_array_rejected_before_object_conversion(self, kind, unit, side):
+        temporal = np.array([1, 2, 3], dtype=f'{kind}[{unit}]')
+        numeric = np.array([1., 2., 3.])
+        a, b = (temporal, numeric) if side == 'a' else (numeric, temporal)
+        with pytest.raises(TypeError, match='temporal'):
+            paired_bootstrap_diff(a, b, n_boot=3)
+
+    @pytest.mark.parametrize('kind', ['timedelta64', 'datetime64'])
+    @pytest.mark.parametrize('unit', ['D', 'ns'])
+    @pytest.mark.parametrize('mask', [[True, False, False], [True, True, True]])
+    def test_temporal_dtype_rejected_including_masked_nat(self, kind, unit, mask):
+        temporal = np.ma.array(np.array(['NaT', 1, 2], dtype=f'{kind}[{unit}]'), mask=mask)
+        with pytest.raises(TypeError, match='temporal'):
+            paired_bootstrap_diff(temporal, [0, 1, 2], n_boot=3)
+
+    @pytest.mark.parametrize('kind', ['timedelta64', 'datetime64'])
+    @pytest.mark.parametrize('unit', ['D', 'ns'])
+    def test_unmasked_nat_and_zero_dimensional_masked_temporal_rejected(self, kind, unit):
+        temporal = np.array(['NaT', 1, 2], dtype=f'{kind}[{unit}]')
+        with pytest.raises(TypeError, match='temporal'):
+            paired_bootstrap_diff(temporal, [float('nan'), 1, 2], n_boot=3)
+        masked_scalar = np.ma.array(temporal[1], mask=True)
+        with pytest.raises(TypeError, match='temporal'):
+            paired_bootstrap_diff(masked_scalar, [0, 1, 2], n_boot=3)
+
+    @pytest.mark.parametrize('value', [np.timedelta64(1, 'ns'), np.timedelta64(1, 'D'),
+                                       np.timedelta64('NaT'), np.datetime64('2020-01-01', 'ns'),
+                                       np.datetime64('2020-01-01', 'D'), np.datetime64('NaT')])
+    @pytest.mark.parametrize('container', ['list', 'object', 'scalar'])
+    def test_temporal_scalar_rejected(self, value, container):
+        if container == 'list':
+            values = [value, 1, 2]
+        elif container == 'object':
+            values = np.array([value, 1, 2], dtype=object)
+        else:
+            values = value
+        with pytest.raises(TypeError, match='temporal'):
+            paired_bootstrap_diff(values, [0, 1, 2], n_boot=3)
+
+    def test_temporal_object_payload_masked_on_own_side_is_not_inspected(self):
+        a = np.ma.array([np.timedelta64(2, 'ns'), 1, 2, 3], dtype=object,
+                        mask=[True, False, False, False])
+        result = paired_bootstrap_diff(a, [0, 1, 2, 3], n_boot=3, seed=7)
+        np.testing.assert_equal(result, {'diff_mean': 0., 'diff_lo': 0.,
+                                        'diff_hi': 0., 'n_pairs': 3.})
+
+    def test_unmasked_temporal_object_not_hidden_by_opposite_mask(self):
+        a = np.ma.array([0, 1, 2, 3], mask=[True, False, False, False])
+        b = np.array([np.timedelta64(2, 'ns'), 1, 2, 3], dtype=object)
+        with pytest.raises(TypeError, match='temporal'):
+            paired_bootstrap_diff(a, b, n_boot=3)
+
+    @pytest.mark.parametrize('argument', ['alpha', 'n_boot'])
+    def test_temporal_parameters_are_rejected(self, argument):
+        kwargs = {argument: np.timedelta64(1, 'ns')}
+        with pytest.raises(TypeError):
+            paired_bootstrap_diff([1, 2, 3], [1, 2, 3], **kwargs)
+
+    @pytest.mark.parametrize('dtype', [np.int32, np.int64, np.float32, np.float64, object])
+    def test_unitless_numeric_arrays_preserve_pairing(self, dtype):
+        a = np.array([1, 3, 5, 7], dtype=dtype)
+        b = np.array([0, 2, 4, 6], dtype=dtype)
+        expected = {'diff_mean': 1., 'diff_lo': 1., 'diff_hi': 1., 'n_pairs': 4.}
+        np.testing.assert_equal(paired_bootstrap_diff(a, b, n_boot=20, seed=7), expected)
+
     @pytest.mark.parametrize("value", [Decimal("1e400"), 10**400, Fraction(10**400, 3)])
     def test_finite_values_overflowing_float64_are_rejected(self, value):
         with np.errstate(all="raise"):
