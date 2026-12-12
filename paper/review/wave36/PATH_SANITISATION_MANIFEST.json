@@ -1,0 +1,71 @@
+[
+  {
+    "file": "data/results/wave17_baselines_v2.json",
+    "sha256_original": "b6c378172987d74c7ac2830c472e1fd6cb2ad2fb4f0767960987eba90a689905",
+    "sha256_anonymous": "4dfcf16c175ec40d8d4ba518baa215f322a0dfd3cae3fab94cd6abd7b0078082",
+    "non_path_content_identical": true
+  },
+  {
+    "file": "data/results/timegrad_96_72.json",
+    "sha256_original": "5db4837ba3d4a0933163ec359352541dcc1ff21c2ee4e485627ee6f1dd09fc9e",
+    "sha256_anonymous": "f2a965f5d33d4851aae43eebd7217f1541eec66ed1c826376f498b022d9be60c",
+    "non_path_content_identical": true
+  },
+  {
+    "file": "data/results/diffusion_ts_96_72.json",
+    "sha256_original": "d4ce35de54cab53fb8a7fc846c9d55c1ec5f18df0e09c538f70cecd8e7613afd",
+    "sha256_anonymous": "dc5dc8c9bef1cd2b391f647f385ddae3ca99f70cab048979adee909916f1fc80",
+    "non_path_content_identical": true
+  },
+  {
+    "file": "data/results/wave17_analysis_v2.json",
+    "sha256_original": "fbd2a36bba1d1825864f6ff160c2673f1612dab040ad0fe2ba505fa334a73caa",
+    "sha256_anonymous": "8aaf69a4c516ad524bde0bb270915f224517bd35ed285bb152aa6972ec561564",
+    "non_path_content_identical": true
+  },
+  {
+    "text_files_modified_count": 40,
+    "text_files_modified": [
+      "tests/test_real_prime_leakage.py",
+      "tests/test_target_semantics_contract.py",
+      "data/results/wave17_analysis_v2.md",
+      "data/results/wave17_baselines_v2.json",
+      "data/results/timegrad_96_72.json",
+      "data/results/diffusion_ts_96_72.json",
+      "data/results/wave17_analysis_v2.json",
+      "scripts/train_generative_models.py",
+      "scripts/tidetail_run.sh",
+      "scripts/audit_prime.py",
+      "scripts/diagnose_ddpm_cpu.py",
+      "scripts/wave28_gen_benchmark.py",
+      "scripts/train_gen_bench.py",
+      "scripts/make_wave33_si_figures.py",
+      "scripts/audit_event_endpoints.py",
+      "scripts/run_a3_flowmatching_augment.py",
+      "scripts/eval_existing_checkpoints.py",
+      "scripts/wave28_physics_fm.py",
+      "scripts/ddpm_oracle_schedule_inference.py",
+      "scripts/prime_baselines.py",
+      "scripts/wave27_physics_fm.py",
+      "scripts/ddpm_schedule_compare.py",
+      "scripts/assign_canonical_storms.py",
+      "scripts/run_a0_baselines.py",
+      "scripts/wave17_pipeline.py",
+      "scripts/_launch_gpu_jobs.sh",
+      "scripts/p1_forecast_endpoints.py",
+      "scripts/verify_era5_readiness.py",
+      "scripts/power_audit.py",
+      "scripts/wave20_pot_storm_bootstrap.py",
+      "scripts/make_multiyear_cohort.py",
+      "scripts/_cds_auth_test.py",
+      "scripts/download_real_data.py",
+      "scripts/train_tail_aware_fm.py",
+      "scripts/download_era5_forcing.py",
+      "scripts/make_wave18_figures.py",
+      "src/tidetail/pilot_data.py",
+      "paper/CLAIMS_LEDGER.md",
+      "paper/supplementary.tex",
+      "paper/main.tex"
+    ]
+  }
+]

@@ -65,8 +65,8 @@ removable with frozen data).
 | W35-32 (R2#6) | R2 **MINOR** | SI lists duration metric never computed | Correct SI; state gate limits | SI S8 now says peak-timing only; rise/decay helper not called; §9 storm-shape limitation | Text | **CLOSED** |
 | W35-33 (R2#7) | R2 **MINOR** | Thames 24.7% windows vs 2.6–2.9% rows unreconciled | Reconcile denominators | §3 implementation note: 2.95% rows retired audit / 24.7% train windows due to clustered long outages; ≤1 h interpolation stated | Text; wave30 counts | **CLOSED** |
 | W35-34 (R2#8) | R2 **MINOR** | "independent POT units" but POT∪TC incl TC-only; 500 km track rule/date match undocumented; "strict overlap" overstates | Correct terminology and rule | §3 + Table 3/Table census captions: region-specific POT∪TC units incl TC-only; 500 km proximity, track- not water-level-validated; TC date inside cluster interval; no tolerance in primary rule | Text | **CLOSED** |
-| W35-35 (R2#9/10/11/12) | R2 **MINOR** | Missing decomposition figure & SI coverage; region rationale implicit; POT thresholds unreported; hourly/interpolation details code-only | Add table/rationale/thresholds/SI note; do not fabricate figure | Added target-semantics table (distance/mean/q95/SD/range), region-admission rationale + missing regimes, per-year q95 ranges in census caption, hourly/interpolation/mask text. The decomposition figure remains **not regenerated** because licensed source CSV absent; registry corrected to say substitution table provided, no fake figure | §3; `FIGURE_REGISTRY.md` update | **CLOSED** (substitute) / **FUTURE-WORK** if raw data restored |
-| W35-36 (R2#13–15) | R2 **OPTIONAL** | Skew-surge companion; report 2.5–2.8× range; state residual-only cannot inject surge–tide interaction | Consider | Range corrected; residual-only phase limit explicit; companion analysis future work | Text | **CLOSED** / **FUTURE-WORK** for companion diagnostic |
+| W35-35 (R2#9/10/11/12) | R2 **MINOR** | Missing decomposition figure & SI coverage; region rationale implicit; POT thresholds unreported; hourly/interpolation details code-only | Add table/rationale/thresholds/SI note; do not fabricate figure | Added target-semantics table (distance/mean/q95/SD/range), region-admission rationale + missing regimes, per-year q95 ranges in census caption, hourly/interpolation/mask text. The decomposition figure remains **not regenerated** because licensed source CSV absent; registry corrected to say substitution table provided, no fake figure | §3; `FIGURE_REGISTRY.md` update | **CLOSED** (substitute); separate follow-up F35-35-FU = FUTURE-WORK if raw data restored |
+| W35-36 (R2#13–15) | R2 **OPTIONAL** | Skew-surge companion; report 2.5–2.8× range; state residual-only cannot inject surge–tide interaction | Consider | Range corrected; residual-only phase limit explicit; companion analysis future work | Text | **CLOSED**; separate follow-up F35-36-FU = FUTURE-WORK for companion diagnostic |
 
 ## D. R3 novelty and R4 adversarial
 
@@ -101,8 +101,18 @@ numbered statistical item (it was inside R1's report but not in the
 consolidated 12 MAJOR list). Entries W35-01…W35-50 therefore cover all 38
 consolidated items plus their sub-items split by required action; the
 numbering is a work-package ledger, not a claim that 50 distinct issues
-were found. Final severity counts after closure are reported in
-`UPDATED_EDITORIAL_DECISION.md` and `RESIDUAL_RISK_REGISTER.md`.
+were found.
+
+**Wave 3.6 count correction:** there are exactly **50 action rows**
+(W35-01…W35-50). Each row now has exactly one primary status:
+**42 CLOSED + 2 CLOSED-BY-EVIDENCE + 4 OWNER-PENDING + 1 FUTURE-WORK +
+1 ACCEPTED-RISK = 50**. Earlier reporting said "44 CLOSED, 4
+OWNER-PENDING, 3 FUTURE-WORK, 1 ACCEPTED-RISK = 52" because W35-35 and
+W35-36 each carried both CLOSED and FUTURE-WORK tokens. Their future
+companion work is now recorded as separate follow-up IDs F35-35-FU and
+F35-36-FU, not as extra action rows; adding those two follow-ups to the
+50 primary rows explains the former 52-token total without changing the
+scientific disposition of either item.
 
 **Completion note for W35-40:** pooled Spearman distribution (42 non-null,
 26 positive/16 negative, max |ρ|=0.265) was verified in the artifact; it

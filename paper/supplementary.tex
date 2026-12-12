@@ -1,3 +1,15 @@
+% Wave 3.6: shared scientific source with identified/anonymous entry points.
+\ifx\tidetailreviewmode\undefined
+  \def\tidetailreviewmode{identified}
+\fi
+\newif\ifanonymousreview
+\def\tidetailanonymous{anonymous}
+\ifx\tidetailreviewmode\tidetailanonymous
+  \anonymousreviewtrue
+\else
+  \anonymousreviewfalse
+\fi
+
 \documentclass[12pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
@@ -7,13 +19,20 @@
 \usepackage[htt]{hyphenat}
 \usepackage{hyperref}
 \usepackage{natbib}
-\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+  pdftitle={Supplementary Information --- Beyond Generative Fidelity},
+  pdfauthor={\ifanonymousreview Anonymous review manuscript\else
+  Yingda Yu, Tong Mengxue and Rong Jia\fi}}
 
 \title{\textbf{Supplementary Information}\\[0.4em]
 \large Beyond Generative Fidelity: When Synthetic Data Helps
 Extreme-Event Forecasting in Scientific Machine Learning}
 
-\author{Yingda Yu \and Tong Mengxue \and Rong Jia}
+\ifanonymousreview
+  \author{Anonymous review manuscript}
+\else
+  \author{Yingda Yu \and Tong Mengxue \and Rong Jia}
+\fi
 \date{\today\\\textit{Historical material, preserved audits and withdrawn
 claims. Main-text references are cited as ``main text, Section~X''; all
 numbers trace to immutable artifacts in \texttt{data/results/}.}}
@@ -35,9 +54,11 @@ test that guards it. Nothing is asserted without a row here.
 All work is version-controlled in the project repository (see the code
 availability statement in the main text). Raw licensed datasets, credentials
 and checkpoints are never committed; only derived result artifacts and code
-are. The full commit history, run manifests (including script hashes and
-launch-time workspace state) and the immutable result artifacts provide the
-audit trail.
+are. In the identified development repository, commit history, run manifests
+(including script hashes and launch-time workspace state) and immutable
+result artifacts provide the audit trail. The double-anonymous review archive
+omits version-control metadata and identifies no repository owner; its
+artifact hashes and provenance fields remain available for verification.
 
 \subsection{Evidence table}
 

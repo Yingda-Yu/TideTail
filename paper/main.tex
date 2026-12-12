@@ -1,3 +1,17 @@
+% Wave 3.6 dual-review build. Entry files define \tidetailreviewmode as
+% identified or anonymous BEFORE \input{main.tex}. The scientific body,
+% tables, equations and figures are shared unconditionally.
+\ifx\tidetailreviewmode\undefined
+  \def\tidetailreviewmode{identified}
+\fi
+\newif\ifanonymousreview
+\def\tidetailanonymous{anonymous}
+\ifx\tidetailreviewmode\tidetailanonymous
+  \anonymousreviewtrue
+\else
+  \anonymousreviewfalse
+\fi
+
 \documentclass[12pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
@@ -12,14 +26,24 @@
 \renewcommand{\floatpagefraction}{0.6}
 \setcounter{topnumber}{3}
 \setcounter{totalnumber}{6}
-\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+  pdftitle={Beyond Generative Fidelity: When Synthetic Data Helps
+  Extreme-Event Forecasting in Scientific Machine Learning},
+  pdfauthor={\ifanonymousreview Anonymous review manuscript\else
+  Yingda Yu, Tong Mengxue and Rong Jia\fi},
+  pdfsubject={MLST submission; \ifanonymousreview double-anonymous review
+  copy\else identified author copy\fi}}
 
 \title{\textbf{Beyond Generative Fidelity: When Synthetic Data Helps
 Extreme-Event Forecasting in Scientific Machine Learning}\\[0.4em]
 \large Evidence from Five Coastal Regions}
 
-\author{Yingda Yu \and Tong Mengxue \and Rong Jia}
-\date{\today\\\textit{Preprint --- retrospective test split; see
+\ifanonymousreview
+  \author{Anonymous review manuscript}
+\else
+  \author{Yingda Yu \and Tong Mengxue \and Rong Jia}
+\fi
+\date{\today\\\textit{Retrospective test split; see
 Section~\ref{sec:discussion} for scope and limitations}}
 
 \begin{document}
@@ -71,14 +95,25 @@ operating dose.
 \input{sections/10-conclusion}
 
 \section*{Data availability}
+\ifanonymousreview
+All derived artifacts required to reproduce every number in this paper are
+included in the anonymous reproducibility archive accompanying this
+submission (\texttt{ANONYMOUS\_REPRODUCIBILITY\_PACKAGE.zip}); no
+author-identifying repository URL is given in this review copy.
+\else
 All derived artifacts required to reproduce every number in this paper are
 committed to the public project repository
-(\url{https://github.com/Yingda-Yu/TideTail}): immutable result artifacts
+(\url{https://github.com/Yingda-Yu/TideTail}).
+\fi
+These artifacts comprise immutable result artifacts
 under \texttt{data/results/} (JSON/CSV, SHA256-referenced), frozen
 prediction arrays under \texttt{data/predictions/}, event-set audits and
 window/unit mappings, and the figure-generation scripts with their registry.
 These are \emph{derived} products (result statistics, model predictions,
-per-event mappings), not raw observations. The raw observed water-level
+per-event mappings), not raw observations. In the anonymous archive, four
+legacy files have only absolute path strings replaced; all numerical fields
+are unchanged, while the repository's frozen artifacts remain byte-identical.
+The raw observed water-level
 records are subject to the licensing terms of their original providers and
 are not redistributable here; Hong Kong records were excluded from the
 programme pending licence confirmation. The FES2022 tidal solution is
@@ -95,39 +130,58 @@ respective licences.
 All code --- data preparation, generator and forecaster implementations,
 evaluation endpoints, statistical audits, the storm-grouping sensitivity
 check, figure scripts and the full regression test suite --- is contained
+\ifanonymousreview
+in the accompanying anonymous reproducibility archive, with the
+version-control metadata removed.
+\else
 in the same public repository
 (\url{https://github.com/Yingda-Yu/TideTail}), pinned at the submission
-commit. Every result artifact records its producing script, git commit SHA
-and SHA256 provenance; the regression suite
+commit.
+\fi
+Every result artifact records its producing script and SHA256 provenance;
+historical git-commit fields, where present, refer to internal development
+history and are not author-identifying by themselves. The regression suite
 (\texttt{python3 -m pytest tests/}) guards the artifact--manuscript
 consistency checks, including the persisted numerical-verification script
 \texttt{scripts/verify\_manuscript\_numbers.py}.
 
-% REVIEW MODE (Wave 3.5 D1): MLST permits single- or double-anonymous review
-% (author choice, verified 2026-12-09). This build retains author names and
-% the identifying repository URL, i.e. it is prepared for SINGLE-anonymous
-% review. OWNER DECISION REQUIRED at submission: if double-anonymous is
-% elected, anonymise \author, supplementary authorship and the repository
-% URLs, and supply an anonymous snapshot. Do not submit under the wrong
-% track.
-
+\ifanonymousreview
+% Double-anonymous copy: identifying declarations are removed from the
+% manuscript and collected in the separate editor-only title page.
+\section*{Declarations}
+Funding, competing interests and author-contribution statements are supplied
+on the separate title page for editorial handling and will be inserted here
+for the accepted version. No author-identifying acknowledgement is included
+in this review copy.
+\else
 \section*{Acknowledgements}
 \textbf{[OWNER CONFIRMATION REQUIRED --- FUNDING:]} disclose all sources of
 financial support for this project, or state ``This research received no
 specific grant from any funding agency in the public, commercial or
 not-for-profit sectors.'' No funding statement has been invented by the
-authors of this revision.
+preparation team.
 
 \textbf{[OWNER CONFIRMATION REQUIRED --- COMPETING INTERESTS:]} declare any
 financial or non-financial competing interests, or state ``The authors
 declare no competing interests.''
 
-\textbf{[OWNER CONFIRMATION REQUIRED --- AUTHOR CONTRIBUTIONS (CRediT,
-encouraged):]} confirm author order and contributions for Yingda Yu, Tong
-Mengxue and Rong Jia, and approve the final manuscript.
+\textbf{[OWNER CONFIRMATION REQUIRED --- AUTHOR CONTRIBUTIONS (CRediT):]}
+confirm the final author list/order and contributions; the current draft
+names Yingda Yu, Tong Mengxue and Rong Jia but does not assert that this is
+the complete or final author set.
 
 \textbf{[OWNER CONFIRMATION REQUIRED --- ORCID:]} supply ORCID iDs for all
-authors (recommended by MLST).
+authors if required.
+\fi
+
+\paragraph{AI-use disclosure.}
+During this research and manuscript preparation, the authors used ChatGPT,
+TRAE and Codex for software development, literature discovery, statistical
+verification, scientific visualization, manuscript drafting/editing and
+internal review. All AI-assisted outputs were checked against frozen
+artifacts, executed tests and primary literature; the authors take full
+responsibility for the reported results and final content. No AI tool is an
+author. See also the Methods implementation note.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
