@@ -63,6 +63,16 @@ def per_unit_mae(errors: np.ndarray, ids: np.ndarray, extreme_only: bool) -> tup
     return unique, mae, counts
 
 
+def _checked_units(diffs: np.ndarray, draws: int) -> np.ndarray:
+    if isinstance(draws, (bool, np.bool_)) or not isinstance(draws, (int, np.integer)) or draws <= 0:
+        raise ValueError("resample count must be a positive integer")
+    x = np.asanyarray(diffs)
+    if (x.ndim != 1 or not x.size or x.dtype.kind not in "iuf"
+            or np.ma.is_masked(x) or not np.isfinite(x).all()):
+        raise ValueError("expected a nonempty vector of finite real unit differences")
+    return np.asarray(x, dtype=np.result_type(x.dtype, np.float64))
+
+
 def paired_bootstrap(diffs: np.ndarray, n_boot: int, seed: int) -> dict:
     """Vectorised paired bootstrap.
 
@@ -71,17 +81,21 @@ def paired_bootstrap(diffs: np.ndarray, n_boot: int, seed: int) -> dict:
     two-sided p-value is ``2/(n_boot+1)``. For a 320-comparison family
     (alpha = 1.56e-4) we therefore need ``n_boot >= ~13,000``.
     """
+    diffs = _checked_units(diffs, n_boot)
     n = len(diffs)
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, n, size=(n_boot, n))
     boot = diffs[idx].mean(axis=1)
     observed = float(diffs.mean())
+    if not np.isfinite(observed) or not np.isfinite(boot).all():
+        raise FloatingPointError("nonfinite bootstrap statistic")
     ci_low, ci_high = np.percentile(boot, [2.5, 97.5])
-    # Tail mass in the direction opposite to the observed effect.
-    tail = float(np.mean(boot < 0)) if observed > 0 else float(np.mean(boot > 0))
-    hits = tail * n_boot          # count-style, NOT a proportion
+    if not np.isfinite([float(ci_low), float(ci_high)]).all():
+        raise FloatingPointError("nonfinite bootstrap interval")
+    # Count ties conservatively. A zero observed effect is never evidence.
+    hits = int(np.count_nonzero(boot <= 0 if observed > 0 else boot >= 0))
     # bounded Monte-Carlo two-sided p-value; never report a literal zero
-    p = min(1.0, 2.0 * (hits + 1.0) / (n_boot + 1.0))
+    p = 1.0 if observed == 0 else min(1.0, 2.0 * (hits + 1.0) / (n_boot + 1.0))
     return {
         "mean_diff_a3_minus_a0": observed,
         "ci95_low": float(ci_low),
@@ -95,11 +109,15 @@ def paired_bootstrap(diffs: np.ndarray, n_boot: int, seed: int) -> dict:
 
 def paired_randomization(diffs: np.ndarray, n_perm: int, seed: int) -> dict:
     """Vectorised paired sign-flip randomization test."""
+    diffs = _checked_units(diffs, n_perm)
     n = len(diffs)
     observed = abs(float(diffs.mean()))
     rng = np.random.default_rng(seed)
     signs = rng.choice([-1.0, 1.0], size=(n_perm, n))
-    hits = int(np.sum(np.abs((diffs * signs).mean(axis=1)) >= observed))
+    sampled = np.abs((diffs * signs).mean(axis=1))
+    if not np.isfinite(observed) or not np.isfinite(sampled).all():
+        raise FloatingPointError("nonfinite permutation statistic")
+    hits = int(np.sum(sampled >= observed))
     p = (hits + 1.0) / (n_perm + 1.0)
     return {"observed_abs_diff": observed, "p_value": p, "n_perm": n_perm,
             "resolution_floor": float(1.0 / (n_perm + 1.0))}

@@ -42,3 +42,43 @@ def test_bootstrap_p_never_zero():
     boot = paired_bootstrap(diffs, 2000, 3)
     assert boot["p_value"] > 0
     assert boot["p_value"] <= 1.0
+
+
+def test_identical_predictions_have_no_tail_evidence():
+    for fn in (paired_bootstrap, paired_randomization):
+        assert fn(np.zeros(5), 20000, 42)["p_value"] == 1
+
+
+def test_resampling_rejects_invalid_units():
+    for fn in (paired_bootstrap, paired_randomization):
+        for values in ([], [[1, 2]], [0, np.nan], [0, np.inf], [0, -np.inf]):
+            with np.testing.assert_raises(ValueError):
+                fn(np.array(values), 100, 42)
+
+
+def test_bootstrap_zero_mass_counts_in_both_tails():
+    x = np.array([0., 0., 1.])
+    rng = np.random.default_rng(42)
+    zero = np.count_nonzero(x[rng.integers(0, 3, (500, 3))].mean(axis=1) == 0)
+    for sign in (-1, 1):
+        assert paired_bootstrap(sign*x, 500, 42)["p_value"] == min(1., 2*(zero+1)/501)
+
+
+def test_resampling_guards():
+    for fn in (paired_bootstrap, paired_randomization):
+        for draws in (0, -1, True, 2.5):
+            with np.testing.assert_raises(ValueError):
+                fn(np.zeros(3), draws, 42)
+        with np.testing.assert_raises(ValueError):
+            fn(np.ma.array([1., 2.], mask=[True, False]), 10, 42)
+        with np.errstate(over="ignore"), np.testing.assert_raises(FloatingPointError):
+            fn(np.full(3, np.finfo(float).max), 10, 42)
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Direct checks require enabled assertions")
+    checks = [fn for name, fn in globals().items() if name.startswith("test_") and callable(fn)]
+    for check in checks:
+        check()
+    print(f"{len(checks)} paired-statistics checks passed")
