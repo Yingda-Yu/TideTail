@@ -13,7 +13,7 @@ Multiplicity is reported for the explicit family actually tested, and the
 claim is labelled exploratory unless it survives the family-wide correction.
 
 Usage:
-    python3 scripts/paired_significance_test.py --region all
+    python3 scripts/paired_significance_test.py --region all --a0-seeds 42 99
 
 Outputs:
     data/results/paired_significance_wave27.json
@@ -41,6 +41,9 @@ REGIONS = [
     "thames_north_sea",
 ]
 AUGMENT_GROUPS = ("A1_oversampling", "A2_history_noise")
+# Wave 2.7 used these two A0 runs per architecture. Never infer the
+# intended comparison family from the subset that survived pairing.
+DEFAULT_A0_SEEDS = (42, 99)
 
 
 def load_prediction(path: Path) -> dict:
@@ -115,30 +118,44 @@ def discover(region: str) -> tuple[dict, dict]:
         group = meta.get("group", "")
         model = meta.get("model")
         seed = meta.get("seed")
-        if group == "A0_real_only" and model and seed is not None:
-            baselines.setdefault(model, {})[int(seed)] = path
+        if group == "A0_real_only":
+            if isinstance(seed, str) and seed.isdecimal():
+                seed = int(seed)
+            if not model or type(seed) is not int:
+                raise ValueError(f"{path.name}: invalid A0 model or seed")
+            runs = baselines.setdefault(model, {})
+            if seed in runs:
+                raise ValueError(f"{region}/{model}: duplicate A0 seed {seed}")
+            runs[seed] = path
         elif group in AUGMENT_GROUPS or group.startswith("A3_fm") or group.startswith("A3_flow_matching"):
             candidates[path.stem] = path
     return baselines, candidates
 
 
-def compare_region(region: str, n_boot: int, n_perm: int) -> dict:
+def compare_region(region: str, n_boot: int, n_perm: int,
+                   expected_seeds: tuple[int, ...] = DEFAULT_A0_SEEDS) -> dict:
+    expected = set(expected_seeds)
+    if (len(expected) < 2 or len(expected) != len(expected_seeds)
+            or any(type(seed) is not int for seed in expected_seeds)):
+        raise ValueError("declare at least two distinct integer A0 seeds")
     baselines, candidates = discover(region)
-    if not baselines:
-        return {"region": region, "comparisons": [], "note": "no A0 baselines"}
+    if not candidates:
+        raise ValueError(f"{region}: no eligible candidates for the paired family")
 
     comparisons = []
     for name, path in candidates.items():
         cand = load_prediction(path)
         model = cand["meta"].get("model")
-        if model not in baselines:
-            continue
-        for a0_seed, a0_path in sorted(baselines[model].items()):
+        runs = baselines.get(model, {})
+        if runs.keys() != expected:
+            raise ValueError(
+                f"{name}/{model}: missing A0 seeds {sorted(expected - runs.keys())}; "
+                f"unexpected A0 seeds {sorted(runs.keys() - expected)}"
+            )
+        for a0_seed, a0_path in sorted(runs.items()):
             a0 = load_prediction(a0_path)
-            if len(a0["event_ids"]) != len(cand["event_ids"]):
-                continue
             if not np.array_equal(a0["event_ids"], cand["event_ids"]):
-                continue
+                raise ValueError(f"{name}/{model}: A0 seed {a0_seed} has incompatible event IDs")
 
             record = {
                 "region": region,
@@ -193,7 +210,7 @@ def annotate(result: dict, family_size: int, alpha_family: float) -> dict:
     result["family_bonferroni_alpha"] = alpha_family
     result["bonferroni_survivors"] = survivors
     result["verdict"] = (
-        "EXPLORATORY — survives within-region family correction"
+        "EXPLORATORY — survives correction over the tested family"
         if survivors
         else "NO CONFIRMATORY EVIDENCE under family-wide correction"
     )
@@ -203,6 +220,8 @@ def annotate(result: dict, family_size: int, alpha_family: float) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", default="all")
+    ap.add_argument("--a0-seeds", type=int, nargs="+", default=DEFAULT_A0_SEEDS,
+                    help="Required baseline seeds per candidate model (default: 42 99)")
     ap.add_argument("--n-boot", type=int, default=30000,
                     help="bootstrap resamples; floor 2/(n+1) must be below alpha")
     ap.add_argument("--n-perm", type=int, default=30000,
@@ -213,12 +232,12 @@ def main() -> None:
     results = {}
     total = 0
     for region in regions:
-        res = compare_region(region, args.n_boot, args.n_perm)
+        res = compare_region(region, args.n_boot, args.n_perm, tuple(args.a0_seeds))
         results[region] = res
         total += len(res.get("comparisons", []))
 
     # Family = every candidate-vs-baseline comparison actually tested.
-    alpha = 0.05 / total if total else float("nan")
+    alpha = 0.05 / total
     print("=" * 78)
     print(f"PAIRED SIGNIFICANCE (within-architecture, extreme-unit primary)")
     print(f"Total comparisons tested (family): {total}   Bonferroni alpha: {alpha:.6f}")
@@ -290,7 +309,8 @@ def main() -> None:
                 for r, res in results.items()))
 
     payload = {
-        "audit_version": "wave27_v1",
+        "audit_version": "wave27_v2",
+        "expected_a0_seeds": sorted(args.a0_seeds),
         "primary_cohort": "extreme independent units (event_id != -999)",
         "pairing": "within-architecture (candidate model == A0 model)",
         "family_size": total,
@@ -305,15 +325,11 @@ def main() -> None:
         "resolution_sufficient": bool(
             2.0 / (args.n_boot + 1.0) <= alpha and 1.0 / (args.n_perm + 1.0) <= alpha),
         "coverage_note": (
-            "Family covers all A1/A2/A3_fm candidate runs available in "
-            "data/predictions/v2 for the listed regions: A1 oversampling (2 seeds), "
-            "A2 history noise (2 seeds), A3 FM (2 generator seeds x ratios 0.1/0.25/0.5), "
-            "each paired against A0 of the SAME forecaster (2 seeds). That is "
-            "16 candidates x 2 baselines x 2 architectures x 5 regions = 320 tests. "
-            "It does NOT enumerate the full historical search space: tail-aware A3 "
-            "predictions are absent, and discarded ratios, generator hyperparameters "
-            "and model-selection choices are not recorded as predictions. "
-            "Bonferroni over 320 is therefore anti-conservative for the true search."
+            f"{total} comparisons across {len(regions)} selected region(s). "
+            "Each discovered eligible candidate was paired with every declared A0 "
+            "seed of the same architecture. This does NOT establish that all "
+            "candidates were saved, events are independent, or correction covers "
+            "the full historical search including discarded runs and tuning."
         ),
     }
     RESULTS_DIR.mkdir(exist_ok=True)
