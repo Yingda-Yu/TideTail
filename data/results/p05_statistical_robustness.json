@@ -1,0 +1,6495 @@
+{
+ "audit_version": "p05_statistical_robustness_v2_ci_denominator",
+ "rng_seed": 20261130,
+ "mc_draws": 1000000,
+ "gap_thresholds_hours": [
+  168.0,
+  336.0
+ ],
+ "signflip_issue": "Per-unit subset sign-flip null requires JOINT symmetry of the delta vector under subset flips; marginal per-unit symmetry is insufficient when deltas are correlated (same-storm units). Cluster-level flips (POT clusters merged when gap <= 168h / 336h) are the robustness check. Bonferroni family-wise correction itself does not require independence and is unaffected.",
+ "families": {
+  "A_five_region": {
+   "n_comparisons": 20,
+   "rule": {
+    "alpha": 0.0025,
+    "description": "raw p < 0.05/20 = 0.0025"
+   },
+   "comparisons": [
+    {
+     "region": "south_atlantic_charleston",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 0.8898239165506893
+     },
+     "n_units": 40,
+     "mean_delta_m": 0.0010423890314996242,
+     "unit_flip_committed": {
+      "p": 0.0057994200579942,
+      "method": "monte_carlo",
+      "ci95": [
+       0.0003537833201698959,
+       0.0017278222995810205
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.005195994804005196,
+      "method": "monte_carlo",
+      "mc_se": 7.189569718008634e-05,
+      "hits": 5195,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 40,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 40
+      },
+      "mean_delta": 0.0010423890314996242,
+      "p": 0.005363994636005364,
+      "method": "monte_carlo",
+      "mc_se": 7.304256883717472e-05,
+      "hits": 5363,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.0003593735909089446,
+       0.0017361158714629705
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 20,
+      "max_group_size": 6,
+      "group_size_hist": {
+       "1": 12,
+       "2": 3,
+       "3": 1,
+       "4": 2,
+       "5": 1,
+       "6": 1
+      },
+      "mean_delta": 0.0010423890314996242,
+      "p": 0.0217132568359375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 22768,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       0.00031543378642684704,
+       0.001688315062266257
+      ],
+      "survives": false,
+      "resolution": 9.536734069124156e-07
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 0.8541911453151794
+     },
+     "n_units": 40,
+     "mean_delta_m": 0.001000651251524687,
+     "unit_flip_committed": {
+      "p": 0.006299370062993701,
+      "method": "monte_carlo",
+      "ci95": [
+       0.00033054636558517815,
+       0.0016708849882706997
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.005484994515005485,
+      "method": "monte_carlo",
+      "mc_se": 7.385732120292443e-05,
+      "hits": 5484,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 40,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 40
+      },
+      "mean_delta": 0.001000651251524687,
+      "p": 0.005597994402005598,
+      "method": "monte_carlo",
+      "mc_se": 7.460999459877623e-05,
+      "hits": 5597,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.00034269018797203896,
+       0.001671635478269308
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 20,
+      "max_group_size": 6,
+      "group_size_hist": {
+       "1": 12,
+       "2": 3,
+       "3": 1,
+       "4": 2,
+       "5": 1,
+       "6": 1
+      },
+      "mean_delta": 0.001000651251524687,
+      "p": 0.024240493774414062,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 25418,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       0.00028799335718497464,
+       0.0016140086045558738
+      ],
+      "survives": false,
+      "resolution": 9.536734069124156e-07
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": "tcn",
+     "meta": {
+      "mean_delta_pct": 1.5480463585419688
+     },
+     "n_units": 40,
+     "mean_delta_m": 0.0018063212279230355,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       0.0012077582743950188,
+       0.0024711567640770225
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 9.99999000001e-07,
+      "method": "monte_carlo",
+      "mc_se": 9.999985000018751e-07,
+      "hits": 0,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07,
+      "p_upper95_zero_hit": 2.9957277863923437e-06
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 40,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 40
+      },
+      "mean_delta": 0.0018063212279230355,
+      "p": 1.999998000002e-06,
+      "method": "monte_carlo",
+      "mc_se": 1.414210733949506e-06,
+      "hits": 1,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.0011972939071711155,
+       0.002489976831711829
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 20,
+      "max_group_size": 6,
+      "group_size_hist": {
+       "1": 12,
+       "2": 3,
+       "3": 1,
+       "4": 2,
+       "5": 1,
+       "6": 1
+      },
+      "mean_delta": 0.0018063212279230355,
+      "p": 6.866455078125e-05,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 72,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       0.0012465084579366692,
+       0.0025161567177513938
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": "tcn",
+     "meta": {
+      "mean_delta_pct": 1.559661151970409
+     },
+     "n_units": 40,
+     "mean_delta_m": 0.001819871598854661,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       0.0012159520108252764,
+       0.0024882864451501513
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 9.99999000001e-07,
+      "method": "monte_carlo",
+      "mc_se": 9.999985000018751e-07,
+      "hits": 0,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07,
+      "p_upper95_zero_hit": 2.9957277863923437e-06
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 40,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 40
+      },
+      "mean_delta": 0.001819871598854661,
+      "p": 9.99999000001e-07,
+      "method": "monte_carlo",
+      "mc_se": 9.999985000018751e-07,
+      "hits": 0,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.0012064019020181149,
+       0.0025113559176679697
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07,
+      "p_upper95_zero_hit": 2.9957277863923437e-06
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 20,
+      "max_group_size": 6,
+      "group_size_hist": {
+       "1": 12,
+       "2": 3,
+       "3": 1,
+       "4": 2,
+       "5": 1,
+       "6": 1
+      },
+      "mean_delta": 0.001819871598854661,
+      "p": 5.7220458984375e-05,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 60,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       0.001239053770250669,
+       0.002537827587715124
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": -0.17890307957840657
+     },
+     "n_units": 51,
+     "mean_delta_m": -0.0002485561531548407,
+     "unit_flip_committed": {
+      "p": 0.2765723427657234,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0006892993251847871,
+       0.0001792136114090681
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.27563572436427564,
+      "method": "monte_carlo",
+      "mc_se": 0.0004468338305880437,
+      "hits": 275635,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 51,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 51
+      },
+      "mean_delta": -0.0002485561531548407,
+      "p": 0.27635572364427635,
+      "method": "monte_carlo",
+      "mc_se": 0.00044719463063669156,
+      "hits": 276355,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.0006872096938975885,
+       0.00018184694698920363
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 19,
+      "max_group_size": 17,
+      "group_size_hist": {
+       "1": 11,
+       "2": 3,
+       "3": 2,
+       "4": 1,
+       "7": 1,
+       "17": 1
+      },
+      "mean_delta": -0.0002485561531548407,
+      "p": 0.17511749267578125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 91812,
+      "b": 524288,
+      "ci95_cluster_boot": [
+       -0.0007105044419727017,
+       6.809118460617274e-05
+      ],
+      "survives": false,
+      "resolution": 1.9073449948406318e-06
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": -0.16986675796301037
+     },
+     "n_units": 51,
+     "mean_delta_m": -0.00023600061004068338,
+     "unit_flip_committed": {
+      "p": 0.2990700929907009,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0006775706988193241,
+       0.0001894140232573537
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.2987267012732987,
+      "method": "monte_carlo",
+      "mc_se": 0.0004576995190415021,
+      "hits": 298726,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 51,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 51
+      },
+      "mean_delta": -0.00023600061004068338,
+      "p": 0.2994887005112995,
+      "method": "monte_carlo",
+      "mc_se": 0.0004580338513498142,
+      "hits": 299488,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.0006708400351378847,
+       0.00019485363828054814
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 19,
+      "max_group_size": 17,
+      "group_size_hist": {
+       "1": 11,
+       "2": 3,
+       "3": 2,
+       "4": 1,
+       "7": 1,
+       "17": 1
+      },
+      "mean_delta": -0.00023600061004068338,
+      "p": 0.19085311889648438,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 100062,
+      "b": 524288,
+      "ci95_cluster_boot": [
+       -0.0006882554625294038,
+       7.75141187725547e-05
+      ],
+      "survives": false,
+      "resolution": 1.9073449948406318e-06
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": "tcn",
+     "meta": {
+      "mean_delta_pct": -0.7060378680522506
+     },
+     "n_units": 51,
+     "mean_delta_m": -0.001008709125659045,
+     "unit_flip_committed": {
+      "p": 0.009499050094990502,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0017863982694917451,
+       -0.0002586308729780072
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.009407990592009408,
+      "method": "monte_carlo",
+      "mc_se": 9.653740718270345e-05,
+      "hits": 9407,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 51,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 51
+      },
+      "mean_delta": -0.001008709125659045,
+      "p": 0.009538990461009538,
+      "method": "monte_carlo",
+      "mc_se": 9.72007647809709e-05,
+      "hits": 9538,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.001757245306290832,
+       -0.0002572504237440287
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 19,
+      "max_group_size": 17,
+      "group_size_hist": {
+       "1": 11,
+       "2": 3,
+       "3": 2,
+       "4": 1,
+       "7": 1,
+       "17": 1
+      },
+      "mean_delta": -0.001008709125659045,
+      "p": 0.038150787353515625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 20002,
+      "b": 524288,
+      "ci95_cluster_boot": [
+       -0.0017957225314785192,
+       -0.00022046299817753845
+      ],
+      "survives": false,
+      "resolution": 1.9073449948406318e-06
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": "tcn",
+     "meta": {
+      "mean_delta_pct": -0.7011045517821423
+     },
+     "n_units": 51,
+     "mean_delta_m": -0.0010016469248369628,
+     "unit_flip_committed": {
+      "p": 0.009599040095990401,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0017811732777558704,
+       -0.0002573250893357347
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.009656990343009658,
+      "method": "monte_carlo",
+      "mc_se": 9.779429081905221e-05,
+      "hits": 9656,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 51,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 51
+      },
+      "mean_delta": -0.0010016469248369628,
+      "p": 0.009828990171009829,
+      "method": "monte_carlo",
+      "mc_se": 9.865278197221115e-05,
+      "hits": 9828,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.0017525937015592467,
+       -0.00025188288395749605
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 19,
+      "max_group_size": 17,
+      "group_size_hist": {
+       "1": 11,
+       "2": 3,
+       "3": 2,
+       "4": 1,
+       "7": 1,
+       "17": 1
+      },
+      "mean_delta": -0.0010016469248369628,
+      "p": 0.038669586181640625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 20274,
+      "b": 524288,
+      "ci95_cluster_boot": [
+       -0.0018096809182316066,
+       -0.0002160740513323254
+      ],
+      "survives": false,
+      "resolution": 1.9073449948406318e-06
+     }
+    },
+    {
+     "region": "us_gulf_coast",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 0.1180464396614539
+     },
+     "n_units": 37,
+     "mean_delta_m": 0.00017672293894999735,
+     "unit_flip_committed": {
+      "p": 0.5176482351764824,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0003554771327086397,
+       0.0006802678359924133
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.5146084853915146,
+      "method": "monte_carlo",
+      "mc_se": 0.0004997862966991227,
+      "hits": 514608,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 37,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 37
+      },
+      "mean_delta": 0.00017672293894999735,
+      "p": 0.5156364843635156,
+      "method": "monte_carlo",
+      "mc_se": 0.0004997551906698908,
+      "hits": 515636,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.00034204373337529804,
+       0.000672529824078083
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 16,
+      "max_group_size": 6,
+      "group_size_hist": {
+       "1": 7,
+       "2": 4,
+       "3": 2,
+       "5": 2,
+       "6": 1
+      },
+      "mean_delta": 0.00017672293894999735,
+      "p": 0.64703369140625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 42404,
+      "b": 65536,
+      "ci95_cluster_boot": [
+       -0.000629039076723592,
+       0.0007180598612423195
+      ],
+      "survives": false,
+      "resolution": 1.5258556235409006e-05
+     }
+    },
+    {
+     "region": "us_gulf_coast",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 0.2679023663730327
+     },
+     "n_units": 37,
+     "mean_delta_m": 0.00040109128364034603,
+     "unit_flip_committed": {
+      "p": 0.141985801419858,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.00013836533133242582,
+       0.0008972651325166225
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.13913486086513913,
+      "method": "monte_carlo",
+      "mc_se": 0.00034608702891172606,
+      "hits": 139134,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 37,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 37
+      },
+      "mean_delta": 0.00040109128364034603,
+      "p": 0.13996486003513997,
+      "method": "monte_carlo",
+      "mc_se": 0.0003469503964775167,
+      "hits": 139964,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.00011528143910942849,
+       0.0008947561356566242
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 16,
+      "max_group_size": 6,
+      "group_size_hist": {
+       "1": 7,
+       "2": 4,
+       "3": 2,
+       "5": 2,
+       "6": 1
+      },
+      "mean_delta": 0.00040109128364034603,
+      "p": 0.32940673828125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 21588,
+      "b": 65536,
+      "ci95_cluster_boot": [
+       -0.00039750194635182137,
+       0.000925442442377588
+      ],
+      "survives": false,
+      "resolution": 1.5258556235409006e-05
+     }
+    },
+    {
+     "region": "us_gulf_coast",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": "tcn",
+     "meta": {
+      "mean_delta_pct": -1.286020802844973
+     },
+     "n_units": 37,
+     "mean_delta_m": -0.0019146808599298064,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0028721982613205913,
+       -0.0010335853952612428
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 3.8999961000039e-05,
+      "method": "monte_carlo",
+      "mc_se": 6.2448699750018806e-06,
+      "hits": 38,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 37,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 37
+      },
+      "mean_delta": -0.0019146808599298064,
+      "p": 4.8999951000049e-05,
+      "method": "monte_carlo",
+      "mc_se": 6.999821498249079e-06,
+      "hits": 48,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.0028738584319079243,
+       -0.0010342374972596364
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 16,
+      "max_group_size": 6,
+      "group_size_hist": {
+       "1": 7,
+       "2": 4,
+       "3": 2,
+       "5": 2,
+       "6": 1
+      },
+      "mean_delta": -0.0019146808599298064,
+      "p": 0.000335693359375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 22,
+      "b": 65536,
+      "ci95_cluster_boot": [
+       -0.002842115032709917,
+       -0.0011805279883511655
+      ],
+      "survives": true,
+      "resolution": 1.5258556235409006e-05
+     }
+    },
+    {
+     "region": "us_gulf_coast",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": "tcn",
+     "meta": {
+      "mean_delta_pct": -1.1119581629137834
+     },
+     "n_units": 37,
+     "mean_delta_m": -0.0016555305368996956,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0024638764081975897,
+       -0.0009090343653853686
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 2.6999973000027e-05,
+      "method": "monte_carlo",
+      "mc_se": 5.19607707816849e-06,
+      "hits": 26,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 37,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 37
+      },
+      "mean_delta": -0.0016555305368996956,
+      "p": 3.5999964000036e-05,
+      "method": "monte_carlo",
+      "mc_se": 5.999885999249985e-06,
+      "hits": 35,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.002462062638605366,
+       -0.0009153621850182884
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 16,
+      "max_group_size": 6,
+      "group_size_hist": {
+       "1": 7,
+       "2": 4,
+       "3": 2,
+       "5": 2,
+       "6": 1
+      },
+      "mean_delta": -0.0016555305368996956,
+      "p": 0.0001220703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 8,
+      "b": 65536,
+      "ci95_cluster_boot": [
+       -0.0024670023746879363,
+       -0.001048829413152167
+      ],
+      "survives": true,
+      "resolution": 1.5258556235409006e-05
+     }
+    },
+    {
+     "region": "southeast_australia",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": -1.356979164518882
+     },
+     "n_units": 20,
+     "mean_delta_m": -0.0010052013210952282,
+     "unit_flip_committed": {
+      "p": 0.00019998000199980003,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.001647365919779986,
+       -0.0004940561810508372
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.000107999892000108,
+      "method": "monte_carlo",
+      "mc_se": 1.0391733254626772e-05,
+      "hits": 107,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 20,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 20
+      },
+      "mean_delta": -0.0010052013210952282,
+      "p": 0.0001220703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 128,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       -0.001636412963271141,
+       -0.0004880605940707028
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 17,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 14,
+       "2": 3
+      },
+      "mean_delta": -0.0010052013210952282,
+      "p": 0.0004119873046875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 54,
+      "b": 131072,
+      "ci95_cluster_boot": [
+       -0.001561921061543019,
+       -0.0004970453182389414
+      ],
+      "survives": true,
+      "resolution": 7.629336324033172e-06
+     }
+    },
+    {
+     "region": "southeast_australia",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": -1.2948866045120828
+     },
+     "n_units": 20,
+     "mean_delta_m": -0.0009592058137059212,
+     "unit_flip_committed": {
+      "p": 0.00029997000299970003,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0015838735247962175,
+       -0.00046324820257723345
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.00013999986000014,
+      "method": "monte_carlo",
+      "mc_se": 1.1831319455547631e-05,
+      "hits": 139,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 20,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 20
+      },
+      "mean_delta": -0.0009592058137059212,
+      "p": 0.000152587890625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 160,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       -0.0015750742657110095,
+       -0.00045621442608535296
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 17,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 14,
+       "2": 3
+      },
+      "mean_delta": -0.0009592058137059212,
+      "p": 0.0005035400390625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 66,
+      "b": 131072,
+      "ci95_cluster_boot": [
+       -0.0015004109419686229,
+       -0.0004677240859324996
+      ],
+      "survives": true,
+      "resolution": 7.629336324033172e-06
+     }
+    },
+    {
+     "region": "southeast_australia",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": "tcn",
+     "meta": {
+      "mean_delta_pct": -3.0229138634132053
+     },
+     "n_units": 20,
+     "mean_delta_m": -0.0022914839908480646,
+     "unit_flip_committed": {
+      "p": 0.00039996000399960006,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.003555995698552579,
+       -0.0012234837887808681
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.000204999795000205,
+      "method": "monte_carlo",
+      "mc_se": 1.4316339096524983e-05,
+      "hits": 204,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 20,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 20
+      },
+      "mean_delta": -0.0022914839908480646,
+      "p": 0.000213623046875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 224,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       -0.0035451486520469188,
+       -0.0012136927619576456
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 17,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 14,
+       "2": 3
+      },
+      "mean_delta": -0.0022914839908480646,
+      "p": 0.00079345703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 104,
+      "b": 131072,
+      "ci95_cluster_boot": [
+       -0.0033590445998770723,
+       -0.0012170208839982837
+      ],
+      "survives": true,
+      "resolution": 7.629336324033172e-06
+     }
+    },
+    {
+     "region": "southeast_australia",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": "tcn",
+     "meta": {
+      "mean_delta_pct": -2.877845803941149
+     },
+     "n_units": 20,
+     "mean_delta_m": -0.0021815214306116102,
+     "unit_flip_committed": {
+      "p": 0.0004999500049995,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0034320972859859466,
+       -0.0011283260257914664
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.000342999657000343,
+      "method": "monte_carlo",
+      "mc_se": 1.8517064166707835e-05,
+      "hits": 342,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 20,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 20
+      },
+      "mean_delta": -0.0021815214306116102,
+      "p": 0.0003490447998046875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 366,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       -0.0034208112582564355,
+       -0.0011217709025368098
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 17,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 14,
+       "2": 3
+      },
+      "mean_delta": -0.0021815214306116102,
+      "p": 0.0011138916015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 146,
+      "b": 131072,
+      "ci95_cluster_boot": [
+       -0.0032470998190720344,
+       -0.0011205599121184965
+      ],
+      "survives": true,
+      "resolution": 7.629336324033172e-06
+     }
+    },
+    {
+     "region": "thames_north_sea",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 4.305186607770311
+     },
+     "n_units": 32,
+     "mean_delta_m": 0.010284476215019822,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       0.007045523077249527,
+       0.013698398903943598
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 9.99999000001e-07,
+      "method": "monte_carlo",
+      "mc_se": 9.999985000018751e-07,
+      "hits": 0,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07,
+      "p_upper95_zero_hit": 2.9957277863923437e-06
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 30,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 28,
+       "2": 2
+      },
+      "mean_delta": 0.010284476215019822,
+      "p": 1.999998000002e-06,
+      "method": "monte_carlo",
+      "mc_se": 1.414210733949506e-06,
+      "hits": 1,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.007042754701317542,
+       0.013737846188127033
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 7,
+      "max_group_size": 11,
+      "group_size_hist": {
+       "1": 2,
+       "2": 1,
+       "5": 2,
+       "7": 1,
+       "11": 1
+      },
+      "mean_delta": 0.010284476215019822,
+      "p": 0.015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2,
+      "b": 128,
+      "ci95_cluster_boot": [
+       0.006797569829064446,
+       0.014334977471402712
+      ],
+      "survives": false,
+      "resolution": 0.007751937984496124
+     }
+    },
+    {
+     "region": "thames_north_sea",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 4.300523861843992
+     },
+     "n_units": 32,
+     "mean_delta_m": 0.010273337829858065,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       0.007048001576913521,
+       0.013676483609015123
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 9.99999000001e-07,
+      "method": "monte_carlo",
+      "mc_se": 9.999985000018751e-07,
+      "hits": 0,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07,
+      "p_upper95_zero_hit": 2.9957277863923437e-06
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 30,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 28,
+       "2": 2
+      },
+      "mean_delta": 0.010273337829858065,
+      "p": 1.999998000002e-06,
+      "method": "monte_carlo",
+      "mc_se": 1.414210733949506e-06,
+      "hits": 1,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.007036251082403577,
+       0.013717683106260273
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 7,
+      "max_group_size": 11,
+      "group_size_hist": {
+       "1": 2,
+       "2": 1,
+       "5": 2,
+       "7": 1,
+       "11": 1
+      },
+      "mean_delta": 0.010273337829858065,
+      "p": 0.015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2,
+      "b": 128,
+      "ci95_cluster_boot": [
+       0.006797753878541895,
+       0.014313486803855215
+      ],
+      "survives": false,
+      "resolution": 0.007751937984496124
+     }
+    },
+    {
+     "region": "thames_north_sea",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": "tcn",
+     "meta": {
+      "mean_delta_pct": 3.4417371402435464
+     },
+     "n_units": 32,
+     "mean_delta_m": 0.007876007119193673,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       0.005393317964626476,
+       0.010318961431039497
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 1.999998000002e-06,
+      "method": "monte_carlo",
+      "mc_se": 1.414210733949506e-06,
+      "hits": 1,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 30,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 28,
+       "2": 2
+      },
+      "mean_delta": 0.007876007119193673,
+      "p": 3.999996000004e-06,
+      "method": "monte_carlo",
+      "mc_se": 1.999994000006e-06,
+      "hits": 3,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.005367139164516101,
+       0.010390958624193444
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 7,
+      "max_group_size": 11,
+      "group_size_hist": {
+       "1": 2,
+       "2": 1,
+       "5": 2,
+       "7": 1,
+       "11": 1
+      },
+      "mean_delta": 0.007876007119193673,
+      "p": 0.046875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 6,
+      "b": 128,
+      "ci95_cluster_boot": [
+       0.004836103568474452,
+       0.010105381409327189
+      ],
+      "survives": false,
+      "resolution": 0.007751937984496124
+     }
+    },
+    {
+     "region": "thames_north_sea",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": "tcn",
+     "meta": {
+      "mean_delta_pct": 3.4637693578769264
+     },
+     "n_units": 32,
+     "mean_delta_m": 0.007926417863927782,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       0.005418389680562541,
+       0.010389983808272519
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 1.999998000002e-06,
+      "method": "monte_carlo",
+      "mc_se": 1.414210733949506e-06,
+      "hits": 1,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 30,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 28,
+       "2": 2
+      },
+      "mean_delta": 0.007926417863927782,
+      "p": 3.999996000004e-06,
+      "method": "monte_carlo",
+      "mc_se": 1.999994000006e-06,
+      "hits": 3,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.00540019080919378,
+       0.01045693930435128
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 7,
+      "max_group_size": 11,
+      "group_size_hist": {
+       "1": 2,
+       "2": 1,
+       "5": 2,
+       "7": 1,
+       "11": 1
+      },
+      "mean_delta": 0.007926417863927782,
+      "p": 0.046875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 6,
+      "b": 128,
+      "ci95_cluster_boot": [
+       0.00490054444235284,
+       0.010194083192834148
+      ],
+      "survives": false,
+      "resolution": 0.007751937984496124
+     }
+    }
+   ],
+   "summary": {
+    "unit_flip": {
+     "n_survive": 12,
+     "survivors": [
+      "south_atlantic_charleston/standard/tcn",
+      "south_atlantic_charleston/tail_aware/tcn",
+      "us_gulf_coast/standard/tcn",
+      "us_gulf_coast/tail_aware/tcn",
+      "southeast_australia/standard/gru",
+      "southeast_australia/tail_aware/gru",
+      "southeast_australia/standard/tcn",
+      "southeast_australia/tail_aware/tcn",
+      "thames_north_sea/standard/gru",
+      "thames_north_sea/tail_aware/gru",
+      "thames_north_sea/standard/tcn",
+      "thames_north_sea/tail_aware/tcn"
+     ]
+    },
+    "cluster_flip_168h": {
+     "n_survive": 12,
+     "survivors": [
+      "south_atlantic_charleston/standard/tcn",
+      "south_atlantic_charleston/tail_aware/tcn",
+      "us_gulf_coast/standard/tcn",
+      "us_gulf_coast/tail_aware/tcn",
+      "southeast_australia/standard/gru",
+      "southeast_australia/tail_aware/gru",
+      "southeast_australia/standard/tcn",
+      "southeast_australia/tail_aware/tcn",
+      "thames_north_sea/standard/gru",
+      "thames_north_sea/tail_aware/gru",
+      "thames_north_sea/standard/tcn",
+      "thames_north_sea/tail_aware/tcn"
+     ]
+    },
+    "cluster_flip_336h": {
+     "n_survive": 8,
+     "survivors": [
+      "south_atlantic_charleston/standard/tcn",
+      "south_atlantic_charleston/tail_aware/tcn",
+      "us_gulf_coast/standard/tcn",
+      "us_gulf_coast/tail_aware/tcn",
+      "southeast_australia/standard/gru",
+      "southeast_australia/tail_aware/gru",
+      "southeast_australia/standard/tcn",
+      "southeast_australia/tail_aware/tcn"
+     ]
+    }
+   }
+  },
+  "B_arch_interaction": {
+   "n_comparisons": 10,
+   "rule": {
+    "alpha": 0.005,
+    "description": "raw p < 0.05/10 = 0.005"
+   },
+   "comparisons": [
+    {
+     "region": "south_atlantic_charleston",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": null,
+     "meta": {},
+     "n_units": 40,
+     "mean_delta_m": 0.0007639321964234113,
+     "unit_flip_committed": {
+      "p": 0.014098590140985901,
+      "method": "monte_carlo",
+      "ci95": [
+       0.00019422276178374887,
+       0.0013457262958399946
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.014076985923014077,
+      "method": "monte_carlo",
+      "mc_se": 0.00011780836350415376,
+      "hits": 14076,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 40,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 40
+      },
+      "mean_delta": 0.0007639321964234113,
+      "p": 0.014087985912014088,
+      "method": "monte_carlo",
+      "mc_se": 0.00011785372575975825,
+      "hits": 14087,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.00016726793488487603,
+       0.0013490011682733894
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 20,
+      "max_group_size": 6,
+      "group_size_hist": {
+       "1": 12,
+       "2": 3,
+       "3": 1,
+       "4": 2,
+       "5": 1,
+       "6": 1
+      },
+      "mean_delta": 0.0007639321964234113,
+      "p": 0.0038433074951171875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 4030,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       0.0003047081083167479,
+       0.001394196626885483
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": null,
+     "meta": {},
+     "n_units": 40,
+     "mean_delta_m": 0.0008192203473299742,
+     "unit_flip_committed": {
+      "p": 0.009599040095990401,
+      "method": "monte_carlo",
+      "ci95": [
+       0.00023643119260668757,
+       0.0014083656726870686
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.010312989687010313,
+      "method": "monte_carlo",
+      "mc_se": 0.0001010278264841138,
+      "hits": 10312,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 40,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 40
+      },
+      "mean_delta": 0.0008192203473299742,
+      "p": 0.010197989802010197,
+      "method": "monte_carlo",
+      "mc_se": 0.00010046880467103997,
+      "hits": 10197,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.00021013111923821269,
+       0.001411526644369587
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 20,
+      "max_group_size": 6,
+      "group_size_hist": {
+       "1": 12,
+       "2": 3,
+       "3": 1,
+       "4": 2,
+       "5": 1,
+       "6": 1
+      },
+      "mean_delta": 0.0008192203473299742,
+      "p": 0.0026226043701171875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2750,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       0.0003611027330765103,
+       0.0014548179731598773
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": null,
+     "meta": {},
+     "n_units": 51,
+     "mean_delta_m": -0.0007601529725042044,
+     "unit_flip_committed": {
+      "p": 0.09469053094690531,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0016473815803799557,
+       9.140985123082677e-05
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.09096990903009097,
+      "method": "monte_carlo",
+      "mc_se": 0.0002875661697537559,
+      "hits": 90969,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 51,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 51
+      },
+      "mean_delta": -0.0007601529725042044,
+      "p": 0.09186990813009187,
+      "method": "monte_carlo",
+      "mc_se": 0.000288842075675473,
+      "hits": 91869,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.0016284213154850638,
+       9.852083418153046e-05
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 19,
+      "max_group_size": 17,
+      "group_size_hist": {
+       "1": 11,
+       "2": 3,
+       "3": 2,
+       "4": 1,
+       "7": 1,
+       "17": 1
+      },
+      "mean_delta": -0.0007601529725042044,
+      "p": 0.13082122802734375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 68588,
+      "b": 524288,
+      "ci95_cluster_boot": [
+       -0.0014962136479504085,
+       0.00010216754601213327
+      ],
+      "survives": false,
+      "resolution": 1.9073449948406318e-06
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": null,
+     "meta": {},
+     "n_units": 51,
+     "mean_delta_m": -0.0007656463147962795,
+     "unit_flip_committed": {
+      "p": 0.08919108089191082,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.001650080664594676,
+       7.388427232702527e-05
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.08593091406908593,
+      "method": "monte_carlo",
+      "mc_se": 0.0002802618659925459,
+      "hits": 85930,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 51,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 51
+      },
+      "mean_delta": -0.0007656463147962795,
+      "p": 0.08692591307408692,
+      "method": "monte_carlo",
+      "mc_se": 0.00028172631992876327,
+      "hits": 86925,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.001630793246166671,
+       7.947429685908203e-05
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 19,
+      "max_group_size": 17,
+      "group_size_hist": {
+       "1": 11,
+       "2": 3,
+       "3": 2,
+       "4": 1,
+       "7": 1,
+       "17": 1
+      },
+      "mean_delta": -0.0007656463147962795,
+      "p": 0.13132095336914062,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 68850,
+      "b": 524288,
+      "ci95_cluster_boot": [
+       -0.0015360171332623454,
+       9.58770903258252e-05
+      ],
+      "survives": false,
+      "resolution": 1.9073449948406318e-06
+     }
+    },
+    {
+     "region": "us_gulf_coast",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": null,
+     "meta": {},
+     "n_units": 37,
+     "mean_delta_m": -0.002091403798879804,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.002981397700873581,
+       -0.0012513667319876116
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 3.999996000004e-06,
+      "method": "monte_carlo",
+      "mc_se": 1.999994000006e-06,
+      "hits": 3,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 37,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 37
+      },
+      "mean_delta": -0.002091403798879804,
+      "p": 3.999996000004e-06,
+      "method": "monte_carlo",
+      "mc_se": 1.999994000006e-06,
+      "hits": 3,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.002992295178056166,
+       -0.0012599481068350173
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 16,
+      "max_group_size": 6,
+      "group_size_hist": {
+       "1": 7,
+       "2": 4,
+       "3": 2,
+       "5": 2,
+       "6": 1
+      },
+      "mean_delta": -0.002091403798879804,
+      "p": 0.000762939453125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 50,
+      "b": 65536,
+      "ci95_cluster_boot": [
+       -0.0028671726497799853,
+       -0.0012718382276474475
+      ],
+      "survives": true,
+      "resolution": 1.5258556235409006e-05
+     }
+    },
+    {
+     "region": "us_gulf_coast",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": null,
+     "meta": {},
+     "n_units": 37,
+     "mean_delta_m": -0.0020566218205400415,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.002893270501816595,
+       -0.0012698414332761958
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 1.999998000002e-06,
+      "method": "monte_carlo",
+      "mc_se": 1.414210733949506e-06,
+      "hits": 1,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 37,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 37
+      },
+      "mean_delta": -0.0020566218205400415,
+      "p": 2.999997000003e-06,
+      "method": "monte_carlo",
+      "mc_se": 1.7320464774468379e-06,
+      "hits": 2,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.002900094025441118,
+       -0.0012724466898755447
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 16,
+      "max_group_size": 6,
+      "group_size_hist": {
+       "1": 7,
+       "2": 4,
+       "3": 2,
+       "5": 2,
+       "6": 1
+      },
+      "mean_delta": -0.0020566218205400415,
+      "p": 0.000335693359375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 22,
+      "b": 65536,
+      "ci95_cluster_boot": [
+       -0.0027816569932537887,
+       -0.0013004582310910875
+      ],
+      "survives": true,
+      "resolution": 1.5258556235409006e-05
+     }
+    },
+    {
+     "region": "southeast_australia",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": null,
+     "meta": {},
+     "n_units": 20,
+     "mean_delta_m": -0.0012862826697528362,
+     "unit_flip_committed": {
+      "p": 0.00039996000399960006,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0019735148176550864,
+       -0.0006790651287883522
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.000437999562000438,
+      "method": "monte_carlo",
+      "mc_se": 2.0923844784762786e-05,
+      "hits": 437,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 20,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 20
+      },
+      "mean_delta": -0.0012862826697528362,
+      "p": 0.0004444122314453125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 466,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       -0.001979182013310492,
+       -0.0006823194865137341
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 17,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 14,
+       "2": 3
+      },
+      "mean_delta": -0.0012862826697528362,
+      "p": 0.0015106201171875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 198,
+      "b": 131072,
+      "ci95_cluster_boot": [
+       -0.0018833499357941142,
+       -0.0006769014481345525
+      ],
+      "survives": true,
+      "resolution": 7.629336324033172e-06
+     }
+    },
+    {
+     "region": "southeast_australia",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": null,
+     "meta": {},
+     "n_units": 20,
+     "mean_delta_m": -0.0012223156169056892,
+     "unit_flip_committed": {
+      "p": 0.0007999200079992001,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0018962528975680472,
+       -0.0006224929937161508
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.000704999295000705,
+      "method": "monte_carlo",
+      "mc_se": 2.654244838919701e-05,
+      "hits": 704,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 20,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 20
+      },
+      "mean_delta": -0.0012223156169056892,
+      "p": 0.0006999969482421875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 734,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       -0.0019044144358485937,
+       -0.0006240429473109543
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 17,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 14,
+       "2": 3
+      },
+      "mean_delta": -0.0012223156169056892,
+      "p": 0.0020751953125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 272,
+      "b": 131072,
+      "ci95_cluster_boot": [
+       -0.0018169399251733599,
+       -0.0006154672461835778
+      ],
+      "survives": true,
+      "resolution": 7.629336324033172e-06
+     }
+    },
+    {
+     "region": "thames_north_sea",
+     "variant": "standard",
+     "contrast": null,
+     "architecture": null,
+     "meta": {},
+     "n_units": 32,
+     "mean_delta_m": -0.002408469095826149,
+     "unit_flip_committed": {
+      "p": 0.17938206179382063,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.005888097290880978,
+       0.000887203164165839
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.17954982045017956,
+      "method": "monte_carlo",
+      "mc_se": 0.00038381184858593504,
+      "hits": 179549,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 30,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 28,
+       "2": 2
+      },
+      "mean_delta": -0.002408469095826149,
+      "p": 0.17275782724217276,
+      "method": "monte_carlo",
+      "mc_se": 0.0003780375873591393,
+      "hits": 172757,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.005785810123338843,
+       0.0008386970550583836
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 7,
+      "max_group_size": 11,
+      "group_size_hist": {
+       "1": 2,
+       "2": 1,
+       "5": 2,
+       "7": 1,
+       "11": 1
+      },
+      "mean_delta": -0.002408469095826149,
+      "p": 0.234375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 30,
+      "b": 128,
+      "ci95_cluster_boot": [
+       -0.007199033761397004,
+       0.0009989774849603315
+      ],
+      "survives": false,
+      "resolution": 0.007751937984496124
+     }
+    },
+    {
+     "region": "thames_north_sea",
+     "variant": "tail_aware",
+     "contrast": null,
+     "architecture": null,
+     "meta": {},
+     "n_units": 32,
+     "mean_delta_m": -0.002346919965930283,
+     "unit_flip_committed": {
+      "p": 0.1845815418458154,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.005800953274592758,
+       0.000895820843288674
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.18543381456618543,
+      "method": "monte_carlo",
+      "mc_se": 0.0003886488954489065,
+      "hits": 185433,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 30,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 28,
+       "2": 2
+      },
+      "mean_delta": -0.002346919965930283,
+      "p": 0.17845382154617845,
+      "method": "monte_carlo",
+      "mc_se": 0.00038289412180632213,
+      "hits": 178453,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.00569374269415294,
+       0.0008587278959263707
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 7,
+      "max_group_size": 11,
+      "group_size_hist": {
+       "1": 2,
+       "2": 1,
+       "5": 2,
+       "7": 1,
+       "11": 1
+      },
+      "mean_delta": -0.002346919965930283,
+      "p": 0.234375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 30,
+      "b": 128,
+      "ci95_cluster_boot": [
+       -0.007044553579319091,
+       0.001058582921285887
+      ],
+      "survives": false,
+      "resolution": 0.007751937984496124
+     }
+    }
+   ],
+   "summary": {
+    "unit_flip": {
+     "n_survive": 4,
+     "survivors": [
+      "us_gulf_coast/standard/None",
+      "us_gulf_coast/tail_aware/None",
+      "southeast_australia/standard/None",
+      "southeast_australia/tail_aware/None"
+     ]
+    },
+    "cluster_flip_168h": {
+     "n_survive": 4,
+     "survivors": [
+      "us_gulf_coast/standard/None",
+      "us_gulf_coast/tail_aware/None",
+      "southeast_australia/standard/None",
+      "southeast_australia/tail_aware/None"
+     ]
+    },
+    "cluster_flip_336h": {
+     "n_survive": 6,
+     "survivors": [
+      "south_atlantic_charleston/standard/None",
+      "south_atlantic_charleston/tail_aware/None",
+      "us_gulf_coast/standard/None",
+      "us_gulf_coast/tail_aware/None",
+      "southeast_australia/standard/None",
+      "southeast_australia/tail_aware/None"
+     ]
+    }
+   }
+  },
+  "C_physics_primary": {
+   "n_comparisons": 20,
+   "rule": {
+    "alpha": 0.0025,
+    "description": "raw p < 0.05/20 = 0.0025"
+   },
+   "comparisons": [
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "C1_conditioning",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "era5_cond - standard"
+     },
+     "n_units": 14,
+     "mean_delta_m": -0.0004668749336685453,
+     "unit_flip_committed": {
+      "p": 0.0076904296875,
+      "method": "exact",
+      "ci95": [
+       -0.0007862797738718135,
+       -0.00017923652194440368
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.0076904296875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": -0.0004668749336685453,
+      "p": 0.00244140625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 10,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       -0.0007835548944198169,
+       -0.0002114632920849891
+      ],
+      "survives": true,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": -0.0004668749336685453,
+      "p": 0.03125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 8,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.0006258387118577957,
+       -9.871192742139106e-05
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "C2_pressure_reg",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "pressure_prior - era5_cond"
+     },
+     "n_units": 14,
+     "mean_delta_m": 0.000565404471542154,
+     "unit_flip_committed": {
+      "p": 0.001220703125,
+      "method": "exact",
+      "ci95": [
+       0.00032118091891918864,
+       0.0008049442665651439
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.001220703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": true
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 0.000565404471542154,
+      "p": 0.00146484375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 6,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       0.00030831313425941126,
+       0.000818113789248925
+      ],
+      "survives": true,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 0.000565404471542154,
+      "p": 0.0078125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2,
+      "b": 256,
+      "ci95_cluster_boot": [
+       0.0004250429687090218,
+       0.0008079772698692976
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "C3_wind_reg",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "wind_prior - era5_cond"
+     },
+     "n_units": 14,
+     "mean_delta_m": 0.0005666789199624743,
+     "unit_flip_committed": {
+      "p": 0.00048828125,
+      "method": "exact",
+      "ci95": [
+       0.00034147890151611397,
+       0.0007903567714882748
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.00048828125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": true
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 0.0005666789199624743,
+      "p": 0.0009765625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 4,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       0.0003298530585187323,
+       0.0008128103722507754
+      ],
+      "survives": true,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 0.0005666789199624743,
+      "p": 0.0078125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2,
+      "b": 256,
+      "ci95_cluster_boot": [
+       0.0004261615686118603,
+       0.0008708433830179272
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "C4_combined_reg",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "combined_prior - era5_cond"
+     },
+     "n_units": 14,
+     "mean_delta_m": 0.000548116463635649,
+     "unit_flip_committed": {
+      "p": 0.00048828125,
+      "method": "exact",
+      "ci95": [
+       0.00032699063885957,
+       0.0007697755504133445
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.00048828125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": true
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 0.000548116463635649,
+      "p": 0.0009765625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 4,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       0.0003130105249251106,
+       0.0007846452904721865
+      ],
+      "survives": true,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 0.000548116463635649,
+      "p": 0.0078125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2,
+      "b": 256,
+      "ci95_cluster_boot": [
+       0.00040993457660079005,
+       0.0008247087243944407
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "C5_tail_on_combined",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "combined_tail - combined_prior"
+     },
+     "n_units": 14,
+     "mean_delta_m": 9.42213726895196e-05,
+     "unit_flip_committed": {
+      "p": 0.0096435546875,
+      "method": "exact",
+      "ci95": [
+       3.2580384452428134e-05,
+       0.00016987382301262446
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.0096435546875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 9.42213726895196e-05,
+      "p": 0.01123046875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 46,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       3.25333872543914e-05,
+       0.0001581558680516623
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 9.42213726895196e-05,
+      "p": 0.03125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 8,
+      "b": 256,
+      "ci95_cluster_boot": [
+       4.744216400597777e-05,
+       0.00016525383107364176
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "C1_conditioning",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "era5_cond - standard"
+     },
+     "n_units": 14,
+     "mean_delta_m": -0.0004222399688192776,
+     "unit_flip_committed": {
+      "p": 0.0924072265625,
+      "method": "exact",
+      "ci95": [
+       -0.0008662689177851592,
+       -1.9322774772133266e-05
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.0924072265625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": -0.0004222399688192776,
+      "p": 0.0478515625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 196,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       -0.0008149747378551043,
+       -9.11835547802705e-05
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": -0.0004222399688192776,
+      "p": 0.2421875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 62,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.0006245164942811244,
+       4.7625799197703424e-05
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "C2_pressure_reg",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "pressure_prior - era5_cond"
+     },
+     "n_units": 14,
+     "mean_delta_m": -3.6659517458506992e-06,
+     "unit_flip_committed": {
+      "p": 0.9844970703125,
+      "method": "exact",
+      "ci95": [
+       -0.00035575185237186294,
+       0.00036630029124873006
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.9844970703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": -3.6659517458506992e-06,
+      "p": 0.986328125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 4040,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       -0.00033420369649926824,
+       0.0003759904406391656
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": -3.6659517458506992e-06,
+      "p": 0.9921875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 254,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.0003220923793768244,
+       0.0005688665434718123
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "C3_wind_reg",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "wind_prior - era5_cond"
+     },
+     "n_units": 14,
+     "mean_delta_m": 9.125058672257833e-05,
+     "unit_flip_committed": {
+      "p": 0.6248779296875,
+      "method": "exact",
+      "ci95": [
+       -0.00021626858173736502,
+       0.00042814274451562326
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.6248779296875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 9.125058672257833e-05,
+      "p": 0.62255859375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2550,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       -0.00019217237422708422,
+       0.0004393378505483268
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 9.125058672257833e-05,
+      "p": 0.6328125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 162,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.00016628624871373177,
+       0.0006548559758812189
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "C4_combined_reg",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "combined_prior - era5_cond"
+     },
+     "n_units": 14,
+     "mean_delta_m": 3.0346081725188663e-05,
+     "unit_flip_committed": {
+      "p": 0.8541259765625,
+      "method": "exact",
+      "ci95": [
+       -0.00026652958975838763,
+       0.0003398678298773508
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.8541259765625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 3.0346081725188663e-05,
+      "p": 0.85009765625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 3482,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       -0.00023444157251266434,
+       0.0003422314766794443
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 3.0346081725188663e-05,
+      "p": 0.8515625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 218,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.00020022889948450028,
+       0.0004949464928358793
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "C5_tail_on_combined",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "combined_tail - combined_prior"
+     },
+     "n_units": 14,
+     "mean_delta_m": 0.00015811422573668615,
+     "unit_flip_committed": {
+      "p": 0.0499267578125,
+      "method": "exact",
+      "ci95": [
+       3.1491568578141086e-05,
+       0.0003122408508456179
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.0499267578125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 0.00015811422573668615,
+      "p": 0.0546875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 224,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       3.1884837274750076e-05,
+       0.0003003672264250261
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 0.00015811422573668615,
+      "p": 0.046875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 12,
+      "b": 256,
+      "ci95_cluster_boot": [
+       5.830880254507065e-05,
+       0.00038571153418160976
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "C1_conditioning",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "era5_cond - standard"
+     },
+     "n_units": 15,
+     "mean_delta_m": 0.00039045549929142,
+     "unit_flip_committed": {
+      "p": 0.41656494140625,
+      "method": "exact",
+      "ci95": [
+       -0.0005199587934960921,
+       0.001220592083409428
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.41656494140625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": 0.00039045549929142,
+      "p": 0.41656494140625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 13650,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.000516363571708401,
+       0.001231262988100449
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": 0.00039045549929142,
+      "p": 0.515625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 264,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0007881475007161499,
+       0.0010618208357217635
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "C2_pressure_reg",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "pressure_prior - era5_cond"
+     },
+     "n_units": 15,
+     "mean_delta_m": -0.00011267450948556264,
+     "unit_flip_committed": {
+      "p": 0.3333740234375,
+      "method": "exact",
+      "ci95": [
+       -0.00033003118199606736,
+       9.591693989932532e-05
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.3333740234375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": -0.00011267450948556264,
+      "p": 0.3333740234375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 10924,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.0003293674625456333,
+       9.281151617566732e-05
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": -0.00011267450948556264,
+      "p": 0.234375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 120,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0002718482831759112,
+       6.585460240868e-05
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "C3_wind_reg",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "wind_prior - era5_cond"
+     },
+     "n_units": 15,
+     "mean_delta_m": -0.00022444513936837514,
+     "unit_flip_committed": {
+      "p": 0.14483642578125,
+      "method": "exact",
+      "ci95": [
+       -0.0005095427483320236,
+       3.891717642545697e-05
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.14483642578125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": -0.00022444513936837514,
+      "p": 0.14483642578125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 4746,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.0005088002886623144,
+       3.498515424629046e-05
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": -0.00022444513936837514,
+      "p": 0.1484375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 76,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.00040531115463146795,
+       2.9574402353980325e-05
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "C4_combined_reg",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "combined_prior - era5_cond"
+     },
+     "n_units": 15,
+     "mean_delta_m": -0.00013331683973471324,
+     "unit_flip_committed": {
+      "p": 0.24267578125,
+      "method": "exact",
+      "ci95": [
+       -0.00034341958040992414,
+       6.91224883000055e-05
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.24267578125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": -0.00013331683973471324,
+      "p": 0.24267578125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 7952,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.0003455274117489656,
+       6.490602468450862e-05
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": -0.00013331683973471324,
+      "p": 0.15625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 80,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0002822261303663254,
+       3.237963224259705e-05
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "C5_tail_on_combined",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "combined_tail - combined_prior"
+     },
+     "n_units": 15,
+     "mean_delta_m": 3.383407990137736e-05,
+     "unit_flip_committed": {
+      "p": 0.3204345703125,
+      "method": "exact",
+      "ci95": [
+       -2.9506189748644828e-05,
+       9.429269470274445e-05
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.3204345703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": 3.383407990137736e-05,
+      "p": 0.3204345703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 10500,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -2.9075657948851585e-05,
+       9.529371435443557e-05
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": 3.383407990137736e-05,
+      "p": 0.31640625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 162,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -3.0481367668306284e-05,
+       7.202918103967721e-05
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "C1_conditioning",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "era5_cond - standard"
+     },
+     "n_units": 15,
+     "mean_delta_m": 0.001021664837996165,
+     "unit_flip_committed": {
+      "p": 0.02899169921875,
+      "method": "exact",
+      "ci95": [
+       0.00020625628530979156,
+       0.0019636411250879364
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.02899169921875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": 0.001021664837996165,
+      "p": 0.02899169921875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 950,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       0.00021550065527359646,
+       0.00197442858479917
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": 0.001021664837996165,
+      "p": 0.140625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 72,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -6.872443270615555e-05,
+       0.0017993972722130517
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "C2_pressure_reg",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "pressure_prior - era5_cond"
+     },
+     "n_units": 15,
+     "mean_delta_m": -0.0009297660241524378,
+     "unit_flip_committed": {
+      "p": 0.04998779296875,
+      "method": "exact",
+      "ci95": [
+       -0.0017593758491178352,
+       -0.00013856228751440845
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.04998779296875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": -0.0009297660241524378,
+      "p": 0.04998779296875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 1638,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.001779934378961722,
+       -0.00012737728655338288
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": -0.0009297660241524378,
+      "p": 0.08203125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 42,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.001377502221259333,
+       -0.00021652700379490877
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "C3_wind_reg",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "wind_prior - era5_cond"
+     },
+     "n_units": 15,
+     "mean_delta_m": -0.0010984744876623154,
+     "unit_flip_committed": {
+      "p": 0.05609130859375,
+      "method": "exact",
+      "ci95": [
+       -0.0020891603858520587,
+       -0.0001194146896402043
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.05609130859375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": -0.0010984744876623154,
+      "p": 0.05609130859375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 1838,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.0021111000701785087,
+       -0.00010438322089612506
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": -0.0010984744876623154,
+      "p": 0.0703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 36,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0016494506832936571,
+       -0.00021165831014513975
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "C4_combined_reg",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "combined_prior - era5_cond"
+     },
+     "n_units": 15,
+     "mean_delta_m": -0.0010385526965061823,
+     "unit_flip_committed": {
+      "p": 0.037109375,
+      "method": "exact",
+      "ci95": [
+       -0.001891428536425034,
+       -0.00020275210961699544
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.037109375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": -0.0010385526965061823,
+      "p": 0.037109375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 1216,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.001917011725405852,
+       -0.00020090712234377889
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": -0.0010385526965061823,
+      "p": 0.0703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 36,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0015081349912661073,
+       -0.0002357593991539695
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "C5_tail_on_combined",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "combined_tail - combined_prior"
+     },
+     "n_units": 15,
+     "mean_delta_m": 0.00013723000884056092,
+     "unit_flip_committed": {
+      "p": 0.02142333984375,
+      "method": "exact",
+      "ci95": [
+       3.207684804995855e-05,
+       0.0002284479017059008
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.02142333984375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": 0.00013723000884056092,
+      "p": 0.02142333984375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 702,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       3.3076374481121696e-05,
+       0.00023082194849848747
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": 0.00013723000884056092,
+      "p": 0.12109375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 62,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -2.8390014036135233e-06,
+       0.0002259823183218638
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    }
+   ],
+   "summary": {
+    "unit_flip": {
+     "n_survive": 3,
+     "survivors": [
+      "south_atlantic_charleston/C2_pressure_reg/gru",
+      "south_atlantic_charleston/C3_wind_reg/gru",
+      "south_atlantic_charleston/C4_combined_reg/gru"
+     ]
+    },
+    "cluster_flip_168h": {
+     "n_survive": 4,
+     "survivors": [
+      "south_atlantic_charleston/C1_conditioning/gru",
+      "south_atlantic_charleston/C2_pressure_reg/gru",
+      "south_atlantic_charleston/C3_wind_reg/gru",
+      "south_atlantic_charleston/C4_combined_reg/gru"
+     ]
+    },
+    "cluster_flip_336h": {
+     "n_survive": 0,
+     "survivors": []
+    }
+   }
+  },
+  "C_physics_secondary": {
+   "n_comparisons": 24,
+   "rule": {
+    "alpha": 0.0020833333333333333,
+    "description": "raw p < 0.05/24 = 0.002083"
+   },
+   "comparisons": [
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "standard",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "standard - A0"
+     },
+     "n_units": 14,
+     "mean_delta_m": 0.0007415479049086571,
+     "unit_flip_committed": {
+      "p": 0.078857421875,
+      "method": "exact",
+      "ci95": [
+       1.4599362787391478e-05,
+       0.0014503417636400886
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.078857421875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 0.0007415479049086571,
+      "p": 0.0576171875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 236,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       8.701383555819702e-05,
+       0.0013518995999003806
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 0.0007415479049086571,
+      "p": 0.171875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 44,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.0001987026073038578,
+       0.0014479157980531454
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "era5_cond",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "era5_cond - A0"
+     },
+     "n_units": 14,
+     "mean_delta_m": 0.0002746729712401118,
+     "unit_flip_committed": {
+      "p": 0.4903564453125,
+      "method": "exact",
+      "ci95": [
+       -0.00042509053102029223,
+       0.001018245099112391
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.4903564453125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 0.0002746729712401118,
+      "p": 0.4599609375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 1884,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       -0.0004132368413803096,
+       0.0009258243101482676
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 0.0002746729712401118,
+      "p": 0.421875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 108,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.0004977539647370577,
+       0.001200100639835
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "pressure_prior",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "pressure_prior - A0"
+     },
+     "n_units": 14,
+     "mean_delta_m": 0.0008400774427822658,
+     "unit_flip_committed": {
+      "p": 0.052001953125,
+      "method": "exact",
+      "ci95": [
+       0.00012085957319608759,
+       0.0016148675898356095
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.052001953125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 0.0008400774427822658,
+      "p": 0.04345703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 178,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       0.00017477294119695822,
+       0.0015559403034525786
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 0.0008400774427822658,
+      "p": 0.1015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 26,
+      "b": 256,
+      "ci95_cluster_boot": [
+       0.00014091390018750516,
+       0.0018662309739738703
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "wind_prior",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "wind_prior - A0"
+     },
+     "n_units": 14,
+     "mean_delta_m": 0.0008413518912025861,
+     "unit_flip_committed": {
+      "p": 0.0491943359375,
+      "method": "exact",
+      "ci95": [
+       0.00013145918492227793,
+       0.0016090656697217906
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.0491943359375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 0.0008413518912025861,
+      "p": 0.04150390625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 170,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       0.00018090953548940335,
+       0.0015418705750502393
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 0.0008413518912025861,
+      "p": 0.1015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 26,
+      "b": 256,
+      "ci95_cluster_boot": [
+       0.00016784934060914175,
+       0.00188899552449584
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "combined_prior",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "combined_prior - A0"
+     },
+     "n_units": 14,
+     "mean_delta_m": 0.0008227894348757607,
+     "unit_flip_committed": {
+      "p": 0.0584716796875,
+      "method": "exact",
+      "ci95": [
+       0.00010265873612037728,
+       0.0016059922919209513
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.0584716796875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 0.0008227894348757607,
+      "p": 0.05078125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 208,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       0.00015105797694279596,
+       0.0015349885349028875
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 0.0008227894348757607,
+      "p": 0.1015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 26,
+      "b": 256,
+      "ci95_cluster_boot": [
+       0.00012492201557116848,
+       0.001868001651018858
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "combined_tail",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "combined_tail - A0"
+     },
+     "n_units": 14,
+     "mean_delta_m": 0.0009170108075652804,
+     "unit_flip_committed": {
+      "p": 0.0455322265625,
+      "method": "exact",
+      "ci95": [
+       0.00016288942923503263,
+       0.001743873967123883
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.0455322265625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": 0.0009170108075652804,
+      "p": 0.0390625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 160,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       0.0002169648806254069,
+       0.0016672791565185063
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": 0.0009170108075652804,
+      "p": 0.1015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 26,
+      "b": 256,
+      "ci95_cluster_boot": [
+       0.0002120903560093471,
+       0.002014750149101019
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "standard",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "standard - A0"
+     },
+     "n_units": 14,
+     "mean_delta_m": -0.00033310760876962116,
+     "unit_flip_committed": {
+      "p": 0.6534423828125,
+      "method": "exact",
+      "ci95": [
+       -0.0017280115014208215,
+       0.0010437399315248639
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.6534423828125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": -0.00033310760876962116,
+      "p": 0.6591796875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2700,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       -0.001748016167964254,
+       0.0010996174863729272
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": -0.00033310760876962116,
+      "p": 0.71875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 184,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.001531340865351792,
+       0.0019896828918717787
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "era5_cond",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "era5_cond - A0"
+     },
+     "n_units": 14,
+     "mean_delta_m": -0.0007553475775888988,
+     "unit_flip_committed": {
+      "p": 0.4197998046875,
+      "method": "exact",
+      "ci95": [
+       -0.002466264420322009,
+       0.0009168141122375215
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.4197998046875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": -0.0007553475775888988,
+      "p": 0.4111328125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 1684,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       -0.0024426730543685455,
+       0.0009267452536855167
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": -0.0007553475775888988,
+      "p": 0.5859375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 150,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.002077079094680292,
+       0.0019845510832965374
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "pressure_prior",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "pressure_prior - A0"
+     },
+     "n_units": 14,
+     "mean_delta_m": -0.0007590135293347495,
+     "unit_flip_committed": {
+      "p": 0.47216796875,
+      "method": "exact",
+      "ci95": [
+       -0.0027281282403107203,
+       0.0011363702959247995
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.47216796875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": -0.0007590135293347495,
+      "p": 0.462890625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 1896,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       -0.0026244731792914016,
+       0.0011515570571646093
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": -0.0007590135293347495,
+      "p": 0.609375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 156,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.002261325716972351,
+       0.002386123512405902
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "wind_prior",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "wind_prior - A0"
+     },
+     "n_units": 14,
+     "mean_delta_m": -0.0006640969908663205,
+     "unit_flip_committed": {
+      "p": 0.5177001953125,
+      "method": "exact",
+      "ci95": [
+       -0.002572177074450467,
+       0.0011883352018360578
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.5177001953125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": -0.0006640969908663205,
+      "p": 0.50634765625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2074,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       -0.0024617739881881893,
+       0.0011914342355269646
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": -0.0006640969908663205,
+      "p": 0.6484375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 166,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.002082887478172779,
+       0.0024132367863785465
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "combined_prior",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "combined_prior - A0"
+     },
+     "n_units": 14,
+     "mean_delta_m": -0.0007250014958637101,
+     "unit_flip_committed": {
+      "p": 0.4832763671875,
+      "method": "exact",
+      "ci95": [
+       -0.002653138226430331,
+       0.0011246381394032921
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.4832763671875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": -0.0007250014958637101,
+      "p": 0.47314453125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 1938,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       -0.0025564896373543888,
+       0.0011297177751770332
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": -0.0007250014958637101,
+      "p": 0.625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 160,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.0021734402514994146,
+       0.0023310871503781526
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "south_atlantic_charleston",
+     "variant": null,
+     "contrast": "combined_tail",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "combined_tail - A0"
+     },
+     "n_units": 14,
+     "mean_delta_m": -0.000566887270127024,
+     "unit_flip_committed": {
+      "p": 0.581298828125,
+      "method": "exact",
+      "ci95": [
+       -0.0024836722162685228,
+       0.001325502965067114
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.581298828125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 12,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 10,
+       "2": 2
+      },
+      "mean_delta": -0.000566887270127024,
+      "p": 0.5732421875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2348,
+      "b": 4096,
+      "ci95_cluster_boot": [
+       -0.002419342496432364,
+       0.001361119111035285
+      ],
+      "survives": false,
+      "resolution": 0.000244081034903588
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 8,
+      "max_group_size": 7,
+      "group_size_hist": {
+       "1": 7,
+       "7": 1
+      },
+      "mean_delta": -0.000566887270127024,
+      "p": 0.6796875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 174,
+      "b": 256,
+      "ci95_cluster_boot": [
+       -0.0020361134602821297,
+       0.0026365073863416906
+      ],
+      "survives": false,
+      "resolution": 0.0038910505836575876
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "standard",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "standard - A0"
+     },
+     "n_units": 15,
+     "mean_delta_m": -0.0015888605266809464,
+     "unit_flip_committed": {
+      "p": 0.06976318359375,
+      "method": "exact",
+      "ci95": [
+       -0.003289233213290572,
+       -4.176362728079179e-05
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.06976318359375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": -0.0015888605266809464,
+      "p": 0.06976318359375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2286,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.003275496056303382,
+       -8.699662362535956e-05
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": -0.0015888605266809464,
+      "p": 0.1640625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 84,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0028960376132183925,
+       0.00025675586312190474
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "era5_cond",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "era5_cond - A0"
+     },
+     "n_units": 15,
+     "mean_delta_m": -0.0011984050273895265,
+     "unit_flip_committed": {
+      "p": 0.2200927734375,
+      "method": "exact",
+      "ci95": [
+       -0.0030917592315624154,
+       0.00033587763396402044
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.2200927734375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": -0.0011984050273895265,
+      "p": 0.2200927734375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 7212,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.0030614597940196594,
+       0.00031188188120722765
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": -0.0011984050273895265,
+      "p": 0.125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 64,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0022504800494061784,
+       7.529839526350576e-05
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "pressure_prior",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "pressure_prior - A0"
+     },
+     "n_units": 15,
+     "mean_delta_m": -0.001311079536875089,
+     "unit_flip_committed": {
+      "p": 0.15826416015625,
+      "method": "exact",
+      "ci95": [
+       -0.0031546920568992693,
+       0.00013284238986670943
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.15826416015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": -0.001311079536875089,
+      "p": 0.15826416015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 5186,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.003113584772994121,
+       0.00011405330461760359
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": -0.001311079536875089,
+      "p": 0.09375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 48,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.002391011400434833,
+       -8.748315877336044e-05
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "wind_prior",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "wind_prior - A0"
+     },
+     "n_units": 15,
+     "mean_delta_m": -0.0014228501667579016,
+     "unit_flip_committed": {
+      "p": 0.09765625,
+      "method": "exact",
+      "ci95": [
+       -0.0032038922514766453,
+       -2.0246574034294063e-05
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.09765625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": -0.0014228501667579016,
+      "p": 0.09765625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 3200,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.003158610515917341,
+       -4.5651138449708804e-05
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": -0.0014228501667579016,
+      "p": 0.09765625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 50,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0024980740896181053,
+       -0.00012799963754202683
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "combined_prior",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "combined_prior - A0"
+     },
+     "n_units": 15,
+     "mean_delta_m": -0.0013317218671242395,
+     "unit_flip_committed": {
+      "p": 0.1412353515625,
+      "method": "exact",
+      "ci95": [
+       -0.0031361814836661024,
+       9.609200991690152e-05
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.1412353515625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": -0.0013317218671242395,
+      "p": 0.1412353515625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 4628,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.0030960575367013615,
+       7.456342689692972e-05
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": -0.0013317218671242395,
+      "p": 0.08984375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 46,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0023949650617746208,
+       -0.00010238401591777802
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "combined_tail",
+     "architecture": "gru",
+     "meta": {
+      "contrast": "combined_tail - A0"
+     },
+     "n_units": 15,
+     "mean_delta_m": -0.0012978877872228622,
+     "unit_flip_committed": {
+      "p": 0.166015625,
+      "method": "exact",
+      "ci95": [
+       -0.0031434699489424627,
+       0.00014232354859511042
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.166015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": -0.0012978877872228622,
+      "p": 0.166015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 5440,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.003095494716738661,
+       0.00013622901091972948
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": -0.0012978877872228622,
+      "p": 0.09375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 48,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0023653957533783148,
+       -9.777067203867e-05
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "standard",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "standard - A0"
+     },
+     "n_units": 15,
+     "mean_delta_m": 7.76903082927068e-05,
+     "unit_flip_committed": {
+      "p": 0.87994384765625,
+      "method": "exact",
+      "ci95": [
+       -0.0009231806577493747,
+       0.0009421694433937465
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.87994384765625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": 7.76903082927068e-05,
+      "p": 0.87994384765625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 28834,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.00088394183665514,
+       0.0009225860734780628
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": 7.76903082927068e-05,
+      "p": 0.8515625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 436,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0007233491965702602,
+       0.0009023396608730158
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "era5_cond",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "era5_cond - A0"
+     },
+     "n_units": 15,
+     "mean_delta_m": 0.0010993551462888719,
+     "unit_flip_committed": {
+      "p": 0.17340087890625,
+      "method": "exact",
+      "ci95": [
+       -0.0003808650436500708,
+       0.0024929880847533534
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.17340087890625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": 0.0010993551462888719,
+      "p": 0.17340087890625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 5682,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.00040515903693934274,
+       0.0025076527210573353
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": 0.0010993551462888719,
+      "p": 0.20703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 106,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0004135008171116086,
+       0.001974260966360037
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "pressure_prior",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "pressure_prior - A0"
+     },
+     "n_units": 15,
+     "mean_delta_m": 0.0001695891221364339,
+     "unit_flip_committed": {
+      "p": 0.7413330078125,
+      "method": "exact",
+      "ci95": [
+       -0.000832002479583025,
+       0.0010523609444499015
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.7413330078125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": 0.0001695891221364339,
+      "p": 0.7413330078125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 24292,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.0008429740307231745,
+       0.001043276364604632
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": 0.0001695891221364339,
+      "p": 0.73828125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 378,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0009507591687989505,
+       0.0008766816597199061
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "wind_prior",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "wind_prior - A0"
+     },
+     "n_units": 15,
+     "mean_delta_m": 8.806586265563965e-07,
+     "unit_flip_committed": {
+      "p": 0.998779296875,
+      "method": "exact",
+      "ci95": [
+       -0.000883217342197895,
+       0.0007655799761414527
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.998779296875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": 8.806586265563965e-07,
+      "p": 0.998779296875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 32728,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.0008868572115898132,
+       0.0007670249138027429
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": 8.806586265563965e-07,
+      "p": 0.99609375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 510,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0010299604493551528,
+       0.0006829302770232684
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "combined_prior",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "combined_prior - A0"
+     },
+     "n_units": 15,
+     "mean_delta_m": 6.080244978268941e-05,
+     "unit_flip_committed": {
+      "p": 0.90155029296875,
+      "method": "exact",
+      "ci95": [
+       -0.0008879316784441471,
+       0.0008903513414164383
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.90155029296875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": 6.080244978268941e-05,
+      "p": 0.90155029296875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 29542,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.000895084838072459,
+       0.0008872377562026181
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": 6.080244978268941e-05,
+      "p": 0.89453125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 458,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0009863176383078098,
+       0.0007236292585730553
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    },
+    {
+     "region": "ny_bight",
+     "variant": null,
+     "contrast": "combined_tail",
+     "architecture": "tcn",
+     "meta": {
+      "contrast": "combined_tail - A0"
+     },
+     "n_units": 15,
+     "mean_delta_m": 0.00019803245862325033,
+     "unit_flip_committed": {
+      "p": 0.70037841796875,
+      "method": "exact",
+      "ci95": [
+       -0.0008015326286355655,
+       0.0010809936964263516
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.70037841796875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": null,
+      "b": null,
+      "survives": false
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 15,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 15
+      },
+      "mean_delta": 0.00019803245862325033,
+      "p": 0.70037841796875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 22950,
+      "b": 32768,
+      "ci95_cluster_boot": [
+       -0.000815107071151336,
+       0.001081135387842854
+      ],
+      "survives": false,
+      "resolution": 3.0516646830846227e-05
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 9,
+      "max_group_size": 4,
+      "group_size_hist": {
+       "1": 5,
+       "2": 3,
+       "4": 1
+      },
+      "mean_delta": 0.00019803245862325033,
+      "p": 0.703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 360,
+      "b": 512,
+      "ci95_cluster_boot": [
+       -0.0009353044214235111,
+       0.0009035573796265654
+      ],
+      "survives": false,
+      "resolution": 0.001949317738791423
+     }
+    }
+   ],
+   "summary": {
+    "unit_flip": {
+     "n_survive": 0,
+     "survivors": []
+    },
+    "cluster_flip_168h": {
+     "n_survive": 0,
+     "survivors": []
+    },
+    "cluster_flip_336h": {
+     "n_survive": 0,
+     "survivors": []
+    }
+   }
+  },
+  "D_tail_calibration": {
+   "n_comparisons": 12,
+   "rule": {
+    "alpha": 0.004166666666666667,
+    "description": "exploratory; Bonferroni alpha 0.05/12 reported, not gating"
+   },
+   "comparisons": [
+    {
+     "region": "southeast_australia",
+     "variant": null,
+     "contrast": "standard_fm",
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": -1.0426440658532157,
+      "seed_std_pct": 0.8109839134526371
+     },
+     "n_units": 20,
+     "mean_delta_m": -0.0007723586633801461,
+     "unit_flip_committed": {
+      "p": 0.00019998000199980003,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0010871444200165569,
+       -0.00046647195005789405
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.000151999848000152,
+      "method": "monte_carlo",
+      "mc_se": 1.232787865245955e-05,
+      "hits": 151,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 20,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 20
+      },
+      "mean_delta": -0.0007723586633801461,
+      "p": 0.0001583099365234375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 166,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       -0.0010886928043328224,
+       -0.00047553788870573053
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 17,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 14,
+       "2": 3
+      },
+      "mean_delta": -0.0007723586633801461,
+      "p": 0.0003662109375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 48,
+      "b": 131072,
+      "ci95_cluster_boot": [
+       -0.001118386369420304,
+       -0.0004545188841543028
+      ],
+      "survives": true,
+      "resolution": 7.629336324033172e-06
+     }
+    },
+    {
+     "region": "southeast_australia",
+     "variant": null,
+     "contrast": "tail_aware_fm",
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": -0.9881854660059957,
+      "seed_std_pct": 0.39737002715372444
+     },
+     "n_units": 20,
+     "mean_delta_m": -0.0007320121861994266,
+     "unit_flip_committed": {
+      "p": 0.00019998000199980003,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0010368022741749883,
+       -0.00043765107868239307
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.00017999982000018,
+      "method": "monte_carlo",
+      "mc_se": 1.3415186919970209e-05,
+      "hits": 179,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 20,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 20
+      },
+      "mean_delta": -0.0007320121861994266,
+      "p": 0.000179290771484375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 188,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       -0.0010401074308902026,
+       -0.0004465287365019322
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 17,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 14,
+       "2": 3
+      },
+      "mean_delta": -0.0007320121861994266,
+      "p": 0.0003509521484375,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 46,
+      "b": 131072,
+      "ci95_cluster_boot": [
+       -0.001065461946660676,
+       -0.00042724720631284936
+      ],
+      "survives": true,
+      "resolution": 7.629336324033172e-06
+     }
+    },
+    {
+     "region": "southeast_australia",
+     "variant": null,
+     "contrast": "quantile_calibrated_fm",
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": -0.43812293089757365,
+      "seed_std_pct": 0.524284066753499
+     },
+     "n_units": 20,
+     "mean_delta_m": -0.00032454291358590125,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0004491078411228955,
+       -0.0002059148857370019
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 3.7999962000038e-05,
+      "method": "monte_carlo",
+      "mc_se": 6.164290713816634e-06,
+      "hits": 37,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 20,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 20
+      },
+      "mean_delta": -0.00032454291358590125,
+      "p": 3.814697265625e-05,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 40,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       -0.00044993399642407895,
+       -0.0002088816557079554
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 17,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 14,
+       "2": 3
+      },
+      "mean_delta": -0.00032454291358590125,
+      "p": 0.0001373291015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 18,
+      "b": 131072,
+      "ci95_cluster_boot": [
+       -0.00045469645199111916,
+       -0.00019998724483663132
+      ],
+      "survives": true,
+      "resolution": 7.629336324033172e-06
+     }
+    },
+    {
+     "region": "southeast_australia",
+     "variant": null,
+     "contrast": "fidelity_selected_fm",
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": -1.2211218300583913,
+      "seed_std_pct": 0.5639122555262617
+     },
+     "n_units": 20,
+     "mean_delta_m": -0.0009045615792274475,
+     "unit_flip_committed": {
+      "p": 0.00019998000199980003,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0012496398552320897,
+       -0.0005651658889837564
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.000115999884000116,
+      "method": "monte_carlo",
+      "mc_se": 1.0769694147965202e-05,
+      "hits": 115,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 20,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 20
+      },
+      "mean_delta": -0.0009045615792274475,
+      "p": 0.0001163482666015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 122,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       -0.0012530423933640122,
+       -0.0005739581049419941
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 17,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 14,
+       "2": 3
+      },
+      "mean_delta": -0.0009045615792274475,
+      "p": 0.0003204345703125,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 42,
+      "b": 131072,
+      "ci95_cluster_boot": [
+       -0.0012866591739234083,
+       -0.0005419320321049207
+      ],
+      "survives": true,
+      "resolution": 7.629336324033172e-06
+     }
+    },
+    {
+     "region": "southeast_australia",
+     "variant": null,
+     "contrast": "oversampling",
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 7.621392790383423,
+      "seed_std_pct": 0.6742268348612064
+     },
+     "n_units": 20,
+     "mean_delta_m": 0.005645685829222202,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       0.004023108249530196,
+       0.007379278845619409
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 4.999995000005e-06,
+      "method": "monte_carlo",
+      "mc_se": 2.236060151268297e-06,
+      "hits": 4,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 20,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 20
+      },
+      "mean_delta": 0.005645685829222202,
+      "p": 3.814697265625e-06,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 4,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       0.004054049958940595,
+       0.007422612539958208
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 17,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 14,
+       "2": 3
+      },
+      "mean_delta": 0.005645685829222202,
+      "p": 3.0517578125e-05,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 4,
+      "b": 131072,
+      "ci95_cluster_boot": [
+       0.003940997435711324,
+       0.007464293324923082
+      ],
+      "survives": true,
+      "resolution": 7.629336324033172e-06
+     }
+    },
+    {
+     "region": "southeast_australia",
+     "variant": null,
+     "contrast": "history_noise",
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 0.595670166654681,
+      "seed_std_pct": 0.35019598262218593
+     },
+     "n_units": 20,
+     "mean_delta_m": 0.0004412583075463772,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       0.00029902713373303414,
+       0.0005891808704473078
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 1.5999984000016e-05,
+      "method": "monte_carlo",
+      "mc_se": 3.999963999939999e-06,
+      "hits": 15,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 20,
+      "max_group_size": 1,
+      "group_size_hist": {
+       "1": 20
+      },
+      "mean_delta": 0.0004412583075463772,
+      "p": 1.33514404296875e-05,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 14,
+      "b": 1048576,
+      "ci95_cluster_boot": [
+       0.0003003104636445641,
+       0.0005960518005304039
+      ],
+      "survives": true,
+      "resolution": 9.536734069124156e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 17,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 14,
+       "2": 3
+      },
+      "mean_delta": 0.0004412583075463772,
+      "p": 7.62939453125e-05,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 10,
+      "b": 131072,
+      "ci95_cluster_boot": [
+       0.0002960405577703015,
+       0.0006032885088305632
+      ],
+      "survives": true,
+      "resolution": 7.629336324033172e-06
+     }
+    },
+    {
+     "region": "thames_north_sea",
+     "variant": null,
+     "contrast": "standard_fm",
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 3.241581513594072,
+      "seed_std_pct": 0.19016202812727817
+     },
+     "n_units": 32,
+     "mean_delta_m": 0.007743674563243985,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       0.005353982705855742,
+       0.010302938596578316
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 9.99999000001e-07,
+      "method": "monte_carlo",
+      "mc_se": 9.999985000018751e-07,
+      "hits": 0,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07,
+      "p_upper95_zero_hit": 2.9957277863923437e-06
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 30,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 28,
+       "2": 2
+      },
+      "mean_delta": 0.007743674563243985,
+      "p": 9.99999000001e-07,
+      "method": "monte_carlo",
+      "mc_se": 9.999985000018751e-07,
+      "hits": 0,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.005289177055237815,
+       0.010289803580130619
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07,
+      "p_upper95_zero_hit": 2.9957277863923437e-06
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 7,
+      "max_group_size": 11,
+      "group_size_hist": {
+       "1": 2,
+       "2": 1,
+       "5": 2,
+       "7": 1,
+       "11": 1
+      },
+      "mean_delta": 0.007743674563243985,
+      "p": 0.015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2,
+      "b": 128,
+      "ci95_cluster_boot": [
+       0.005214252509176731,
+       0.010088164140196407
+      ],
+      "survives": false,
+      "resolution": 0.007751937984496124
+     }
+    },
+    {
+     "region": "thames_north_sea",
+     "variant": null,
+     "contrast": "tail_aware_fm",
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 3.245495725057304,
+      "seed_std_pct": 0.1940038189212116
+     },
+     "n_units": 32,
+     "mean_delta_m": 0.007753023179247975,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       0.0053600626706611365,
+       0.010309695289470252
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 9.99999000001e-07,
+      "method": "monte_carlo",
+      "mc_se": 9.999985000018751e-07,
+      "hits": 0,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07,
+      "p_upper95_zero_hit": 2.9957277863923437e-06
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 30,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 28,
+       "2": 2
+      },
+      "mean_delta": 0.007753023179247975,
+      "p": 9.99999000001e-07,
+      "method": "monte_carlo",
+      "mc_se": 9.999985000018751e-07,
+      "hits": 0,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.005298185983503407,
+       0.010302441556567465
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07,
+      "p_upper95_zero_hit": 2.9957277863923437e-06
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 7,
+      "max_group_size": 11,
+      "group_size_hist": {
+       "1": 2,
+       "2": 1,
+       "5": 2,
+       "7": 1,
+       "11": 1
+      },
+      "mean_delta": 0.007753023179247975,
+      "p": 0.015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2,
+      "b": 128,
+      "ci95_cluster_boot": [
+       0.005217806436121464,
+       0.010100534733603983
+      ],
+      "survives": false,
+      "resolution": 0.007751937984496124
+     }
+    },
+    {
+     "region": "thames_north_sea",
+     "variant": null,
+     "contrast": "quantile_calibrated_fm",
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 3.1271992098470207,
+      "seed_std_pct": 0.22976202554167022
+     },
+     "n_units": 32,
+     "mean_delta_m": 0.007470416137948632,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       0.005141001532319933,
+       0.009961608296725898
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 9.99999000001e-07,
+      "method": "monte_carlo",
+      "mc_se": 9.999985000018751e-07,
+      "hits": 0,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07,
+      "p_upper95_zero_hit": 2.9957277863923437e-06
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 30,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 28,
+       "2": 2
+      },
+      "mean_delta": 0.007470416137948632,
+      "p": 1.999998000002e-06,
+      "method": "monte_carlo",
+      "mc_se": 1.414210733949506e-06,
+      "hits": 1,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.005083984786189647,
+       0.00995248549527699
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 7,
+      "max_group_size": 11,
+      "group_size_hist": {
+       "1": 2,
+       "2": 1,
+       "5": 2,
+       "7": 1,
+       "11": 1
+      },
+      "mean_delta": 0.007470416137948632,
+      "p": 0.015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2,
+      "b": 128,
+      "ci95_cluster_boot": [
+       0.005059796745604264,
+       0.009783460247901178
+      ],
+      "survives": false,
+      "resolution": 0.007751937984496124
+     }
+    },
+    {
+     "region": "thames_north_sea",
+     "variant": null,
+     "contrast": "fidelity_selected_fm",
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 3.0532034592771677,
+      "seed_std_pct": 0.2953724021889288
+     },
+     "n_units": 32,
+     "mean_delta_m": 0.007293669506907463,
+     "unit_flip_committed": {
+      "p": 9.999000099990002e-05,
+      "method": "monte_carlo",
+      "ci95": [
+       0.0049849859497044235,
+       0.009773213148582725
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 9.99999000001e-07,
+      "method": "monte_carlo",
+      "mc_se": 9.999985000018751e-07,
+      "hits": 0,
+      "b": 1000000,
+      "survives": true,
+      "resolution": 9.99999000001e-07,
+      "p_upper95_zero_hit": 2.9957277863923437e-06
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 30,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 28,
+       "2": 2
+      },
+      "mean_delta": 0.007293669506907463,
+      "p": 9.99999000001e-07,
+      "method": "monte_carlo",
+      "mc_se": 9.999985000018751e-07,
+      "hits": 0,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       0.004923094074807262,
+       0.009770092264516278
+      ],
+      "survives": true,
+      "resolution": 9.99999000001e-07,
+      "p_upper95_zero_hit": 2.9957277863923437e-06
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 7,
+      "max_group_size": 11,
+      "group_size_hist": {
+       "1": 2,
+       "2": 1,
+       "5": 2,
+       "7": 1,
+       "11": 1
+      },
+      "mean_delta": 0.007293669506907463,
+      "p": 0.015625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 2,
+      "b": 128,
+      "ci95_cluster_boot": [
+       0.004863524559815848,
+       0.009543428647107092
+      ],
+      "survives": false,
+      "resolution": 0.007751937984496124
+     }
+    },
+    {
+     "region": "thames_north_sea",
+     "variant": null,
+     "contrast": "oversampling",
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": 0.43371334348761914,
+      "seed_std_pct": 0.07016671406417403
+     },
+     "n_units": 32,
+     "mean_delta_m": 0.0010360886808484793,
+     "unit_flip_committed": {
+      "p": 0.3775622437756224,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0010975029435940087,
+       0.0033500180288683606
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.37932762067237935,
+      "method": "monte_carlo",
+      "mc_se": 0.0004852194775866581,
+      "hits": 379327,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 30,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 28,
+       "2": 2
+      },
+      "mean_delta": 0.0010360886808484793,
+      "p": 0.3805246194753805,
+      "method": "monte_carlo",
+      "mc_se": 0.0004855155998761519,
+      "hits": 380524,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.0011774641804448845,
+       0.0033874597542628802
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 7,
+      "max_group_size": 11,
+      "group_size_hist": {
+       "1": 2,
+       "2": 1,
+       "5": 2,
+       "7": 1,
+       "11": 1
+      },
+      "mean_delta": 0.0010360886808484793,
+      "p": 0.265625,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 34,
+      "b": 128,
+      "ci95_cluster_boot": [
+       -0.0006091654815656298,
+       0.002742047879244043
+      ],
+      "survives": false,
+      "resolution": 0.007751937984496124
+     }
+    },
+    {
+     "region": "thames_north_sea",
+     "variant": null,
+     "contrast": "history_noise",
+     "architecture": "gru",
+     "meta": {
+      "mean_delta_pct": -0.06930805349476393,
+      "seed_std_pct": 0.15345109267617657
+     },
+     "n_units": 32,
+     "mean_delta_m": -0.00016557029448449612,
+     "unit_flip_committed": {
+      "p": 0.6099390060993901,
+      "method": "monte_carlo",
+      "ci95": [
+       -0.0006980024045333266,
+       0.0004523135372437536
+      ]
+     },
+     "unit_flip_B1e6": {
+      "p": 0.6065023934976065,
+      "method": "monte_carlo",
+      "mc_se": 0.000488525333552191,
+      "hits": 606502,
+      "b": 1000000,
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap168h": {
+      "n_groups": 30,
+      "max_group_size": 2,
+      "group_size_hist": {
+       "1": 28,
+       "2": 2
+      },
+      "mean_delta": -0.00016557029448449612,
+      "p": 0.6071083928916071,
+      "method": "monte_carlo",
+      "mc_se": 0.0004883928271838393,
+      "hits": 607108,
+      "b": 1000000,
+      "ci95_cluster_boot": [
+       -0.0007121781508127848,
+       0.00045104099639056965
+      ],
+      "survives": false,
+      "resolution": 9.99999000001e-07
+     },
+     "cluster_flip_gap336h": {
+      "n_groups": 7,
+      "max_group_size": 11,
+      "group_size_hist": {
+       "1": 2,
+       "2": 1,
+       "5": 2,
+       "7": 1,
+       "11": 1
+      },
+      "mean_delta": -0.00016557029448449612,
+      "p": 0.671875,
+      "method": "exact",
+      "mc_se": null,
+      "hits": 86,
+      "b": 128,
+      "ci95_cluster_boot": [
+       -0.0007572565301558077,
+       0.0008574500679969788
+      ],
+      "survives": false,
+      "resolution": 0.007751937984496124
+     }
+    }
+   ],
+   "summary": {
+    "unit_flip": {
+     "n_survive": 10,
+     "survivors": [
+      "southeast_australia/standard_fm/gru",
+      "southeast_australia/tail_aware_fm/gru",
+      "southeast_australia/quantile_calibrated_fm/gru",
+      "southeast_australia/fidelity_selected_fm/gru",
+      "southeast_australia/oversampling/gru",
+      "southeast_australia/history_noise/gru",
+      "thames_north_sea/standard_fm/gru",
+      "thames_north_sea/tail_aware_fm/gru",
+      "thames_north_sea/quantile_calibrated_fm/gru",
+      "thames_north_sea/fidelity_selected_fm/gru"
+     ]
+    },
+    "cluster_flip_168h": {
+     "n_survive": 10,
+     "survivors": [
+      "southeast_australia/standard_fm/gru",
+      "southeast_australia/tail_aware_fm/gru",
+      "southeast_australia/quantile_calibrated_fm/gru",
+      "southeast_australia/fidelity_selected_fm/gru",
+      "southeast_australia/oversampling/gru",
+      "southeast_australia/history_noise/gru",
+      "thames_north_sea/standard_fm/gru",
+      "thames_north_sea/tail_aware_fm/gru",
+      "thames_north_sea/quantile_calibrated_fm/gru",
+      "thames_north_sea/fidelity_selected_fm/gru"
+     ]
+    },
+    "cluster_flip_336h": {
+     "n_survive": 6,
+     "survivors": [
+      "southeast_australia/standard_fm/gru",
+      "southeast_australia/tail_aware_fm/gru",
+      "southeast_australia/quantile_calibrated_fm/gru",
+      "southeast_australia/fidelity_selected_fm/gru",
+      "southeast_australia/oversampling/gru",
+      "southeast_australia/history_noise/gru"
+     ]
+    }
+   }
+  }
+ },
+ "mechanism_light_sensitivity": {
+  "cluster_gap_hours": 168.0,
+  "b_boot": 2000,
+  "regional_heterogeneity": {
+   "standard_gru": {
+    "regions": {
+     "ny_bight": {
+      "mean_delta_pct": -0.0534604139664593,
+      "cluster_boot_se": 0.1977879232507121
+     },
+     "south_atlantic_charleston": {
+      "mean_delta_pct": 1.3434670569265756,
+      "cluster_boot_se": 0.3930761611451832
+     },
+     "southeast_australia": {
+      "mean_delta_pct": -1.2772462496074657,
+      "cluster_boot_se": 0.3515986096869348
+     },
+     "thames_north_sea": {
+      "mean_delta_pct": 5.950193956466215,
+      "cluster_boot_se": 1.167149574535963
+     },
+     "us_gulf_coast": {
+      "mean_delta_pct": 0.3342998812837939,
+      "cluster_boot_se": 0.25819259123678906
+     }
+    },
+    "q_inverse_var": 51.889053828514804,
+    "p_bootstrap_cluster": 9.99990000099999e-06,
+    "b_null": 100000,
+    "b_boot_replicates": 20000,
+    "hits": 0,
+    "b": 100000,
+    "resolution": 9.99990000099999e-06,
+    "p_upper95_zero_hit": 2.995687401941005e-05,
+    "at_simulation_floor": true,
+    "independence_assumption": "regional resampling distributions drawn independently across regions under the homogeneity null",
+    "n_regions": 5
+   },
+   "standard_tcn": {
+    "regions": {
+     "ny_bight": {
+      "mean_delta_pct": -0.8233976557052594,
+      "cluster_boot_se": 0.29803421397315444
+     },
+     "south_atlantic_charleston": {
+      "mean_delta_pct": 2.1683137957010414,
+      "cluster_boot_se": 0.5200225394693988
+     },
+     "southeast_australia": {
+      "mean_delta_pct": -2.757387227558568,
+      "cluster_boot_se": 0.7202155301013001
+     },
+     "thames_north_sea": {
+      "mean_delta_pct": 4.52981541228365,
+      "cluster_boot_se": 0.860530180165135
+     },
+     "us_gulf_coast": {
+      "mean_delta_pct": -1.1172160030335314,
+      "cluster_boot_se": 0.31088661252858935
+     }
+    },
+    "q_inverse_var": 75.25396256128269,
+    "p_bootstrap_cluster": 9.99990000099999e-06,
+    "b_null": 100000,
+    "b_boot_replicates": 20000,
+    "hits": 0,
+    "b": 100000,
+    "resolution": 9.99990000099999e-06,
+    "p_upper95_zero_hit": 2.995687401941005e-05,
+    "at_simulation_floor": true,
+    "independence_assumption": "regional resampling distributions drawn independently across regions under the homogeneity null",
+    "n_regions": 5
+   },
+   "tail_aware_gru": {
+    "regions": {
+     "ny_bight": {
+      "mean_delta_pct": -0.04991160710390318,
+      "cluster_boot_se": 0.19821920635241844
+     },
+     "south_atlantic_charleston": {
+      "mean_delta_pct": 1.3164833992898572,
+      "cluster_boot_se": 0.3824173810178003
+     },
+     "southeast_australia": {
+      "mean_delta_pct": -1.2162763147749716,
+      "cluster_boot_se": 0.3453900842097786
+     },
+     "thames_north_sea": {
+      "mean_delta_pct": 5.944674837221154,
+      "cluster_boot_se": 1.1735415823767261
+     },
+     "us_gulf_coast": {
+      "mean_delta_pct": 0.4709010002204212,
+      "cluster_boot_se": 0.25706149261453154
+     }
+    },
+    "q_inverse_var": 51.904852638995024,
+    "p_bootstrap_cluster": 9.99990000099999e-06,
+    "b_null": 100000,
+    "b_boot_replicates": 20000,
+    "hits": 0,
+    "b": 100000,
+    "resolution": 9.99990000099999e-06,
+    "p_upper95_zero_hit": 2.995687401941005e-05,
+    "at_simulation_floor": true,
+    "independence_assumption": "regional resampling distributions drawn independently across regions under the homogeneity null",
+    "n_regions": 5
+   },
+   "tail_aware_tcn": {
+    "regions": {
+     "ny_bight": {
+      "mean_delta_pct": -0.8195887953724373,
+      "cluster_boot_se": 0.2982982921879169
+     },
+     "south_atlantic_charleston": {
+      "mean_delta_pct": 2.2014452409191265,
+      "cluster_boot_se": 0.5184164465471203
+     },
+     "southeast_australia": {
+      "mean_delta_pct": -2.6021550219636067,
+      "cluster_boot_se": 0.7009003586474497
+     },
+     "thames_north_sea": {
+      "mean_delta_pct": 4.571505852749217,
+      "cluster_boot_se": 0.8626843656447626
+     },
+     "us_gulf_coast": {
+      "mean_delta_pct": -0.9845877531210703,
+      "cluster_boot_se": 0.2670424122148108
+     }
+    },
+    "q_inverse_var": 75.00030107732002,
+    "p_bootstrap_cluster": 9.99990000099999e-06,
+    "b_null": 100000,
+    "b_boot_replicates": 20000,
+    "hits": 0,
+    "b": 100000,
+    "resolution": 9.99990000099999e-06,
+    "p_upper95_zero_hit": 2.995687401941005e-05,
+    "at_simulation_floor": true,
+    "independence_assumption": "regional resampling distributions drawn independently across regions under the homogeneity null",
+    "n_regions": 5
+   }
+  },
+  "cross_region_storm_overlap": {
+   "gap_hours": 48.0,
+   "overlapping_cluster_pairs": {
+    "south_atlantic_charleston|ny_bight": 94,
+    "south_atlantic_charleston|us_gulf_coast": 60,
+    "south_atlantic_charleston|southeast_australia": 51,
+    "south_atlantic_charleston|thames_north_sea": 111,
+    "ny_bight|us_gulf_coast": 73,
+    "ny_bight|southeast_australia": 64,
+    "ny_bight|thames_north_sea": 148,
+    "us_gulf_coast|southeast_australia": 28,
+    "us_gulf_coast|thames_north_sea": 95,
+    "southeast_australia|thames_north_sea": 82
+   },
+   "us_coastal_regions": [
+    "ny_bight",
+    "us_gulf_coast",
+    "south_atlantic_charleston"
+   ],
+   "note": "descriptive provenance assessment; nonzero overlaps mean regional deltas can share a storm's error realisation, weakening the across-region independence assumption used by the heterogeneity null (Q p-values are then anti-conservative)"
+  },
+  "severity_dependence": {
+   "standard_gru": {
+    "ny_bight": {
+     "spearman_delta_vs_peak": -0.013755656108597285,
+     "p_naive_iid": 0.9236761257769835,
+     "ci95_cluster_boot": [
+      -0.2814005182384971,
+      0.2277251963623717
+     ],
+     "ci_excludes_zero": false,
+     "n_events": 51,
+     "n_groups": 51
+    },
+    "south_atlantic_charleston": {
+     "spearman_delta_vs_peak": -0.4581613508442777,
+     "p_naive_iid": 0.002949418477116976,
+     "ci95_cluster_boot": [
+      -0.6709019753947303,
+      -0.17565560672995595
+     ],
+     "ci_excludes_zero": true,
+     "n_events": 40,
+     "n_groups": 40
+    },
+    "southeast_australia": {
+     "spearman_delta_vs_peak": 0.7413533834586465,
+     "p_naive_iid": 0.00018373904000045953,
+     "ci95_cluster_boot": [
+      0.39540517954373156,
+      0.9062789218251404
+     ],
+     "ci_excludes_zero": true,
+     "n_events": 20,
+     "n_groups": 20
+    },
+    "thames_north_sea": {
+     "spearman_delta_vs_peak": -0.6788856304985337,
+     "p_naive_iid": 1.9430043928762228e-05,
+     "ci95_cluster_boot": [
+      -0.8484799003332814,
+      -0.4161597919044304
+     ],
+     "ci_excludes_zero": true,
+     "n_events": 32,
+     "n_groups": 30
+    },
+    "us_gulf_coast": {
+     "spearman_delta_vs_peak": -0.11166429587482217,
+     "p_naive_iid": 0.5105527838986048,
+     "ci95_cluster_boot": [
+      -0.4589662501597738,
+      0.22463759505703387
+     ],
+     "ci_excludes_zero": false,
+     "n_events": 37,
+     "n_groups": 37
+    }
+   },
+   "standard_tcn": {
+    "ny_bight": {
+     "spearman_delta_vs_peak": -0.0730316742081448,
+     "p_naive_iid": 0.6105408355716471,
+     "ci95_cluster_boot": [
+      -0.34861290492951263,
+      0.20366127303105444
+     ],
+     "ci_excludes_zero": false,
+     "n_events": 51,
+     "n_groups": 51
+    },
+    "south_atlantic_charleston": {
+     "spearman_delta_vs_peak": -0.33921200750469044,
+     "p_naive_iid": 0.032251821744604225,
+     "ci95_cluster_boot": [
+      -0.5817114306435449,
+      -0.019890170761988585
+     ],
+     "ci_excludes_zero": true,
+     "n_events": 40,
+     "n_groups": 40
+    },
+    "southeast_australia": {
+     "spearman_delta_vs_peak": 0.6210526315789473,
+     "p_naive_iid": 0.0034728102725411643,
+     "ci95_cluster_boot": [
+      0.2534046650112659,
+      0.8437463788108703
+     ],
+     "ci_excludes_zero": true,
+     "n_events": 20,
+     "n_groups": 20
+    },
+    "thames_north_sea": {
+     "spearman_delta_vs_peak": -0.530791788856305,
+     "p_naive_iid": 0.001775562397361389,
+     "ci95_cluster_boot": [
+      -0.8069536529252667,
+      -0.17589911132799074
+     ],
+     "ci_excludes_zero": true,
+     "n_events": 32,
+     "n_groups": 30
+    },
+    "us_gulf_coast": {
+     "spearman_delta_vs_peak": -0.022048364153627306,
+     "p_naive_iid": 0.896940349141268,
+     "ci95_cluster_boot": [
+      -0.3785581066733986,
+      0.30278402865542414
+     ],
+     "ci_excludes_zero": false,
+     "n_events": 37,
+     "n_groups": 37
+    }
+   },
+   "tail_aware_gru": {
+    "ny_bight": {
+     "spearman_delta_vs_peak": -0.008959276018099547,
+     "p_naive_iid": 0.9502466447356097,
+     "ci95_cluster_boot": [
+      -0.26016913307328715,
+      0.23518112222831722
+     ],
+     "ci_excludes_zero": false,
+     "n_events": 51,
+     "n_groups": 51
+    },
+    "south_atlantic_charleston": {
+     "spearman_delta_vs_peak": -0.46135084427767364,
+     "p_naive_iid": 0.002732434349466115,
+     "ci95_cluster_boot": [
+      -0.6651742832501343,
+      -0.18682045193198374
+     ],
+     "ci_excludes_zero": true,
+     "n_events": 40,
+     "n_groups": 40
+    },
+    "southeast_australia": {
+     "spearman_delta_vs_peak": 0.7413533834586465,
+     "p_naive_iid": 0.00018373904000045953,
+     "ci95_cluster_boot": [
+      0.34595589929715403,
+      0.9028186050679062
+     ],
+     "ci_excludes_zero": true,
+     "n_events": 20,
+     "n_groups": 20
+    },
+    "thames_north_sea": {
+     "spearman_delta_vs_peak": -0.6810850439882697,
+     "p_naive_iid": 1.7823318502332973e-05,
+     "ci95_cluster_boot": [
+      -0.8439940472806164,
+      -0.43114597430120893
+     ],
+     "ci_excludes_zero": true,
+     "n_events": 32,
+     "n_groups": 30
+    },
+    "us_gulf_coast": {
+     "spearman_delta_vs_peak": -0.10763394973921289,
+     "p_naive_iid": 0.5260242655851315,
+     "ci95_cluster_boot": [
+      -0.4322659081288138,
+      0.2273221894704463
+     ],
+     "ci_excludes_zero": false,
+     "n_events": 37,
+     "n_groups": 37
+    }
+   },
+   "tail_aware_tcn": {
+    "ny_bight": {
+     "spearman_delta_vs_peak": -0.06515837104072397,
+     "p_naive_iid": 0.6496336478950095,
+     "ci95_cluster_boot": [
+      -0.32281290583531663,
+      0.2044888334200694
+     ],
+     "ci_excludes_zero": false,
+     "n_events": 51,
+     "n_groups": 51
+    },
+    "south_atlantic_charleston": {
+     "spearman_delta_vs_peak": -0.3377110694183865,
+     "p_naive_iid": 0.03307262923023239,
+     "ci95_cluster_boot": [
+      -0.5950245455100813,
+      -0.008923326022361521
+     ],
+     "ci_excludes_zero": true,
+     "n_events": 40,
+     "n_groups": 40
+    },
+    "southeast_australia": {
+     "spearman_delta_vs_peak": 0.5969924812030075,
+     "p_naive_iid": 0.005451989383349594,
+     "ci95_cluster_boot": [
+      0.1925825333293208,
+      0.8168043580635221
+     ],
+     "ci_excludes_zero": true,
+     "n_events": 20,
+     "n_groups": 20
+    },
+    "thames_north_sea": {
+     "spearman_delta_vs_peak": -0.5377565982404692,
+     "p_naive_iid": 0.0015022997885254647,
+     "ci95_cluster_boot": [
+      -0.7995764196902764,
+      -0.1628688880275556
+     ],
+     "ci_excludes_zero": true,
+     "n_events": 32,
+     "n_groups": 30
+    },
+    "us_gulf_coast": {
+     "spearman_delta_vs_peak": 0.015173067804646752,
+     "p_naive_iid": 0.9289774717480095,
+     "ci95_cluster_boot": [
+      -0.3273871820240499,
+      0.35333150235413424
+     ],
+     "ci_excludes_zero": false,
+     "n_events": 37,
+     "n_groups": 37
+    }
+   }
+  }
+ },
+ "ci_note": "ci95_cluster_boot regenerated with the RESAMPLED-total denominator (P0 residual correction 1.1); sign-flip p-values unchanged (v1 values, still traceable)."
+}

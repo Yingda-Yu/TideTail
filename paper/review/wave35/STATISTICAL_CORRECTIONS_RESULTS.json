@@ -1,0 +1,699 @@
+{
+  "severity_holm": {
+    "family": "all 20 arm x region severity cells (4 x 5)",
+    "max_abs_diff_stored_vs_recomputed_perm": 0.0,
+    "n_significant_perm_family": 8,
+    "significant_cells": [
+      "standard_gru/south_atlantic_charleston",
+      "standard_gru/southeast_australia",
+      "standard_gru/thames_north_sea",
+      "standard_tcn/thames_north_sea",
+      "tail_aware_gru/south_atlantic_charleston",
+      "tail_aware_gru/southeast_australia",
+      "tail_aware_gru/thames_north_sea",
+      "tail_aware_tcn/thames_north_sea"
+    ],
+    "n_significant_sea": 2,
+    "n_significant_chs_tha": 6,
+    "cells": [
+      {
+        "arm": "standard_gru",
+        "region": "ny_bight",
+        "rho": -0.013755656108597285,
+        "analytic_p": 0.9236761257769835,
+        "perm_p": 0.9246150769846031,
+        "stored_holm": 1.0,
+        "n_events": 51,
+        "recomputed_holm_from_perm": 1.0,
+        "recomputed_holm_from_analytic": 1.0
+      },
+      {
+        "arm": "standard_gru",
+        "region": "south_atlantic_charleston",
+        "rho": -0.4581613508442777,
+        "analytic_p": 0.002949418477116976,
+        "perm_p": 0.0023995200959808036,
+        "stored_holm": 0.035992801439712056,
+        "n_events": 40,
+        "recomputed_holm_from_perm": 0.035992801439712056,
+        "recomputed_holm_from_analytic": 0.038342440202520686
+      },
+      {
+        "arm": "standard_gru",
+        "region": "southeast_australia",
+        "rho": 0.7413533834586465,
+        "analytic_p": 0.00018373904000045953,
+        "perm_p": 0.0003999200159968006,
+        "stored_holm": 0.007198560287942411,
+        "n_events": 20,
+        "recomputed_holm_from_perm": 0.007198560287942411,
+        "recomputed_holm_from_analytic": 0.0033073027200082716
+      },
+      {
+        "arm": "standard_gru",
+        "region": "thames_north_sea",
+        "rho": -0.6788856304985337,
+        "analytic_p": 1.9430043928762228e-05,
+        "perm_p": 0.0001999600079984003,
+        "stored_holm": 0.003999200159968006,
+        "n_events": 32,
+        "recomputed_holm_from_perm": 0.003999200159968006,
+        "recomputed_holm_from_analytic": 0.00036917083464648234
+      },
+      {
+        "arm": "standard_gru",
+        "region": "us_gulf_coast",
+        "rho": -0.11166429587482217,
+        "analytic_p": 0.5105527838986048,
+        "perm_p": 0.5078984203159368,
+        "stored_holm": 1.0,
+        "n_events": 37,
+        "recomputed_holm_from_perm": 1.0,
+        "recomputed_holm_from_analytic": 1.0
+      },
+      {
+        "arm": "standard_tcn",
+        "region": "ny_bight",
+        "rho": -0.0730316742081448,
+        "analytic_p": 0.6105408355716471,
+        "perm_p": 0.611877624475105,
+        "stored_holm": 1.0,
+        "n_events": 51,
+        "recomputed_holm_from_perm": 1.0,
+        "recomputed_holm_from_analytic": 1.0
+      },
+      {
+        "arm": "standard_tcn",
+        "region": "south_atlantic_charleston",
+        "rho": -0.33921200750469044,
+        "analytic_p": 0.032251821744604225,
+        "perm_p": 0.03079384123175365,
+        "stored_holm": 0.3079384123175365,
+        "n_events": 40,
+        "recomputed_holm_from_perm": 0.3079384123175365,
+        "recomputed_holm_from_analytic": 0.32251821744604225
+      },
+      {
+        "arm": "standard_tcn",
+        "region": "southeast_australia",
+        "rho": 0.6210526315789473,
+        "analytic_p": 0.0034728102725411643,
+        "perm_p": 0.004999000199960008,
+        "stored_holm": 0.059988002399520096,
+        "n_events": 20,
+        "recomputed_holm_from_perm": 0.059988002399520096,
+        "recomputed_holm_from_analytic": 0.04167372327049397
+      },
+      {
+        "arm": "standard_tcn",
+        "region": "thames_north_sea",
+        "rho": -0.530791788856305,
+        "analytic_p": 0.001775562397361389,
+        "perm_p": 0.001999600079984003,
+        "stored_holm": 0.03199360127974405,
+        "n_events": 32,
+        "recomputed_holm_from_perm": 0.03199360127974405,
+        "recomputed_holm_from_analytic": 0.026633435960420837
+      },
+      {
+        "arm": "standard_tcn",
+        "region": "us_gulf_coast",
+        "rho": -0.022048364153627306,
+        "analytic_p": 0.896940349141268,
+        "perm_p": 0.8926214757048591,
+        "stored_holm": 1.0,
+        "n_events": 37,
+        "recomputed_holm_from_perm": 1.0,
+        "recomputed_holm_from_analytic": 1.0
+      },
+      {
+        "arm": "tail_aware_gru",
+        "region": "ny_bight",
+        "rho": -0.008959276018099547,
+        "analytic_p": 0.9502466447356097,
+        "perm_p": 0.9540091981603679,
+        "stored_holm": 1.0,
+        "n_events": 51,
+        "recomputed_holm_from_perm": 1.0,
+        "recomputed_holm_from_analytic": 1.0
+      },
+      {
+        "arm": "tail_aware_gru",
+        "region": "south_atlantic_charleston",
+        "rho": -0.46135084427767364,
+        "analytic_p": 0.002732434349466115,
+        "perm_p": 0.002999400119976005,
+        "stored_holm": 0.038992201559688064,
+        "n_events": 40,
+        "recomputed_holm_from_perm": 0.038992201559688064,
+        "recomputed_holm_from_analytic": 0.03825408089252561
+      },
+      {
+        "arm": "tail_aware_gru",
+        "region": "southeast_australia",
+        "rho": 0.7413533834586465,
+        "analytic_p": 0.00018373904000045953,
+        "perm_p": 0.0005998800239952009,
+        "stored_holm": 0.010197960407918415,
+        "n_events": 20,
+        "recomputed_holm_from_perm": 0.010197960407918415,
+        "recomputed_holm_from_analytic": 0.0033073027200082716
+      },
+      {
+        "arm": "tail_aware_gru",
+        "region": "thames_north_sea",
+        "rho": -0.6810850439882697,
+        "analytic_p": 1.7823318502332973e-05,
+        "perm_p": 0.0001999600079984003,
+        "stored_holm": 0.003999200159968006,
+        "n_events": 32,
+        "recomputed_holm_from_perm": 0.003999200159968006,
+        "recomputed_holm_from_analytic": 0.00035646637004665944
+      },
+      {
+        "arm": "tail_aware_gru",
+        "region": "us_gulf_coast",
+        "rho": -0.10763394973921289,
+        "analytic_p": 0.5260242655851315,
+        "perm_p": 0.5108978204359128,
+        "stored_holm": 1.0,
+        "n_events": 37,
+        "recomputed_holm_from_perm": 1.0,
+        "recomputed_holm_from_analytic": 1.0
+      },
+      {
+        "arm": "tail_aware_tcn",
+        "region": "ny_bight",
+        "rho": -0.06515837104072397,
+        "analytic_p": 0.6496336478950095,
+        "perm_p": 0.6382723455308938,
+        "stored_holm": 1.0,
+        "n_events": 51,
+        "recomputed_holm_from_perm": 1.0,
+        "recomputed_holm_from_analytic": 1.0
+      },
+      {
+        "arm": "tail_aware_tcn",
+        "region": "south_atlantic_charleston",
+        "rho": -0.3377110694183865,
+        "analytic_p": 0.03307262923023239,
+        "perm_p": 0.03439312137572485,
+        "stored_holm": 0.3095380923815237,
+        "n_events": 40,
+        "recomputed_holm_from_perm": 0.3095380923815237,
+        "recomputed_holm_from_analytic": 0.32251821744604225
+      },
+      {
+        "arm": "tail_aware_tcn",
+        "region": "southeast_australia",
+        "rho": 0.5969924812030075,
+        "analytic_p": 0.005451989383349594,
+        "perm_p": 0.008198360327934412,
+        "stored_holm": 0.09018196360727854,
+        "n_events": 20,
+        "recomputed_holm_from_perm": 0.09018196360727854,
+        "recomputed_holm_from_analytic": 0.05997188321684554
+      },
+      {
+        "arm": "tail_aware_tcn",
+        "region": "thames_north_sea",
+        "rho": -0.5377565982404692,
+        "analytic_p": 0.0015022997885254647,
+        "perm_p": 0.0023995200959808036,
+        "stored_holm": 0.035992801439712056,
+        "n_events": 32,
+        "recomputed_holm_from_perm": 0.035992801439712056,
+        "recomputed_holm_from_analytic": 0.024036796616407435
+      },
+      {
+        "arm": "tail_aware_tcn",
+        "region": "us_gulf_coast",
+        "rho": 0.015173067804646752,
+        "analytic_p": 0.9289774717480095,
+        "perm_p": 0.9250149970005999,
+        "stored_holm": 1.0,
+        "n_events": 37,
+        "recomputed_holm_from_perm": 1.0,
+        "recomputed_holm_from_analytic": 1.0
+      }
+    ]
+  },
+  "power_mde": {
+    "primary_contrasts": [
+      {
+        "region": "south_atlantic_charleston",
+        "n_units": 40,
+        "ci95_m": [
+          0.0003537833201698959,
+          0.0017278222995810205
+        ],
+        "approx_unit_se_mm": 0.3505265860523777,
+        "approx_mde80_bonf0.0025_mm": 1.3547721710959504,
+        "note": "normal approximation from percentile CI; not an exact sign-flip power calculation"
+      },
+      {
+        "region": "ny_bight",
+        "n_units": 51,
+        "ci95_m": [
+          -0.0006892993251847871,
+          0.0001792136114090681
+        ],
+        "approx_unit_se_mm": 0.22156349213400225,
+        "approx_mde80_bonf0.0025_mm": 0.8563346268665907,
+        "note": "normal approximation from percentile CI; not an exact sign-flip power calculation"
+      },
+      {
+        "region": "us_gulf_coast",
+        "n_units": 37,
+        "ci95_m": [
+          -0.0003554771327086397,
+          0.0006802678359924133
+        ],
+        "approx_unit_se_mm": 0.2642255084024638,
+        "approx_mde80_bonf0.0025_mm": 1.0212217273124267,
+        "note": "normal approximation from percentile CI; not an exact sign-flip power calculation"
+      },
+      {
+        "region": "southeast_australia",
+        "n_units": 20,
+        "ci95_m": [
+          -0.001647365919779986,
+          -0.0004940561810508372
+        ],
+        "approx_unit_se_mm": 0.2942170720301875,
+        "approx_mde80_bonf0.0025_mm": 1.1371380012478427,
+        "note": "normal approximation from percentile CI; not an exact sign-flip power calculation"
+      },
+      {
+        "region": "thames_north_sea",
+        "n_units": 32,
+        "ci95_m": [
+          0.007045523077249527,
+          0.013698398903943598
+        ],
+        "approx_unit_se_mm": 1.6971933736267784,
+        "approx_mde80_bonf0.0025_mm": 6.559589038460081,
+        "note": "normal approximation from percentile CI; not an exact sign-flip power calculation"
+      }
+    ],
+    "rank_associations": [
+      {
+        "n_pairs": 24,
+        "alpha": 0.05,
+        "label": "nominal_0.05",
+        "se_rho_approx": 0.2182178902359924,
+        "mde_abs_rho_80pct": 0.6113560156129545
+      },
+      {
+        "n_pairs": 24,
+        "alpha": 0.0008333333333333334,
+        "label": "bonferroni_60",
+        "se_rho_approx": 0.2182178902359924,
+        "mde_abs_rho_80pct": 0.91282729802281
+      }
+    ]
+  },
+  "clustering": {
+    "n_survive_168h": 12,
+    "n_survive_336h": 8,
+    "thames_n_groups_336h": 7,
+    "thames_exact_resolution_1_over_2n": 0.0078125,
+    "bonferroni_alpha": 0.0025,
+    "thames_below_threshold_possible": false,
+    "rows": [
+      {
+        "region": "south_atlantic_charleston",
+        "variant": "standard",
+        "architecture": "gru",
+        "n_units": 40,
+        "n_groups_168h": 40,
+        "n_groups_336h": 20,
+        "p_336h": 0.0217132568359375,
+        "survives_336h": false
+      },
+      {
+        "region": "south_atlantic_charleston",
+        "variant": "tail_aware",
+        "architecture": "gru",
+        "n_units": 40,
+        "n_groups_168h": 40,
+        "n_groups_336h": 20,
+        "p_336h": 0.024240493774414062,
+        "survives_336h": false
+      },
+      {
+        "region": "south_atlantic_charleston",
+        "variant": "standard",
+        "architecture": "tcn",
+        "n_units": 40,
+        "n_groups_168h": 40,
+        "n_groups_336h": 20,
+        "p_336h": 6.866455078125e-05,
+        "survives_336h": true
+      },
+      {
+        "region": "south_atlantic_charleston",
+        "variant": "tail_aware",
+        "architecture": "tcn",
+        "n_units": 40,
+        "n_groups_168h": 40,
+        "n_groups_336h": 20,
+        "p_336h": 5.7220458984375e-05,
+        "survives_336h": true
+      },
+      {
+        "region": "ny_bight",
+        "variant": "standard",
+        "architecture": "gru",
+        "n_units": 51,
+        "n_groups_168h": 51,
+        "n_groups_336h": 19,
+        "p_336h": 0.17511749267578125,
+        "survives_336h": false
+      },
+      {
+        "region": "ny_bight",
+        "variant": "tail_aware",
+        "architecture": "gru",
+        "n_units": 51,
+        "n_groups_168h": 51,
+        "n_groups_336h": 19,
+        "p_336h": 0.19085311889648438,
+        "survives_336h": false
+      },
+      {
+        "region": "ny_bight",
+        "variant": "standard",
+        "architecture": "tcn",
+        "n_units": 51,
+        "n_groups_168h": 51,
+        "n_groups_336h": 19,
+        "p_336h": 0.038150787353515625,
+        "survives_336h": false
+      },
+      {
+        "region": "ny_bight",
+        "variant": "tail_aware",
+        "architecture": "tcn",
+        "n_units": 51,
+        "n_groups_168h": 51,
+        "n_groups_336h": 19,
+        "p_336h": 0.038669586181640625,
+        "survives_336h": false
+      },
+      {
+        "region": "us_gulf_coast",
+        "variant": "standard",
+        "architecture": "gru",
+        "n_units": 37,
+        "n_groups_168h": 37,
+        "n_groups_336h": 16,
+        "p_336h": 0.64703369140625,
+        "survives_336h": false
+      },
+      {
+        "region": "us_gulf_coast",
+        "variant": "tail_aware",
+        "architecture": "gru",
+        "n_units": 37,
+        "n_groups_168h": 37,
+        "n_groups_336h": 16,
+        "p_336h": 0.32940673828125,
+        "survives_336h": false
+      },
+      {
+        "region": "us_gulf_coast",
+        "variant": "standard",
+        "architecture": "tcn",
+        "n_units": 37,
+        "n_groups_168h": 37,
+        "n_groups_336h": 16,
+        "p_336h": 0.000335693359375,
+        "survives_336h": true
+      },
+      {
+        "region": "us_gulf_coast",
+        "variant": "tail_aware",
+        "architecture": "tcn",
+        "n_units": 37,
+        "n_groups_168h": 37,
+        "n_groups_336h": 16,
+        "p_336h": 0.0001220703125,
+        "survives_336h": true
+      },
+      {
+        "region": "southeast_australia",
+        "variant": "standard",
+        "architecture": "gru",
+        "n_units": 20,
+        "n_groups_168h": 20,
+        "n_groups_336h": 17,
+        "p_336h": 0.0004119873046875,
+        "survives_336h": true
+      },
+      {
+        "region": "southeast_australia",
+        "variant": "tail_aware",
+        "architecture": "gru",
+        "n_units": 20,
+        "n_groups_168h": 20,
+        "n_groups_336h": 17,
+        "p_336h": 0.0005035400390625,
+        "survives_336h": true
+      },
+      {
+        "region": "southeast_australia",
+        "variant": "standard",
+        "architecture": "tcn",
+        "n_units": 20,
+        "n_groups_168h": 20,
+        "n_groups_336h": 17,
+        "p_336h": 0.00079345703125,
+        "survives_336h": true
+      },
+      {
+        "region": "southeast_australia",
+        "variant": "tail_aware",
+        "architecture": "tcn",
+        "n_units": 20,
+        "n_groups_168h": 20,
+        "n_groups_336h": 17,
+        "p_336h": 0.0011138916015625,
+        "survives_336h": true
+      },
+      {
+        "region": "thames_north_sea",
+        "variant": "standard",
+        "architecture": "gru",
+        "n_units": 32,
+        "n_groups_168h": 30,
+        "n_groups_336h": 7,
+        "p_336h": 0.015625,
+        "survives_336h": false
+      },
+      {
+        "region": "thames_north_sea",
+        "variant": "tail_aware",
+        "architecture": "gru",
+        "n_units": 32,
+        "n_groups_168h": 30,
+        "n_groups_336h": 7,
+        "p_336h": 0.015625,
+        "survives_336h": false
+      },
+      {
+        "region": "thames_north_sea",
+        "variant": "standard",
+        "architecture": "tcn",
+        "n_units": 32,
+        "n_groups_168h": 30,
+        "n_groups_336h": 7,
+        "p_336h": 0.046875,
+        "survives_336h": false
+      },
+      {
+        "region": "thames_north_sea",
+        "variant": "tail_aware",
+        "architecture": "tcn",
+        "n_units": 32,
+        "n_groups_168h": 30,
+        "n_groups_336h": 7,
+        "p_336h": 0.046875,
+        "survives_336h": false
+      }
+    ]
+  },
+  "cross_region_overlap": {
+    "metric": "48 h calendar-adjacency of POT cluster spans; NOT storm identity",
+    "counts": {
+      "south_atlantic_charleston|ny_bight": 94,
+      "south_atlantic_charleston|us_gulf_coast": 60,
+      "south_atlantic_charleston|southeast_australia": 51,
+      "south_atlantic_charleston|thames_north_sea": 111,
+      "ny_bight|us_gulf_coast": 73,
+      "ny_bight|southeast_australia": 64,
+      "ny_bight|thames_north_sea": 148,
+      "us_gulf_coast|southeast_australia": 28,
+      "us_gulf_coast|thames_north_sea": 95,
+      "southeast_australia|thames_north_sea": 82
+    },
+    "largest_pair": [
+      "ny_bight|thames_north_sea",
+      148
+    ]
+  },
+  "variance_ordering_rival": {
+    "basis_warning": "demeaned_train_std_m comes from the retired 80% train_rows=70,137 datum audit, not the frozen 2015-2020 split; n=5, descriptive only",
+    "rows": [
+      {
+        "region": "south_atlantic_charleston",
+        "arm": "standard_gru",
+        "demeaned_train_std_m": 0.2069,
+        "mean_delta_pct": 0.8898239165506893
+      },
+      {
+        "region": "south_atlantic_charleston",
+        "arm": "standard_tcn",
+        "demeaned_train_std_m": 0.2069,
+        "mean_delta_pct": 1.5480463585419688
+      },
+      {
+        "region": "south_atlantic_charleston",
+        "arm": "tail_aware_gru",
+        "demeaned_train_std_m": 0.2069,
+        "mean_delta_pct": 0.8541911453151794
+      },
+      {
+        "region": "south_atlantic_charleston",
+        "arm": "tail_aware_tcn",
+        "demeaned_train_std_m": 0.2069,
+        "mean_delta_pct": 1.559661151970409
+      },
+      {
+        "region": "ny_bight",
+        "arm": "standard_gru",
+        "demeaned_train_std_m": 0.2146,
+        "mean_delta_pct": -0.17890307957840657
+      },
+      {
+        "region": "ny_bight",
+        "arm": "standard_tcn",
+        "demeaned_train_std_m": 0.2146,
+        "mean_delta_pct": -0.7060378680522506
+      },
+      {
+        "region": "ny_bight",
+        "arm": "tail_aware_gru",
+        "demeaned_train_std_m": 0.2146,
+        "mean_delta_pct": -0.16986675796301037
+      },
+      {
+        "region": "ny_bight",
+        "arm": "tail_aware_tcn",
+        "demeaned_train_std_m": 0.2146,
+        "mean_delta_pct": -0.7011045517821423
+      },
+      {
+        "region": "us_gulf_coast",
+        "arm": "standard_gru",
+        "demeaned_train_std_m": 0.1928,
+        "mean_delta_pct": 0.1180464396614539
+      },
+      {
+        "region": "us_gulf_coast",
+        "arm": "standard_tcn",
+        "demeaned_train_std_m": 0.1928,
+        "mean_delta_pct": -1.286020802844973
+      },
+      {
+        "region": "us_gulf_coast",
+        "arm": "tail_aware_gru",
+        "demeaned_train_std_m": 0.1928,
+        "mean_delta_pct": 0.2679023663730327
+      },
+      {
+        "region": "us_gulf_coast",
+        "arm": "tail_aware_tcn",
+        "demeaned_train_std_m": 0.1928,
+        "mean_delta_pct": -1.1119581629137834
+      },
+      {
+        "region": "southeast_australia",
+        "arm": "standard_gru",
+        "demeaned_train_std_m": 0.0959,
+        "mean_delta_pct": -1.356979164518882
+      },
+      {
+        "region": "southeast_australia",
+        "arm": "standard_tcn",
+        "demeaned_train_std_m": 0.0959,
+        "mean_delta_pct": -3.0229138634132053
+      },
+      {
+        "region": "southeast_australia",
+        "arm": "tail_aware_gru",
+        "demeaned_train_std_m": 0.0959,
+        "mean_delta_pct": -1.2948866045120828
+      },
+      {
+        "region": "southeast_australia",
+        "arm": "tail_aware_tcn",
+        "demeaned_train_std_m": 0.0959,
+        "mean_delta_pct": -2.877845803941149
+      },
+      {
+        "region": "thames_north_sea",
+        "arm": "standard_gru",
+        "demeaned_train_std_m": 0.5487,
+        "mean_delta_pct": 4.305186607770311
+      },
+      {
+        "region": "thames_north_sea",
+        "arm": "standard_tcn",
+        "demeaned_train_std_m": 0.5487,
+        "mean_delta_pct": 3.4417371402435464
+      },
+      {
+        "region": "thames_north_sea",
+        "arm": "tail_aware_gru",
+        "demeaned_train_std_m": 0.5487,
+        "mean_delta_pct": 4.300523861843992
+      },
+      {
+        "region": "thames_north_sea",
+        "arm": "tail_aware_tcn",
+        "demeaned_train_std_m": 0.5487,
+        "mean_delta_pct": 3.4637693578769264
+      }
+    ],
+    "per_arm_spearman": [
+      {
+        "arm": "standard_gru",
+        "spearman_n5": 0.7,
+        "p_descriptive": 0.1881204043741873
+      },
+      {
+        "arm": "standard_tcn",
+        "spearman_n5": 0.8999999999999998,
+        "p_descriptive": 0.03738607346849874
+      },
+      {
+        "arm": "tail_aware_gru",
+        "spearman_n5": 0.7,
+        "p_descriptive": 0.1881204043741873
+      },
+      {
+        "arm": "tail_aware_tcn",
+        "spearman_n5": 0.8999999999999998,
+        "p_descriptive": 0.03738607346849874
+      }
+    ]
+  },
+  "analysis": "retrospective / exploratory; no prospective claim",
+  "input_sha256": {
+    "wave30_mechanism_light.json": "becf5d58d6210109561ed044192ae9aec68e8c3e8c8fa7f6580178a78d63081e",
+    "wave30_expanded_five_region.json": "249a3edb2dd9b1a0f871383b13b46055aec15f8efe8ff48f0cd4ceefffa4de93",
+    "p05_statistical_robustness.json": "8bf66e231a58dc07251f94bca0f29dcb9a4e6c94ad952891dafa8f4a6138ba35",
+    "p5_4_target_datum_audit.json": "9657b16e7e179a87e6a9db22382e5d4736b31999101c1c84abaee767078e74c0"
+  }
+}

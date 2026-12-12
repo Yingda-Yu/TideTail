@@ -20,3 +20,29 @@ __pycache__/
 *.parquet
 *.nc
 *.zarr
+
+# LaTeX build artifacts
+paper/build/
+
+# paper build logs (aux/pdf are tracked; transient logs are not)
+paper/build.log
+paper/pass2.log
+
+# Wave 3.6: generated submission ZIPs and unpacked staging trees are local
+# delivery artifacts; scripts + PACKAGE_SHA256.json are committed instead.
+paper/submission/packages/*.zip
+paper/submission/packages/anonymous_repro/
+paper/submission/packages/review_bundle/
+# transient per-entry LaTeX files (PDF/BBL intentionally tracked)
+paper/*_anonymous.aux
+paper/*_anonymous.blg
+paper/*_anonymous.fdb_latexmk
+paper/*_anonymous.fls
+paper/*_anonymous.log
+paper/*_anonymous.out
+paper/*_identified.aux
+paper/*_identified.blg
+paper/*_identified.fdb_latexmk
+paper/*_identified.fls
+paper/*_identified.log
+paper/*_identified.out

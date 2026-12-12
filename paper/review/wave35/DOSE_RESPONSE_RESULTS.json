@@ -1,0 +1,2422 @@
+{
+  "scope": "all 120 pairs; EP-0; equal run weighting; 2024 only; retrospective and exploratory",
+  "n_pairs": 120,
+  "run_level_rows": [
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.004882103580779627,
+      "relative_pct": -4.241879569647758,
+      "ci95_low_m": -0.022573575589031655,
+      "ci95_high_m": 0.018103593468166118,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.005161959624565561,
+      "relative_pct": -4.915168555687777,
+      "ci95_low_m": -0.009114513097841743,
+      "ci95_high_m": -0.0011431018237996178,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.010632837076909348,
+      "relative_pct": -8.213607553508657,
+      "ci95_low_m": -0.028739275578309353,
+      "ci95_high_m": 0.005650097036245569,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.009142230543392965,
+      "relative_pct": -7.319094447687123,
+      "ci95_low_m": -0.013561207278852253,
+      "ci95_high_m": -0.004874760234536774,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.01979595709693053,
+      "relative_pct": -17.199976317930474,
+      "ci95_low_m": -0.031734038077179914,
+      "ci95_high_m": -0.008326881673216309,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.014604486042561813,
+      "relative_pct": -13.906251847993149,
+      "ci95_low_m": -0.024805564893601046,
+      "ci95_high_m": -0.0047253704418206135,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.02707145076785393,
+      "relative_pct": -20.912036073058555,
+      "ci95_low_m": -0.04132489594532032,
+      "ci95_high_m": -0.012477427620353903,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.020901629080728176,
+      "relative_pct": -16.73344340052021,
+      "ci95_low_m": -0.03820997287880922,
+      "ci95_high_m": -0.004375042427134654,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.018084167054952235,
+      "relative_pct": -15.712665144283754,
+      "ci95_low_m": -0.03278529402988456,
+      "ci95_high_m": -0.0035971857591426985,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.012779457890655151,
+      "relative_pct": -12.168477506867502,
+      "ci95_low_m": -0.021263279029145824,
+      "ci95_high_m": -0.004592460756105278,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.02222627309460431,
+      "relative_pct": -17.169254382034826,
+      "ci95_low_m": -0.04529185434186664,
+      "ci95_high_m": -0.0031299115632180676,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.03239350303597331,
+      "relative_pct": -25.933617303391298,
+      "ci95_low_m": -0.04618884709687052,
+      "ci95_high_m": -0.018871021317110662,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.014793194135884761,
+      "relative_pct": -12.853260267128915,
+      "ci95_low_m": -0.03277938260535712,
+      "ci95_high_m": 0.004083982845737443,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.00864136716683332,
+      "relative_pct": -8.22822712026667,
+      "ci95_low_m": -0.01642961873592766,
+      "ci95_high_m": -0.0024594914438659386,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.01208624130513099,
+      "relative_pct": -9.336326904973848,
+      "ci95_low_m": -0.03091237371074339,
+      "ci95_high_m": 0.00535419598057093,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.004907116307935485,
+      "relative_pct": -3.9285432097882897,
+      "ci95_low_m": -0.02006334097606108,
+      "ci95_high_m": 0.013280408466076343,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.01698037268596135,
+      "relative_pct": -14.753618965634882,
+      "ci95_low_m": -0.030776994858296734,
+      "ci95_high_m": -0.0040768807374033005,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.009014372282721466,
+      "relative_pct": -8.583399022038062,
+      "ci95_low_m": -0.01794252306454604,
+      "ci95_high_m": 0.00029832327141795264,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.020093570758458364,
+      "relative_pct": -15.521793794531344,
+      "ci95_low_m": -0.038722923606990305,
+      "ci95_high_m": -0.00597156215732516,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.018538969314888035,
+      "relative_pct": -14.841943301954927,
+      "ci95_low_m": -0.032549451493086565,
+      "ci95_high_m": -0.00447603069038747,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.019321152895382995,
+      "relative_pct": -16.78743647546245,
+      "ci95_low_m": -0.035811734794994464,
+      "ci95_high_m": -0.002036508982634426,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.010378789001708345,
+      "relative_pct": -9.882583564688066,
+      "ci95_low_m": -0.02375745279470791,
+      "ci95_high_m": 0.002009142349738607,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.03431446866190271,
+      "relative_pct": -26.50709090691385,
+      "ci95_low_m": -0.058036218884295464,
+      "ci95_high_m": -0.015679622432617366,
+      "n_units": 13
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.031853108685786544,
+      "relative_pct": -25.50098795005784,
+      "ci95_low_m": -0.047186186325659615,
+      "ci95_high_m": -0.015745139036760687,
+      "n_units": 13
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.004276448120516448,
+      "relative_pct": -3.106730360900996,
+      "ci95_low_m": -0.017849526725110886,
+      "ci95_high_m": 0.012986361881224293,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.005751019342234177,
+      "relative_pct": -4.351365198605593,
+      "ci95_low_m": -0.03225628017846797,
+      "ci95_high_m": 0.017508465914884013,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.0032768181904050896,
+      "relative_pct": -2.2079491006917085,
+      "ci95_low_m": -0.011891358750922686,
+      "ci95_high_m": 0.005628903868494229,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.01932222736147638,
+      "relative_pct": -12.806769322365815,
+      "ci95_low_m": -0.03596663339429775,
+      "ci95_high_m": -0.004333784605886137,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.005477156543701957,
+      "relative_pct": -3.9790143703816234,
+      "ci95_low_m": -0.016375276826595914,
+      "ci95_high_m": 0.006590778067679551,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.008607979885470456,
+      "relative_pct": -6.513013063416663,
+      "ci95_low_m": -0.027191731684411077,
+      "ci95_high_m": 0.007986270690839372,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.014308884281877574,
+      "relative_pct": -9.641452880902026,
+      "ci95_low_m": -0.029071631766461173,
+      "ci95_high_m": 0.0018942137626661814,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.01672053343609653,
+      "relative_pct": -11.082366988907593,
+      "ci95_low_m": -0.036767731397021615,
+      "ci95_high_m": 0.0014603909971012711,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.016180569128062844,
+      "relative_pct": -11.75477030240214,
+      "ci95_low_m": -0.025122776679588003,
+      "ci95_high_m": -0.006443459272440177,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.010308764936298509,
+      "relative_pct": -7.7998696083307975,
+      "ci95_low_m": -0.03483684479010806,
+      "ci95_high_m": 0.011389357374900268,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.02161807019803217,
+      "relative_pct": -14.56644704677211,
+      "ci95_low_m": -0.03881102216850012,
+      "ci95_high_m": -0.0044739958578078765,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.0318934936379501,
+      "relative_pct": -21.139002676260784,
+      "ci95_low_m": -0.050000923860408324,
+      "ci95_high_m": -0.014202707196999478,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.013293658109021889,
+      "relative_pct": -9.657503164038951,
+      "ci95_low_m": -0.029447977558018663,
+      "ci95_high_m": -0.0008237097659932086,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.007510127275133102,
+      "relative_pct": -5.682350296081156,
+      "ci95_low_m": -0.025921428155756886,
+      "ci95_high_m": 0.010354009597737562,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.007882665695118224,
+      "relative_pct": -5.311409916959129,
+      "ci95_low_m": -0.022488566478858878,
+      "ci95_high_m": 0.006773703834560668,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.014083857707492344,
+      "relative_pct": -9.334778721654406,
+      "ci95_low_m": -0.032794432068785635,
+      "ci95_high_m": 0.004021267281829369,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.007412514861336453,
+      "relative_pct": -5.385002768971443,
+      "ci95_low_m": -0.018939838086893836,
+      "ci95_high_m": 0.0034380889938376976,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.0062309888897041695,
+      "relative_pct": -4.714522173215948,
+      "ci95_low_m": -0.03103342809524153,
+      "ci95_high_m": 0.019435537436713616,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.024509731385512223,
+      "relative_pct": -16.514873949764986,
+      "ci95_low_m": -0.04046938214270005,
+      "ci95_high_m": -0.009568883220555666,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.010607827816000077,
+      "relative_pct": -7.030866644377809,
+      "ci95_low_m": -0.03174808329947638,
+      "ci95_high_m": 0.012000554705630008,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.01071021370070122,
+      "relative_pct": -7.780696769375976,
+      "ci95_low_m": -0.02511446084533026,
+      "ci95_high_m": 0.0038851224806147797,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.00641593260037488,
+      "relative_pct": -4.854455214373288,
+      "ci95_low_m": -0.03745948816632872,
+      "ci95_high_m": 0.02232017281080517,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.01659783133447274,
+      "relative_pct": -11.183765665024985,
+      "ci95_low_m": -0.03975703811143136,
+      "ci95_high_m": 0.008520576733168602,
+      "n_units": 15
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.02763604999056254,
+      "relative_pct": -18.317169681801182,
+      "ci95_low_m": -0.04568590862159085,
+      "ci95_high_m": -0.007249787375739999,
+      "n_units": 15
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.01897262409095702,
+      "relative_pct": -11.369608914396666,
+      "ci95_low_m": -0.046368742009071526,
+      "ci95_high_m": 0.004901119240887276,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": 0.0008136927774019178,
+      "relative_pct": 0.525998672096425,
+      "ci95_low_m": -0.01812575614086589,
+      "ci95_high_m": 0.019591097185307056,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.004565843267610692,
+      "relative_pct": -2.8989526465693074,
+      "ci95_low_m": -0.015028442198365523,
+      "ci95_high_m": 0.005396805699666809,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": 4.337679911589368e-05,
+      "relative_pct": 0.027609441856933977,
+      "ci95_low_m": -0.015529868084034885,
+      "ci95_high_m": 0.015253394582391002,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.02987529988544507,
+      "relative_pct": -17.903189051203945,
+      "ci95_low_m": -0.05249920587533347,
+      "ci95_high_m": -0.008636174065353393,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.014500491191011771,
+      "relative_pct": -9.373610437555453,
+      "ci95_low_m": -0.02988351963715128,
+      "ci95_high_m": -0.000763057456227321,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.009882095688648134,
+      "relative_pct": -6.274356295468945,
+      "ci95_low_m": -0.02457263608833287,
+      "ci95_high_m": 0.0017555980345673656,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.022964874309184258,
+      "relative_pct": -14.617200321701434,
+      "ci95_low_m": -0.03892427121800844,
+      "ci95_high_m": -0.006640737709345903,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.028514747197134024,
+      "relative_pct": -17.087858926105405,
+      "ci95_low_m": -0.04891876152781004,
+      "ci95_high_m": -0.010475559337532902,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.01654583031439061,
+      "relative_pct": -10.695787176446094,
+      "ci95_low_m": -0.03914909693264393,
+      "ci95_high_m": 0.005089399637605584,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.01942926722083972,
+      "relative_pct": -12.336061999830811,
+      "ci95_low_m": -0.03536541131700518,
+      "ci95_high_m": -0.00216510540705265,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.006448266400552122,
+      "relative_pct": -4.104337800223524,
+      "ci95_low_m": -0.02187036134920316,
+      "ci95_high_m": 0.008321037824525743,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.020244913601243225,
+      "relative_pct": -12.13204610223607,
+      "ci95_low_m": -0.043454593904437185,
+      "ci95_high_m": -0.0011219992551452635,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.0026491494997471295,
+      "relative_pct": -1.712500292187815,
+      "ci95_low_m": -0.028389415225985926,
+      "ci95_high_m": 0.01970590253219098,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.007443426309440557,
+      "relative_pct": -4.725992359914747,
+      "ci95_low_m": -0.0245771561103652,
+      "ci95_high_m": 0.009772550556818868,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.0007558938405160279,
+      "relative_pct": -0.48112833277490263,
+      "ci95_low_m": -0.015208723151075023,
+      "ci95_high_m": 0.014098614354963459,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.03077049752678096,
+      "relative_pct": -18.439648690855513,
+      "ci95_low_m": -0.054706114398707206,
+      "ci95_high_m": -0.009778968960619201,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.01345143684279748,
+      "relative_pct": -8.695466045172404,
+      "ci95_low_m": -0.03781369228251097,
+      "ci95_high_m": 0.006560872784508797,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.015654042376267045,
+      "relative_pct": -9.939090090566115,
+      "ci95_low_m": -0.03025918998837715,
+      "ci95_high_m": -0.0011807533009553887,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.013961407418383122,
+      "relative_pct": -8.88647097562293,
+      "ci95_low_m": -0.018219996004616434,
+      "ci95_high_m": -0.009614247915700019,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.031188499504458164,
+      "relative_pct": -18.690142190797854,
+      "ci95_low_m": -0.056982319827602095,
+      "ci95_high_m": -0.007496323509876785,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.017523013927436215,
+      "relative_pct": -11.327471882432476,
+      "ci95_low_m": -0.0438026197835258,
+      "ci95_high_m": 0.007074818467097554,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.021829177443281757,
+      "relative_pct": -13.859816908421397,
+      "ci95_low_m": -0.03750011587481961,
+      "ci95_high_m": -0.008078717330717794,
+      "n_units": 11
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.01823826886032279,
+      "relative_pct": -11.60870405224775,
+      "ci95_low_m": -0.026406136665326728,
+      "ci95_high_m": -0.010553249585974334,
+      "n_units": 11
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": 9.5198603081646e-05,
+      "relative_pct": 0.1589945514039968,
+      "ci95_low_m": -0.0031082052734124344,
+      "ci95_high_m": 0.0024643535083945915,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.00015532856201032458,
+      "relative_pct": -0.27182169021611596,
+      "ci95_low_m": -0.003990949006930581,
+      "ci95_high_m": 0.0023525465369452154,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.0020095703458360495,
+      "relative_pct": -2.8114194739577845,
+      "ci95_low_m": -0.0155664296079039,
+      "ci95_high_m": 0.012593077457755286,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.004609254813104203,
+      "relative_pct": -6.02744315251071,
+      "ci95_low_m": -0.02137004187784787,
+      "ci95_high_m": 0.008395235893050657,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.0033315043554605545,
+      "relative_pct": -5.564063162172967,
+      "ci95_low_m": -0.0056637604767666464,
+      "ci95_high_m": -0.000862488855592256,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.0024393907324516697,
+      "relative_pct": -4.2688820614232394,
+      "ci95_low_m": -0.0077264026406484955,
+      "ci95_high_m": 0.0027962717929619373,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.012581717747473457,
+      "relative_pct": -17.602014462634298,
+      "ci95_low_m": -0.028015757994742707,
+      "ci95_high_m": 0.0072034894254559235,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.018586019410869518,
+      "relative_pct": -24.304617551623306,
+      "ci95_low_m": -0.042528706010247365,
+      "ci95_high_m": 0.013200380939256143,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.004749044822727956,
+      "relative_pct": -7.93154759360834,
+      "ci95_low_m": -0.013870578947562261,
+      "ci95_high_m": 0.005462414665826008,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.00182798439448227,
+      "relative_pct": -3.198933933115445,
+      "ci95_low_m": -0.0036955660605157356,
+      "ci95_high_m": 0.00021421030595542178,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.013013811004787199,
+      "relative_pct": -18.20651950058673,
+      "ci95_low_m": -0.034697122292887454,
+      "ci95_high_m": 0.016930166035275432,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": -0.01916606219982792,
+      "relative_pct": -25.06312951900919,
+      "ci95_low_m": -0.0458771760759024,
+      "ci95_high_m": 0.02299732305920854,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.0007769415368660965,
+      "relative_pct": -1.2975975184763289,
+      "ci95_low_m": -0.0026958648946027986,
+      "ci95_high_m": 0.0008320094344475854,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.0014556993680852042,
+      "relative_pct": -2.547443030169499,
+      "ci95_low_m": -0.0025555591870580294,
+      "ci95_high_m": -0.00031220435931652847,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.014614652009504433,
+      "relative_pct": -20.446120410650796,
+      "ci95_low_m": -0.030547468117559363,
+      "ci95_high_m": 0.001249740130112095,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.006058162008832277,
+      "relative_pct": -7.922154143685682,
+      "ci95_low_m": -0.02272850905571328,
+      "ci95_high_m": 0.009477944818036328,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.004401404534611492,
+      "relative_pct": -7.350941262529834,
+      "ci95_low_m": -0.009182449650715593,
+      "ci95_high_m": 0.0008986016469625593,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.0021223103260280293,
+      "relative_pct": -3.713998072973273,
+      "ci95_low_m": -0.00895442716019114,
+      "ci95_high_m": 0.0051524278522267685,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.018040749671932168,
+      "relative_pct": -25.239283142072004,
+      "ci95_low_m": -0.03513414009663884,
+      "ci95_high_m": 0.005758392704698824,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.01484433985653968,
+      "relative_pct": -19.411687626266012,
+      "ci95_low_m": -0.0380765498181641,
+      "ci95_high_m": 0.01793801375799452,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.0028435120623192694,
+      "relative_pct": -4.749049987346611,
+      "ci95_low_m": -0.01583855032754242,
+      "ci95_high_m": 0.011219681109433556,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.001061896174212473,
+      "relative_pct": -1.858295790372896,
+      "ci95_low_m": -0.008344761998098917,
+      "ci95_high_m": 0.0062209696496739715,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.013931874067295583,
+      "relative_pct": -19.490903686293642,
+      "ci95_low_m": -0.03788221399588138,
+      "ci95_high_m": 0.020660535911269668,
+      "n_units": 6
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.018545248983470815,
+      "relative_pct": -24.251302765738483,
+      "ci95_low_m": -0.04821776624638278,
+      "ci95_high_m": 0.0276067086283259,
+      "n_units": 6
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": -0.0012964150277566984,
+      "relative_pct": -0.6444082173744519,
+      "ci95_low_m": -0.004871542275500554,
+      "ci95_high_m": 0.001666481206526339,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": 0.005415407590615864,
+      "relative_pct": 2.752833473711659,
+      "ci95_low_m": 0.002426065642259383,
+      "ci95_high_m": 0.008684077828069367,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": 0.012867908825243652,
+      "relative_pct": 6.124836137373993,
+      "ci95_low_m": 0.007820987971397447,
+      "ci95_high_m": 0.0188898626910443,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": 0.007868221115971376,
+      "relative_pct": 3.8798366363375103,
+      "ci95_low_m": 0.003781503753334343,
+      "ci95_high_m": 0.014168666985562585,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": 0.00047854639677376645,
+      "relative_pct": 0.23787076196545315,
+      "ci95_low_m": -0.006586525368487563,
+      "ci95_high_m": 0.006064031425722755,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": 0.055542118633093704,
+      "relative_pct": 28.23392345185529,
+      "ci95_low_m": 0.037307256860111826,
+      "ci95_high_m": 0.07170444131228783,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": 0.000417251951524273,
+      "relative_pct": 0.19860257527409853,
+      "ci95_low_m": -0.009726865460152029,
+      "ci95_high_m": 0.007089172692252652,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": 0.007056012066007131,
+      "relative_pct": 3.479334619176402,
+      "ci95_low_m": 0.001745588780472459,
+      "ci95_high_m": 0.012378326480733793,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": 0.01821365642303517,
+      "relative_pct": 9.05345095216032,
+      "ci95_low_m": 0.011919493394496869,
+      "ci95_high_m": 0.024583807275882604,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": 0.02313467844483667,
+      "relative_pct": 11.760133685386982,
+      "ci95_low_m": 0.017912598731229284,
+      "ci95_high_m": 0.028447011505103814,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 42,
+      "delta_m": 0.02116578215181306,
+      "relative_pct": 10.074437825118446,
+      "ci95_low_m": 0.012347332954274096,
+      "ci95_high_m": 0.03231765593154525,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 42,
+      "ds_seed": 99,
+      "delta_m": 0.028758934694194334,
+      "relative_pct": 14.181092117769989,
+      "ci95_low_m": 0.020975106408221426,
+      "ci95_high_m": 0.03683463969580894,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": 5.789498761365336e-05,
+      "relative_pct": 0.02877782574580894,
+      "ci95_low_m": -0.007002247362324764,
+      "ci95_high_m": 0.00624861293882075,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": 0.0035996598102534094,
+      "relative_pct": 1.8298279222438398,
+      "ci95_low_m": -0.004043408687775821,
+      "ci95_high_m": 0.009727148970907255,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": -0.0037938588658659247,
+      "relative_pct": -1.805791772177275,
+      "ci95_low_m": -0.006589031915236818,
+      "ci95_high_m": -0.00019035857586646257,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": -0.0011086124493694532,
+      "relative_pct": -0.546659166432495,
+      "ci95_low_m": -0.004525726116695675,
+      "ci95_high_m": 0.0019172359542418051,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": 0.005647520685097508,
+      "relative_pct": 2.8072096198749295,
+      "ci95_low_m": 0.00046100320095153664,
+      "ci95_high_m": 0.010074833886730444,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": 0.008935172583958045,
+      "relative_pct": 4.542048178448028,
+      "ci95_low_m": 0.003944500718391251,
+      "ci95_high_m": 0.014543721286761523,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": 0.0058050410337286105,
+      "relative_pct": 2.763069398857561,
+      "ci95_low_m": 0.0020017748355886933,
+      "ci95_high_m": 0.010089368408131625,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": 0.00663818909507129,
+      "relative_pct": 3.2733052198691452,
+      "ci95_low_m": 0.00038467754877055844,
+      "ci95_high_m": 0.013195414365799444,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": 0.017961004161380828,
+      "relative_pct": 8.92786524846015,
+      "ci95_low_m": 0.012841304202492168,
+      "ci95_high_m": 0.023142824304409754,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": 0.02186101194479468,
+      "relative_pct": 11.112686246391531,
+      "ci95_low_m": 0.01523536906283128,
+      "ci95_high_m": 0.029285774937246118,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 42,
+      "delta_m": 0.014207510926386207,
+      "relative_pct": 6.7624567072900765,
+      "ci95_low_m": 0.00838400636443874,
+      "ci95_high_m": 0.019146423684788423,
+      "n_units": 8
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "gen_seed": 99,
+      "ds_seed": 99,
+      "delta_m": 0.023104800530594258,
+      "relative_pct": 11.393026486241933,
+      "ci95_low_m": 0.012579410386804499,
+      "ci95_high_m": 0.03580681317771935,
+      "n_units": 8
+    }
+  ],
+  "region_arch_ratio_means": [
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.1,
+      "n_runs": 4,
+      "mean_delta_mm": -8.369656127015817,
+      "median_delta_mm": -6.90166339569944,
+      "min_delta_mm": -14.793194135884761,
+      "max_delta_mm": -4.882103580779627,
+      "mean_relative_pct": -7.5596338781827805,
+      "n_runs_improved": 4,
+      "mean_n_units": 13.0
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.25,
+      "n_runs": 4,
+      "mean_delta_mm": -15.09879702704379,
+      "median_delta_mm": -15.792429364261583,
+      "min_delta_mm": -19.79595709693053,
+      "max_delta_mm": -9.014372282721466,
+      "mean_relative_pct": -13.610811538399144,
+      "n_runs_improved": 4,
+      "mean_n_units": 13.0
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "ratio": 0.5,
+      "n_runs": 4,
+      "mean_delta_mm": -15.140891710674682,
+      "median_delta_mm": -15.431812472803694,
+      "min_delta_mm": -19.321152895382994,
+      "max_delta_mm": -10.378789001708345,
+      "mean_relative_pct": -13.637790672825442,
+      "n_runs_improved": 4,
+      "mean_n_units": 13.0
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "n_runs": 4,
+      "mean_delta_mm": -9.192106308342197,
+      "median_delta_mm": -9.887533810151156,
+      "min_delta_mm": -12.08624130513099,
+      "max_delta_mm": -4.9071163079354845,
+      "mean_relative_pct": -7.19939302898948,
+      "n_runs_improved": 4,
+      "mean_n_units": 13.0
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "n_runs": 4,
+      "mean_delta_mm": -21.651404980482127,
+      "median_delta_mm": -20.497599919593267,
+      "min_delta_mm": -27.07145076785393,
+      "max_delta_mm": -18.538969314888035,
+      "mean_relative_pct": -17.00230414251626,
+      "n_runs_improved": 4,
+      "mean_n_units": 13.0
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "n_runs": 4,
+      "mean_delta_mm": -30.196838369566716,
+      "median_delta_mm": -32.12330586087993,
+      "min_delta_mm": -34.31446866190271,
+      "max_delta_mm": -22.22627309460431,
+      "mean_relative_pct": -23.77773763559945,
+      "n_runs_improved": 4,
+      "mean_n_units": 13.0
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.1,
+      "n_runs": 4,
+      "mean_delta_mm": -7.707813211726403,
+      "median_delta_mm": -6.6305733086836405,
+      "min_delta_mm": -13.293658109021889,
+      "max_delta_mm": -4.276448120516448,
+      "mean_relative_pct": -5.699487254906673,
+      "n_runs_improved": 4,
+      "mean_n_units": 15.0
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.25,
+      "n_runs": 4,
+      "mean_delta_mm": -6.9321600450532594,
+      "median_delta_mm": -6.821751875520311,
+      "min_delta_mm": -8.607979885470456,
+      "max_delta_mm": -5.477156543701957,
+      "mean_relative_pct": -5.14788809399642,
+      "n_runs_improved": 4,
+      "mean_n_units": 15.0
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "ratio": 0.5,
+      "n_runs": 4,
+      "mean_delta_mm": -10.903870091359364,
+      "median_delta_mm": -10.509489318499865,
+      "min_delta_mm": -16.180569128062842,
+      "max_delta_mm": -6.41593260037488,
+      "mean_relative_pct": -8.04744797362055,
+      "n_runs_improved": 4,
+      "mean_n_units": 15.0
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "n_runs": 4,
+      "mean_delta_mm": -11.14139223862301,
+      "median_delta_mm": -10.983261701305285,
+      "min_delta_mm": -19.32222736147638,
+      "max_delta_mm": -3.2768181904050895,
+      "mean_relative_pct": -7.415226765417764,
+      "n_runs_improved": 4,
+      "mean_n_units": 15.0
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "n_runs": 4,
+      "mean_delta_mm": -16.5367442298716,
+      "median_delta_mm": -15.514708858987053,
+      "min_delta_mm": -24.50973138551222,
+      "max_delta_mm": -10.607827816000077,
+      "mean_relative_pct": -11.067390115988104,
+      "n_runs_improved": 4,
+      "mean_n_units": 15.0
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "n_runs": 4,
+      "mean_delta_mm": -24.436361290254386,
+      "median_delta_mm": -24.627060094297352,
+      "min_delta_mm": -31.893493637950098,
+      "max_delta_mm": -16.59783133447274,
+      "mean_relative_pct": -16.301596267464767,
+      "n_runs_improved": 4,
+      "mean_n_units": 15.0
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.1,
+      "n_runs": 4,
+      "mean_delta_mm": -10.263248603636365,
+      "median_delta_mm": -10.810886795352074,
+      "min_delta_mm": -20.244913601243226,
+      "max_delta_mm": 0.8136927774019178,
+      "mean_relative_pct": -6.172039159181032,
+      "n_runs_improved": 3,
+      "mean_n_units": 11.0
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.25,
+      "n_runs": 4,
+      "mean_delta_mm": -22.14943136150882,
+      "median_delta_mm": -22.187895538228418,
+      "min_delta_mm": -30.77049752678096,
+      "max_delta_mm": -13.45143684279748,
+      "mean_relative_pct": -13.60297855619683,
+      "n_runs_improved": 4,
+      "mean_n_units": 11.0
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "ratio": 0.5,
+      "n_runs": 4,
+      "mean_delta_mm": -23.443022735854754,
+      "median_delta_mm": -23.01888056228512,
+      "min_delta_mm": -31.188499504458164,
+      "max_delta_mm": -16.54583031439061,
+      "mean_relative_pct": -14.450315043945459,
+      "n_runs_improved": 4,
+      "mean_n_units": 11.0
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "n_runs": 4,
+      "mean_delta_mm": -3.1804466546128456,
+      "median_delta_mm": -2.6608685540633603,
+      "min_delta_mm": -7.443426309440557,
+      "max_delta_mm": 0.043376799115893684,
+      "mean_relative_pct": -2.0196159743505055,
+      "n_runs_improved": 3,
+      "mean_n_units": 11.0
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "n_runs": 4,
+      "mean_delta_mm": -15.61560494812064,
+      "median_delta_mm": -14.807724897325084,
+      "min_delta_mm": -22.964874309184257,
+      "max_delta_mm": -9.882095688648134,
+      "mean_relative_pct": -9.929279420839856,
+      "n_runs_improved": 4,
+      "mean_n_units": 11.0
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "n_runs": 4,
+      "mean_delta_mm": -16.486244981249097,
+      "median_delta_mm": -18.833768040581255,
+      "min_delta_mm": -21.829177443281758,
+      "max_delta_mm": -6.448266400552122,
+      "mean_relative_pct": -10.47723019018087,
+      "n_runs_improved": 4,
+      "mean_n_units": 11.0
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.1,
+      "n_runs": 4,
+      "mean_delta_mm": -0.5731927159699948,
+      "median_delta_mm": -0.46613504943821055,
+      "min_delta_mm": -1.4556993680852042,
+      "max_delta_mm": 0.095198603081646,
+      "mean_relative_pct": -0.9894669218644867,
+      "n_runs_improved": 3,
+      "mean_n_units": 6.0
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.25,
+      "n_runs": 4,
+      "mean_delta_mm": -3.0736524871379363,
+      "median_delta_mm": -2.8854475439561122,
+      "min_delta_mm": -4.401404534611491,
+      "max_delta_mm": -2.122310326028029,
+      "mean_relative_pct": -5.224471139774828,
+      "n_runs_improved": 4,
+      "mean_n_units": 6.0
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "ratio": 0.5,
+      "n_runs": 4,
+      "mean_delta_mm": -2.620609363435492,
+      "median_delta_mm": -2.3357482284007696,
+      "min_delta_mm": -4.7490448227279565,
+      "max_delta_mm": -1.0618961742124728,
+      "mean_relative_pct": -4.434456826110823,
+      "n_runs_improved": 4,
+      "mean_n_units": 6.0
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "n_runs": 4,
+      "mean_delta_mm": -6.822909794319241,
+      "median_delta_mm": -5.3337084109682396,
+      "min_delta_mm": -14.614652009504432,
+      "max_delta_mm": -2.0095703458360497,
+      "mean_relative_pct": -9.301784295201243,
+      "n_runs_improved": 4,
+      "mean_n_units": 6.0
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "n_runs": 4,
+      "mean_delta_mm": -16.013206671703706,
+      "median_delta_mm": -16.442544764235926,
+      "min_delta_mm": -18.58601941086952,
+      "max_delta_mm": -12.581717747473457,
+      "mean_relative_pct": -21.639400695648906,
+      "n_runs_improved": 4,
+      "mean_n_units": 6.0
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "n_runs": 4,
+      "mean_delta_mm": -16.16424906384538,
+      "median_delta_mm": -16.2385615253832,
+      "min_delta_mm": -19.16606219982792,
+      "max_delta_mm": -13.013811004787199,
+      "mean_relative_pct": -21.75296386790701,
+      "n_runs_improved": 4,
+      "mean_n_units": 6.0
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.1,
+      "n_runs": 4,
+      "mean_delta_mm": 1.944136840181557,
+      "median_delta_mm": 1.8287773989335314,
+      "min_delta_mm": -1.2964150277566984,
+      "max_delta_mm": 5.415407590615864,
+      "mean_relative_pct": 0.9917577510817139,
+      "n_runs_improved": 1,
+      "mean_n_units": 8.0
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.25,
+      "n_runs": 4,
+      "mean_delta_mm": 17.650839574730753,
+      "median_delta_mm": 7.291346634527777,
+      "min_delta_mm": 0.4785463967737664,
+      "max_delta_mm": 55.5421186330937,
+      "mean_relative_pct": 8.955263003035926,
+      "n_runs_improved": 0,
+      "mean_n_units": 8.0
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "ratio": 0.5,
+      "n_runs": 4,
+      "mean_delta_mm": 20.292587743511838,
+      "median_delta_mm": 20.037334183914925,
+      "min_delta_mm": 17.961004161380828,
+      "max_delta_mm": 23.13467844483667,
+      "mean_relative_pct": 10.213534033099746,
+      "n_runs_improved": 0,
+      "mean_n_units": 8.0
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.1,
+      "n_runs": 4,
+      "mean_delta_mm": 3.9584146564949125,
+      "median_delta_mm": 3.3798043333009615,
+      "min_delta_mm": -3.793858865865925,
+      "max_delta_mm": 12.867908825243653,
+      "mean_relative_pct": 1.9130554587754334,
+      "n_runs_improved": 2,
+      "mean_n_units": 8.0
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.25,
+      "n_runs": 4,
+      "mean_delta_mm": 4.979123536582827,
+      "median_delta_mm": 6.22161506439995,
+      "min_delta_mm": 0.41725195152427297,
+      "max_delta_mm": 7.05601206600713,
+      "mean_relative_pct": 2.4285779532943015,
+      "n_runs_improved": 0,
+      "mean_n_units": 8.0
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "ratio": 0.5,
+      "n_runs": 4,
+      "mean_delta_mm": 21.809257075746967,
+      "median_delta_mm": 22.135291341203658,
+      "min_delta_mm": 14.207510926386206,
+      "max_delta_mm": 28.758934694194334,
+      "mean_relative_pct": 10.602753284105113,
+      "n_runs_improved": 0,
+      "mean_n_units": 8.0
+    }
+  ],
+  "patterns": [
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "gru",
+      "relative_pct_by_ratio": {
+        "0.10": -7.5596338781827805,
+        "0.25": -13.610811538399144,
+        "0.50": -13.637790672825442
+      },
+      "delta_mm_by_ratio": {
+        "0.10": -8.369656127015817,
+        "0.25": -15.09879702704379,
+        "0.50": -15.140891710674682
+      },
+      "successive_pp": [
+        -6.051177660216363,
+        -0.0269791344262984
+      ],
+      "contrast_0.5_minus_0.1_pp": -6.078156794642662,
+      "contrast_0.5_minus_0.1_mm": -6.771235583658864,
+      "classification": "DECREASING_DELTA",
+      "spearman_dose_vs_mean_rho": -1.0
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "arch": "tcn",
+      "relative_pct_by_ratio": {
+        "0.10": -7.19939302898948,
+        "0.25": -17.00230414251626,
+        "0.50": -23.77773763559945
+      },
+      "delta_mm_by_ratio": {
+        "0.10": -9.192106308342197,
+        "0.25": -21.651404980482127,
+        "0.50": -30.196838369566716
+      },
+      "successive_pp": [
+        -9.802911113526779,
+        -6.775433493083192
+      ],
+      "contrast_0.5_minus_0.1_pp": -16.57834460660997,
+      "contrast_0.5_minus_0.1_mm": -21.00473206122452,
+      "classification": "DECREASING_DELTA",
+      "spearman_dose_vs_mean_rho": -1.0
+    },
+    {
+      "region": "ny_bight",
+      "arch": "gru",
+      "relative_pct_by_ratio": {
+        "0.10": -5.699487254906673,
+        "0.25": -5.14788809399642,
+        "0.50": -8.04744797362055
+      },
+      "delta_mm_by_ratio": {
+        "0.10": -7.707813211726403,
+        "0.25": -6.9321600450532594,
+        "0.50": -10.903870091359364
+      },
+      "successive_pp": [
+        0.5515991609102535,
+        -2.89955987962413
+      ],
+      "contrast_0.5_minus_0.1_pp": -2.3479607187138765,
+      "contrast_0.5_minus_0.1_mm": -3.1960568796329607,
+      "classification": "NON_MONOTONE",
+      "spearman_dose_vs_mean_rho": -0.5
+    },
+    {
+      "region": "ny_bight",
+      "arch": "tcn",
+      "relative_pct_by_ratio": {
+        "0.10": -7.415226765417764,
+        "0.25": -11.067390115988104,
+        "0.50": -16.301596267464767
+      },
+      "delta_mm_by_ratio": {
+        "0.10": -11.14139223862301,
+        "0.25": -16.5367442298716,
+        "0.50": -24.436361290254386
+      },
+      "successive_pp": [
+        -3.6521633505703397,
+        -5.234206151476663
+      ],
+      "contrast_0.5_minus_0.1_pp": -8.886369502047003,
+      "contrast_0.5_minus_0.1_mm": -13.294969051631375,
+      "classification": "DECREASING_DELTA",
+      "spearman_dose_vs_mean_rho": -1.0
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "gru",
+      "relative_pct_by_ratio": {
+        "0.10": -6.172039159181032,
+        "0.25": -13.60297855619683,
+        "0.50": -14.450315043945459
+      },
+      "delta_mm_by_ratio": {
+        "0.10": -10.263248603636365,
+        "0.25": -22.14943136150882,
+        "0.50": -23.443022735854754
+      },
+      "successive_pp": [
+        -7.4309393970157975,
+        -0.8473364877486294
+      ],
+      "contrast_0.5_minus_0.1_pp": -8.278275884764426,
+      "contrast_0.5_minus_0.1_mm": -13.17977413221839,
+      "classification": "DECREASING_DELTA",
+      "spearman_dose_vs_mean_rho": -1.0
+    },
+    {
+      "region": "us_gulf_coast",
+      "arch": "tcn",
+      "relative_pct_by_ratio": {
+        "0.10": -2.0196159743505055,
+        "0.25": -9.929279420839856,
+        "0.50": -10.47723019018087
+      },
+      "delta_mm_by_ratio": {
+        "0.10": -3.1804466546128456,
+        "0.25": -15.61560494812064,
+        "0.50": -16.486244981249097
+      },
+      "successive_pp": [
+        -7.9096634464893505,
+        -0.5479507693410142
+      ],
+      "contrast_0.5_minus_0.1_pp": -8.457614215830365,
+      "contrast_0.5_minus_0.1_mm": -13.305798326636252,
+      "classification": "DECREASING_DELTA",
+      "spearman_dose_vs_mean_rho": -1.0
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "gru",
+      "relative_pct_by_ratio": {
+        "0.10": -0.9894669218644867,
+        "0.25": -5.224471139774828,
+        "0.50": -4.434456826110823
+      },
+      "delta_mm_by_ratio": {
+        "0.10": -0.5731927159699948,
+        "0.25": -3.0736524871379363,
+        "0.50": -2.620609363435492
+      },
+      "successive_pp": [
+        -4.23500421791034,
+        0.7900143136640043
+      ],
+      "contrast_0.5_minus_0.1_pp": -3.4449899042463366,
+      "contrast_0.5_minus_0.1_mm": -2.0474166474654973,
+      "classification": "NON_MONOTONE",
+      "spearman_dose_vs_mean_rho": -0.5
+    },
+    {
+      "region": "southeast_australia",
+      "arch": "tcn",
+      "relative_pct_by_ratio": {
+        "0.10": -9.301784295201243,
+        "0.25": -21.639400695648906,
+        "0.50": -21.75296386790701
+      },
+      "delta_mm_by_ratio": {
+        "0.10": -6.822909794319241,
+        "0.25": -16.013206671703706,
+        "0.50": -16.16424906384538
+      },
+      "successive_pp": [
+        -12.337616400447663,
+        -0.11356317225810386
+      ],
+      "contrast_0.5_minus_0.1_pp": -12.451179572705767,
+      "contrast_0.5_minus_0.1_mm": -9.341339269526138,
+      "classification": "DECREASING_DELTA",
+      "spearman_dose_vs_mean_rho": -1.0
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "gru",
+      "relative_pct_by_ratio": {
+        "0.10": 0.9917577510817139,
+        "0.25": 8.955263003035926,
+        "0.50": 10.213534033099746
+      },
+      "delta_mm_by_ratio": {
+        "0.10": 1.944136840181557,
+        "0.25": 17.650839574730753,
+        "0.50": 20.292587743511838
+      },
+      "successive_pp": [
+        7.963505251954212,
+        1.2582710300638205
+      ],
+      "contrast_0.5_minus_0.1_pp": 9.221776282018032,
+      "contrast_0.5_minus_0.1_mm": 18.34845090333028,
+      "classification": "INCREASING_HARM",
+      "spearman_dose_vs_mean_rho": 1.0
+    },
+    {
+      "region": "thames_north_sea",
+      "arch": "tcn",
+      "relative_pct_by_ratio": {
+        "0.10": 1.9130554587754334,
+        "0.25": 2.4285779532943015,
+        "0.50": 10.602753284105113
+      },
+      "delta_mm_by_ratio": {
+        "0.10": 3.9584146564949125,
+        "0.25": 4.979123536582827,
+        "0.50": 21.809257075746967
+      },
+      "successive_pp": [
+        0.5155224945188681,
+        8.174175330810812
+      ],
+      "contrast_0.5_minus_0.1_pp": 8.689697825329679,
+      "contrast_0.5_minus_0.1_mm": 17.850842419252054,
+      "classification": "INCREASING_HARM",
+      "spearman_dose_vs_mean_rho": 1.0
+    }
+  ],
+  "region_summary": [
+    {
+      "region": "south_atlantic_charleston",
+      "by_arch": {
+        "gru": "DECREASING_DELTA",
+        "tcn": "DECREASING_DELTA"
+      },
+      "same_class_both_arch": true,
+      "pooled_over_arch": [
+        {
+          "ratio": 0.1,
+          "n_runs": 8,
+          "mean_relative_pct": -7.37951345358613,
+          "mean_delta_mm": -8.780881217679008
+        },
+        {
+          "ratio": 0.25,
+          "n_runs": 8,
+          "mean_relative_pct": -15.3065578404577,
+          "mean_delta_mm": -18.37510100376296
+        },
+        {
+          "ratio": 0.5,
+          "n_runs": 8,
+          "mean_relative_pct": -18.707764154212448,
+          "mean_delta_mm": -22.6688650401207
+        }
+      ],
+      "contrast_0.5_minus_0.1_pp": -11.328250700626318
+    },
+    {
+      "region": "ny_bight",
+      "by_arch": {
+        "gru": "NON_MONOTONE",
+        "tcn": "DECREASING_DELTA"
+      },
+      "same_class_both_arch": false,
+      "pooled_over_arch": [
+        {
+          "ratio": 0.1,
+          "n_runs": 8,
+          "mean_relative_pct": -6.557357010162219,
+          "mean_delta_mm": -9.424602725174708
+        },
+        {
+          "ratio": 0.25,
+          "n_runs": 8,
+          "mean_relative_pct": -8.107639104992261,
+          "mean_delta_mm": -11.73445213746243
+        },
+        {
+          "ratio": 0.5,
+          "n_runs": 8,
+          "mean_relative_pct": -12.174522120542658,
+          "mean_delta_mm": -17.670115690806877
+        }
+      ],
+      "contrast_0.5_minus_0.1_pp": -5.617165110380439
+    },
+    {
+      "region": "us_gulf_coast",
+      "by_arch": {
+        "gru": "DECREASING_DELTA",
+        "tcn": "DECREASING_DELTA"
+      },
+      "same_class_both_arch": true,
+      "pooled_over_arch": [
+        {
+          "ratio": 0.1,
+          "n_runs": 8,
+          "mean_relative_pct": -4.095827566765768,
+          "mean_delta_mm": -6.721847629124604
+        },
+        {
+          "ratio": 0.25,
+          "n_runs": 8,
+          "mean_relative_pct": -11.766128988518343,
+          "mean_delta_mm": -18.882518154814733
+        },
+        {
+          "ratio": 0.5,
+          "n_runs": 8,
+          "mean_relative_pct": -12.463772617063164,
+          "mean_delta_mm": -19.964633858551927
+        }
+      ],
+      "contrast_0.5_minus_0.1_pp": -8.367945050297395
+    },
+    {
+      "region": "southeast_australia",
+      "by_arch": {
+        "gru": "NON_MONOTONE",
+        "tcn": "DECREASING_DELTA"
+      },
+      "same_class_both_arch": false,
+      "pooled_over_arch": [
+        {
+          "ratio": 0.1,
+          "n_runs": 8,
+          "mean_relative_pct": -5.145625608532865,
+          "mean_delta_mm": -3.698051255144617
+        },
+        {
+          "ratio": 0.25,
+          "n_runs": 8,
+          "mean_relative_pct": -13.431935917711865,
+          "mean_delta_mm": -9.54342957942082
+        },
+        {
+          "ratio": 0.5,
+          "n_runs": 8,
+          "mean_relative_pct": -13.093710347008916,
+          "mean_delta_mm": -9.392429213640437
+        }
+      ],
+      "contrast_0.5_minus_0.1_pp": -7.948084738476051
+    },
+    {
+      "region": "thames_north_sea",
+      "by_arch": {
+        "gru": "INCREASING_HARM",
+        "tcn": "INCREASING_HARM"
+      },
+      "same_class_both_arch": true,
+      "pooled_over_arch": [
+        {
+          "ratio": 0.1,
+          "n_runs": 8,
+          "mean_relative_pct": 1.4524066049285738,
+          "mean_delta_mm": 2.951275748338235
+        },
+        {
+          "ratio": 0.25,
+          "n_runs": 8,
+          "mean_relative_pct": 5.691920478165113,
+          "mean_delta_mm": 11.31498155565679
+        },
+        {
+          "ratio": 0.5,
+          "n_runs": 8,
+          "mean_relative_pct": 10.408143658602429,
+          "mean_delta_mm": 21.0509224096294
+        }
+      ],
+      "contrast_0.5_minus_0.1_pp": 8.955737053673854
+    }
+  ],
+  "fidelity_repetition_audit": {
+    "south_atlantic_charleston": {
+      "distinct_fidelity_vectors": 2,
+      "per_generator_seed": {
+        "42": 1,
+        "99": 1
+      },
+      "n_pairs": 24
+    },
+    "ny_bight": {
+      "distinct_fidelity_vectors": 2,
+      "per_generator_seed": {
+        "42": 1,
+        "99": 1
+      },
+      "n_pairs": 24
+    },
+    "us_gulf_coast": {
+      "distinct_fidelity_vectors": 2,
+      "per_generator_seed": {
+        "42": 1,
+        "99": 1
+      },
+      "n_pairs": 24
+    },
+    "southeast_australia": {
+      "distinct_fidelity_vectors": 2,
+      "per_generator_seed": {
+        "42": 1,
+        "99": 1
+      },
+      "n_pairs": 24
+    },
+    "thames_north_sea": {
+      "distinct_fidelity_vectors": 2,
+      "per_generator_seed": {
+        "42": 1,
+        "99": 1
+      },
+      "n_pairs": 24
+    }
+  },
+  "non_generative_control_reproduction_p2_gru": [
+    {
+      "region": "south_atlantic_charleston",
+      "downstream_seed": 42,
+      "ep0_mm": {
+        "S0": 103.84694866812966,
+        "S1u25": 108.23706132220869,
+        "S1e25": 106.23530805910143,
+        "S2n25": 94.34396158518452,
+        "S3fm25": 90.00274990932846
+      },
+      "fm_gain_mm": 13.844198758801204,
+      "best_non_generative_control": "S2n25",
+      "best_control_gain_mm": 9.502987082945141,
+      "control_reproduces_fm_fraction": 0.6864237684325202,
+      "fm_minus_best_control_mm": -4.341211675856063
+    },
+    {
+      "region": "south_atlantic_charleston",
+      "downstream_seed": 99,
+      "ep0_mm": {
+        "S0": 115.98875597577609,
+        "S1u25": 114.15520604431187,
+        "S1e25": 122.38610364039954,
+        "S2n25": 104.44466997879962,
+        "S3fm25": 94.70898404796237
+      },
+      "fm_gain_mm": 21.279771927813705,
+      "best_non_generative_control": "S2n25",
+      "best_control_gain_mm": 11.544085996976456,
+      "control_reproduces_fm_fraction": 0.5424910584632615,
+      "fm_minus_best_control_mm": -9.73568593083725
+    },
+    {
+      "region": "ny_bight",
+      "downstream_seed": 42,
+      "ep0_mm": {
+        "S0": 135.43261696965178,
+        "S1u25": 145.92327940584332,
+        "S1e25": 141.09758913998095,
+        "S2n25": 121.66247915126823,
+        "S3fm25": 121.20534982626751
+      },
+      "fm_gain_mm": 14.227267143384278,
+      "best_non_generative_control": "S2n25",
+      "best_control_gain_mm": 13.770137818383557,
+      "control_reproduces_fm_fraction": 0.9678694917025377,
+      "fm_minus_best_control_mm": -0.45712932500072134
+    },
+    {
+      "region": "ny_bight",
+      "downstream_seed": 99,
+      "ep0_mm": {
+        "S0": 134.36611467898004,
+        "S1u25": 136.30322798484482,
+        "S1e25": 152.90450289915566,
+        "S2n25": 133.71478326394376,
+        "S3fm25": 121.59070967195008
+      },
+      "fm_gain_mm": 12.775405007029963,
+      "best_non_generative_control": "S2n25",
+      "best_control_gain_mm": 0.6513314150362881,
+      "control_reproduces_fm_fraction": 0.0509832302520255,
+      "fm_minus_best_control_mm": -12.124073591993675
+    },
+    {
+      "region": "us_gulf_coast",
+      "downstream_seed": 42,
+      "ep0_mm": {
+        "S0": 134.50354349083725,
+        "S1u25": 147.6709213222582,
+        "S1e25": 161.63419760383377,
+        "S2n25": 144.3380380648192,
+        "S3fm25": 151.4686061082572
+      },
+      "fm_gain_mm": -16.965062617419978,
+      "best_non_generative_control": "S2n25",
+      "best_control_gain_mm": -9.834494573981944,
+      "control_reproduces_fm_fraction": null,
+      "fm_minus_best_control_mm": 7.130568043438035
+    },
+    {
+      "region": "us_gulf_coast",
+      "downstream_seed": 99,
+      "ep0_mm": {
+        "S0": 167.67885241889476,
+        "S1u25": 158.03062327885115,
+        "S1e25": 149.6257909056622,
+        "S2n25": 159.24157431528772,
+        "S3fm25": 140.89243844172088
+      },
+      "fm_gain_mm": 26.78641397717388,
+      "best_non_generative_control": "S1e25",
+      "best_control_gain_mm": 18.053061513232578,
+      "control_reproduces_fm_fraction": 0.6739633580148707,
+      "fm_minus_best_control_mm": -8.733352463941301
+    },
+    {
+      "region": "southeast_australia",
+      "downstream_seed": 42,
+      "ep0_mm": {
+        "S0": 59.365884813946,
+        "S1u25": 62.204976679427574,
+        "S1e25": 56.73127530315695,
+        "S2n25": 62.35546990134342,
+        "S3fm25": 56.634242455916244
+      },
+      "fm_gain_mm": 2.731642358029758,
+      "best_non_generative_control": "S1e25",
+      "best_control_gain_mm": 2.634609510789053,
+      "control_reproduces_fm_fraction": 0.9644782022963315,
+      "fm_minus_best_control_mm": -0.09703284724070504
+    },
+    {
+      "region": "southeast_australia",
+      "downstream_seed": 99,
+      "ep0_mm": {
+        "S0": 57.651310306256065,
+        "S1u25": 56.66877285788857,
+        "S1e25": 58.0132491442887,
+        "S2n25": 56.08083875724106,
+        "S3fm25": 55.22587959407332
+      },
+      "fm_gain_mm": 2.4254307121827496,
+      "best_non_generative_control": "S2n25",
+      "best_control_gain_mm": 1.570471549015004,
+      "control_reproduces_fm_fraction": 0.6475021286432334,
+      "fm_minus_best_control_mm": -0.8549591631677456
+    },
+    {
+      "region": "thames_north_sea",
+      "downstream_seed": 42,
+      "ep0_mm": {
+        "S0": 197.60144764249026,
+        "S1u25": 196.84533060346016,
+        "S1e25": 197.30375360922258,
+        "S2n25": 201.38810907088475,
+        "S3fm25": 206.87350303722567
+      },
+      "fm_gain_mm": -9.272055394735412,
+      "best_non_generative_control": "S1u25",
+      "best_control_gain_mm": 0.7561170390301131,
+      "control_reproduces_fm_fraction": null,
+      "fm_minus_best_control_mm": 10.028172433765526
+    },
+    {
+      "region": "thames_north_sea",
+      "downstream_seed": 99,
+      "ep0_mm": {
+        "S0": 197.67384164986422,
+        "S1u25": 198.23126676610687,
+        "S1e25": 196.42571291650057,
+        "S2n25": 202.62126072770488,
+        "S3fm25": 205.72022080780565
+      },
+      "fm_gain_mm": -8.04637915794143,
+      "best_non_generative_control": "S1e25",
+      "best_control_gain_mm": 1.2481287333636348,
+      "control_reproduces_fm_fraction": null,
+      "fm_minus_best_control_mm": 9.294507891305065
+    }
+  ],
+  "limitations": [
+    "Three dose levels; four correlated runs per cell; no independent dose randomisation and no significance claim for monotonicity.",
+    "Fidelity values are constant within region x generator seed: 24 pairs carry only two distinct fidelity vectors, so pair-level rank associations are pseudo-replicated.",
+    "Non-generative controls exist only at ratio 0.25 (p2, GRU); dose-resolved FM-versus-control gaps are not identifiable.",
+    "The 2024 test units overlap across seeds and architectures; no unit-level pooling or causal interpretation is made."
+  ],
+  "analysis": "retrospective / exploratory; no prospective claim",
+  "input_sha256": {
+    "p1_fidelity_utility_matrix.json": "3a3074698bfe4a34f852a3f96b68379731ecac003e8cd0c8aff4013dd1a8c3b3",
+    "p2_utility_selection.json": "341debd67c00bd8ba7d78c931c1abf722bade76f64596cb3399dbf81b6147859"
+  }
+}

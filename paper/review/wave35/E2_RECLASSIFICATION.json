@@ -1,0 +1,235 @@
+{
+  "e2": {
+    "rule": "E2_event_level.all_extreme; status = frozen historical gate, inference = declared small-n rule",
+    "families": {
+      "flow_matching": {
+        "n_cells": 10,
+        "status_counts": {
+          "INCONCLUSIVE": 6,
+          "REJECTED": 4
+        },
+        "inference_counts": {
+          "INCONCLUSIVE_SMALL_N": 10
+        },
+        "n_events_range": [
+          2,
+          3
+        ],
+        "rejected_cells": [
+          "ny_bight/gs42",
+          "ny_bight/gs99",
+          "southeast_australia/gs42",
+          "southeast_australia/gs99"
+        ],
+        "cells": [
+          {
+            "region": "south_atlantic_charleston",
+            "generator_seed": 42,
+            "status": "INCONCLUSIVE",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 2,
+            "n_windows": 4,
+            "n_failures": 0
+          },
+          {
+            "region": "south_atlantic_charleston",
+            "generator_seed": 99,
+            "status": "INCONCLUSIVE",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 2,
+            "n_windows": 4,
+            "n_failures": 0
+          },
+          {
+            "region": "ny_bight",
+            "generator_seed": 42,
+            "status": "REJECTED",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 3,
+            "n_windows": 4,
+            "n_failures": 1
+          },
+          {
+            "region": "ny_bight",
+            "generator_seed": 99,
+            "status": "REJECTED",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 3,
+            "n_windows": 4,
+            "n_failures": 1
+          },
+          {
+            "region": "us_gulf_coast",
+            "generator_seed": 42,
+            "status": "INCONCLUSIVE",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 3,
+            "n_windows": 5,
+            "n_failures": 0
+          },
+          {
+            "region": "us_gulf_coast",
+            "generator_seed": 99,
+            "status": "INCONCLUSIVE",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 3,
+            "n_windows": 5,
+            "n_failures": 0
+          },
+          {
+            "region": "southeast_australia",
+            "generator_seed": 42,
+            "status": "REJECTED",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 2,
+            "n_windows": 4,
+            "n_failures": 1
+          },
+          {
+            "region": "southeast_australia",
+            "generator_seed": 99,
+            "status": "REJECTED",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 2,
+            "n_windows": 4,
+            "n_failures": 1
+          },
+          {
+            "region": "thames_north_sea",
+            "generator_seed": 42,
+            "status": "INCONCLUSIVE",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 3,
+            "n_windows": 4,
+            "n_failures": 0
+          },
+          {
+            "region": "thames_north_sea",
+            "generator_seed": 99,
+            "status": "INCONCLUSIVE",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 3,
+            "n_windows": 4,
+            "n_failures": 0
+          }
+        ]
+      },
+      "tail_aware_fm": {
+        "n_cells": 10,
+        "status_counts": {
+          "INCONCLUSIVE": 6,
+          "REJECTED": 4
+        },
+        "inference_counts": {
+          "INCONCLUSIVE_SMALL_N": 10
+        },
+        "n_events_range": [
+          2,
+          3
+        ],
+        "rejected_cells": [
+          "ny_bight/gs42",
+          "ny_bight/gs99",
+          "southeast_australia/gs42",
+          "southeast_australia/gs99"
+        ],
+        "cells": [
+          {
+            "region": "south_atlantic_charleston",
+            "generator_seed": 42,
+            "status": "INCONCLUSIVE",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 2,
+            "n_windows": 4,
+            "n_failures": 0
+          },
+          {
+            "region": "south_atlantic_charleston",
+            "generator_seed": 99,
+            "status": "INCONCLUSIVE",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 2,
+            "n_windows": 4,
+            "n_failures": 0
+          },
+          {
+            "region": "ny_bight",
+            "generator_seed": 42,
+            "status": "REJECTED",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 3,
+            "n_windows": 4,
+            "n_failures": 1
+          },
+          {
+            "region": "ny_bight",
+            "generator_seed": 99,
+            "status": "REJECTED",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 3,
+            "n_windows": 4,
+            "n_failures": 1
+          },
+          {
+            "region": "us_gulf_coast",
+            "generator_seed": 42,
+            "status": "INCONCLUSIVE",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 3,
+            "n_windows": 5,
+            "n_failures": 0
+          },
+          {
+            "region": "us_gulf_coast",
+            "generator_seed": 99,
+            "status": "INCONCLUSIVE",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 3,
+            "n_windows": 5,
+            "n_failures": 0
+          },
+          {
+            "region": "southeast_australia",
+            "generator_seed": 42,
+            "status": "REJECTED",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 2,
+            "n_windows": 4,
+            "n_failures": 1
+          },
+          {
+            "region": "southeast_australia",
+            "generator_seed": 99,
+            "status": "REJECTED",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 2,
+            "n_windows": 4,
+            "n_failures": 1
+          },
+          {
+            "region": "thames_north_sea",
+            "generator_seed": 42,
+            "status": "INCONCLUSIVE",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 3,
+            "n_windows": 4,
+            "n_failures": 0
+          },
+          {
+            "region": "thames_north_sea",
+            "generator_seed": 99,
+            "status": "INCONCLUSIVE",
+            "inference": "INCONCLUSIVE_SMALL_N",
+            "n_events": 3,
+            "n_windows": 4,
+            "n_failures": 0
+          }
+        ]
+      }
+    }
+  },
+  "analysis": "retrospective / exploratory; no prospective claim",
+  "input_sha256": {
+    "p1_generator_fidelity_corrected.json": "7cb3ffa77cae9085050db2906914c50fbc3cb4c1efe70656ac8c0cbfc8837bcd"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "registry_version": "p1_artifact_provenance_v1",
+  "generated_utc": "2026-11-30T08:58Z",
+  "baseline_manifest": "docs/audits/SCIENCE_UPGRADE_BASELINE_MANIFEST.json",
+  "integrity_problems": [],
+  "counts": {
+    "prediction_arrays_total": {
+      "artifacts": 720,
+      "available": 540,
+      "missing": 0,
+      "unverified": 180
+    },
+    "baseline_predictions": {
+      "artifacts": 30,
+      "available": 30,
+      "missing": 0,
+      "unverified": 0
+    },
+    "generator_checkpoints": {
+      "artifacts": 120,
+      "available": 120,
+      "missing": 0,
+      "unverified": 0
+    },
+    "sample_draw_sets": {
+      "artifacts": 32,
+      "available": 32,
+      "missing": 0,
+      "unverified": 0
+    }
+  },
+  "availability": {
+    "A_original_2024_only_seven_config_benchmark": {
+      "status": "AVAILABLE",
+      "downstream_prediction_arrays_original": 180,
+      "arms": [
+        "A0_real_only",
+        "A1_oversampling",
+        "A2_history_noise",
+        "A3_fm_s42_ratio_0.1",
+        "A3_fm_s42_ratio_0.25",
+        "A3_fm_s42_ratio_0.5",
+        "A3_fm_s99_ratio_0.1",
+        "A3_fm_s99_ratio_0.25",
+        "A3_fm_s99_ratio_0.5"
+      ],
+      "baseline_prediction_arrays": 10,
+      "fidelity_checkpoints": 70,
+      "fidelity_configs": [
+        "cvae",
+        "ddpm_cond",
+        "diffusion_ts",
+        "flow_matching",
+        "tail_aware_fm",
+        "timegrad",
+        "wgan_gp"
+      ],
+      "note": "2024-only test protocol arrays carry timestamps, event_ids and embedded provenance meta_json (data_pipeline_version=wave17_v2)."
+    },
+    "B_expanded_2022_2024_five_region_fm": {
+      "status": "MISSING_ARRAYS_RESULTS_ONLY",
+      "stored_downstream_prediction_arrays": 0,
+      "results_json_present": [
+        "data/results/wave30_expanded_five_region.json",
+        "data/results/wave28_expanded_eval.json",
+        "data/results/wave30_expanded_event_metrics.csv"
+      ],
+      "note": "No expanded-split (2022-2024) downstream prediction arrays were ever persisted: wave28_expanded_eval.py and wave30 scripts compute metrics in-memory and store only aggregated JSON/CSV. Historical-backup copies of the primary-2024 arrays are NOT a substitute. P1.2 therefore completes the valid historical (2024-only) endpoint analyses and prepares a minimal reproduction plan within the authorized P2 budget."
+    },
+    "C_physics_ablation": {
+      "status": "PARTIAL",
+      "results_json_regions": [
+        "ny_bight",
+        "south_atlantic_charleston"
+      ],
+      "fm_sample_draw_regions": [
+        "ny_bight",
+        "south_atlantic_charleston"
+      ],
+      "note": "wave28 physics ablation results and FM sample draws exist for 2/5 regions; the other three regions were never run under the physics arm. wave27_physics_fm.json is the historical single-batch predecessor."
+    },
+    "D_tail_calibration": {
+      "status": "PARTIAL",
+      "results_json_regions": [
+        "southeast_australia",
+        "thames_north_sea"
+      ],
+      "stored_prediction_arrays": 0,
+      "note": "wave32 tail calibration results exist for 2/5 regions; no prediction arrays were stored."
+    }
+  }
+}

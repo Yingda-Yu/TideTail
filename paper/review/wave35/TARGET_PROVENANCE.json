@@ -1,0 +1,109 @@
+{
+  "basis": "p5_4 datum audit; train_rows=70,137 equals 80% of 87,672 (retired 8:1:1 split), NOT the frozen 2015-2020 calendar split; distances are haversine between the FES node and the in-repo anchor",
+  "rows": [
+    {
+      "region": "south_atlantic_charleston",
+      "fes_node": [
+        32.780834,
+        -79.923615
+      ],
+      "reference_anchor": [
+        32.725,
+        -79.92
+      ],
+      "node_to_anchor_km": 6.2,
+      "anchor_status": "in-repository gauge/station coordinate",
+      "train_rows": 70137,
+      "train_valid_rows": 70137,
+      "train_missing_fraction": 0.0,
+      "residual_train_min_m": -0.6893,
+      "residual_train_max_m": 1.8745,
+      "fes2022_tide_train_std_m": 0.5733,
+      "demeaned_train_std_m": 0.2069
+    },
+    {
+      "region": "ny_bight",
+      "fes_node": [
+        40.7,
+        -74.014
+      ],
+      "reference_anchor": [
+        40.7033,
+        -74.0133
+      ],
+      "node_to_anchor_km": 0.4,
+      "anchor_status": "in-repository gauge/station coordinate",
+      "train_rows": 70137,
+      "train_valid_rows": 70137,
+      "train_missing_fraction": 0.0,
+      "residual_train_min_m": -1.2451,
+      "residual_train_max_m": 1.5272,
+      "fes2022_tide_train_std_m": 0.5523,
+      "demeaned_train_std_m": 0.2146
+    },
+    {
+      "region": "us_gulf_coast",
+      "fes_node": [
+        29.31,
+        -94.7933
+      ],
+      "reference_anchor": [
+        29.8733,
+        -90.0683
+      ],
+      "node_to_anchor_km": 461.1,
+      "anchor_status": "in-repository gauge/station coordinate",
+      "train_rows": 70137,
+      "train_valid_rows": 70137,
+      "train_missing_fraction": 0.0,
+      "residual_train_min_m": -0.893,
+      "residual_train_max_m": 1.2622,
+      "fes2022_tide_train_std_m": 0.1722,
+      "demeaned_train_std_m": 0.1928
+    },
+    {
+      "region": "southeast_australia",
+      "fes_node": [
+        -34.47,
+        150.91
+      ],
+      "reference_anchor": [
+        -34.5,
+        150.87
+      ],
+      "node_to_anchor_km": 5.0,
+      "anchor_status": "regional/FES node anchor; gauge identity not independently verified in repo",
+      "train_rows": 70137,
+      "train_valid_rows": 70137,
+      "train_missing_fraction": 0.0,
+      "residual_train_min_m": 0.623,
+      "residual_train_max_m": 1.407,
+      "fes2022_tide_train_std_m": 0.3895,
+      "demeaned_train_std_m": 0.0959
+    },
+    {
+      "region": "thames_north_sea",
+      "fes_node": [
+        51.5,
+        0.0
+      ],
+      "reference_anchor": [
+        51.51,
+        0.81
+      ],
+      "node_to_anchor_km": 56.1,
+      "anchor_status": "in-repository gauge/station coordinate",
+      "train_rows": 70137,
+      "train_valid_rows": 68071,
+      "train_missing_fraction": 0.029456634871751,
+      "residual_train_min_m": -0.0232,
+      "residual_train_max_m": 6.1236,
+      "fes2022_tide_train_std_m": 1.4079,
+      "demeaned_train_std_m": 0.5487
+    }
+  ],
+  "analysis": "retrospective / exploratory; no prospective claim",
+  "input_sha256": {
+    "p5_4_target_datum_audit.json": "9657b16e7e179a87e6a9db22382e5d4736b31999101c1c84abaee767078e74c0"
+  }
+}

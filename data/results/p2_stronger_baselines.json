@@ -1,0 +1,1789 @@
+{
+ "evaluation": "P2.1 stronger baselines (persistence / linear ridge / LightGBM) on the primary-2024 protocol, two contrasting regions, validation-only budget calibration",
+ "regions": [
+  "south_atlantic_charleston",
+  "thames_north_sea"
+ ],
+ "region_rationale": "Charleston = best-powered US west-Atlantic event set; Thames = European shelf regime with the historical reversal anomaly",
+ "budget_rules": "validation-only hyper-parameter selection on a small declared grid; test scored once per selected configuration; CPU-only; no dataset expansion",
+ "regions_out": {
+  "south_atlantic_charleston": {
+   "baselines": {
+    "persistence": {
+     "val_all_window_mae_m": 0.17381474375724792,
+     "test": {
+      "EP-0_event_span_unit_mae": {
+       "status": "EVALUATED",
+       "n_windows": 2187,
+       "n_units": 13,
+       "coverage": 1.0,
+       "unit_mae_m": 0.22132547628367333,
+       "per_unit_mae": [
+        {
+         "event_id": -14,
+         "n_windows": 338,
+         "mae_m": 0.15775219461268927
+        },
+        {
+         "event_id": -13,
+         "n_windows": 27,
+         "mae_m": 0.16582995929099895
+        },
+        {
+         "event_id": -12,
+         "n_windows": 933,
+         "mae_m": 0.14746086356117283
+        },
+        {
+         "event_id": -11,
+         "n_windows": 75,
+         "mae_m": 0.13818614363670348
+        },
+        {
+         "event_id": -10,
+         "n_windows": 3,
+         "mae_m": 0.3403732379277547
+        },
+        {
+         "event_id": -9,
+         "n_windows": 2,
+         "mae_m": 0.2853314280509949
+        },
+        {
+         "event_id": -8,
+         "n_windows": 2,
+         "mae_m": 0.3084438741207123
+        },
+        {
+         "event_id": -7,
+         "n_windows": 126,
+         "mae_m": 0.1715375009391989
+        },
+        {
+         "event_id": -6,
+         "n_windows": 263,
+         "mae_m": 0.18382090313126379
+        },
+        {
+         "event_id": -5,
+         "n_windows": 2,
+         "mae_m": 0.32810816168785095
+        },
+        {
+         "event_id": -4,
+         "n_windows": 64,
+         "mae_m": 0.18637359514832497
+        },
+        {
+         "event_id": -3,
+         "n_windows": 176,
+         "mae_m": 0.17863272803581573
+        },
+        {
+         "event_id": -2,
+         "n_windows": 176,
+         "mae_m": 0.2853806015442718
+        }
+       ]
+      },
+      "EP-1A_pre_onset": {
+       "status": "EVALUATED",
+       "n_windows": 852,
+       "n_units": 12,
+       "coverage": 0.9230769230769231,
+       "unit_mae_m": 0.1922361144682331,
+       "per_unit_mae": [
+        {
+         "event_id": -14,
+         "n_windows": 71,
+         "mae_m": 0.18141393741251718
+        },
+        {
+         "event_id": -13,
+         "n_windows": 71,
+         "mae_m": 0.1381386064097915
+        },
+        {
+         "event_id": -12,
+         "n_windows": 71,
+         "mae_m": 0.20090446652660907
+        },
+        {
+         "event_id": -11,
+         "n_windows": 71,
+         "mae_m": 0.1744686366176941
+        },
+        {
+         "event_id": -10,
+         "n_windows": 71,
+         "mae_m": 0.22095713061346134
+        },
+        {
+         "event_id": -9,
+         "n_windows": 71,
+         "mae_m": 0.20429030438544046
+        },
+        {
+         "event_id": -8,
+         "n_windows": 71,
+         "mae_m": 0.20100003103135336
+        },
+        {
+         "event_id": -7,
+         "n_windows": 71,
+         "mae_m": 0.18217599601812764
+        },
+        {
+         "event_id": -6,
+         "n_windows": 71,
+         "mae_m": 0.2338519616865776
+        },
+        {
+         "event_id": -5,
+         "n_windows": 71,
+         "mae_m": 0.1742689200270344
+        },
+        {
+         "event_id": -4,
+         "n_windows": 71,
+         "mae_m": 0.12713972258735712
+        },
+        {
+         "event_id": -3,
+         "n_windows": 71,
+         "mae_m": 0.2682236603028338
+        }
+       ]
+      },
+      "EP-1B_pre_peak": {
+       "status": "EVALUATED",
+       "n_windows": 6745,
+       "n_units": 13,
+       "coverage": 1.0,
+       "unit_mae_m": 0.18469287257604958,
+       "per_unit_mae": [
+        {
+         "event_id": -14,
+         "n_windows": 607,
+         "mae_m": 0.15206677413850875
+        },
+        {
+         "event_id": -13,
+         "n_windows": 210,
+         "mae_m": 0.14676814778220085
+        },
+        {
+         "event_id": -12,
+         "n_windows": 813,
+         "mae_m": 0.15699790957925652
+        },
+        {
+         "event_id": -11,
+         "n_windows": 371,
+         "mae_m": 0.16444413847920067
+        },
+        {
+         "event_id": -10,
+         "n_windows": 222,
+         "mae_m": 0.18821981092831036
+        },
+        {
+         "event_id": -9,
+         "n_windows": 607,
+         "mae_m": 0.1723188519158709
+        },
+        {
+         "event_id": -8,
+         "n_windows": 446,
+         "mae_m": 0.16555650542268838
+        },
+        {
+         "event_id": -7,
+         "n_windows": 409,
+         "mae_m": 0.17551276953048403
+        },
+        {
+         "event_id": -6,
+         "n_windows": 669,
+         "mae_m": 0.1882484917638904
+        },
+        {
+         "event_id": -5,
+         "n_windows": 583,
+         "mae_m": 0.20145585018611076
+        },
+        {
+         "event_id": -4,
+         "n_windows": 1154,
+         "mae_m": 0.18604008907022881
+        },
+        {
+         "event_id": -3,
+         "n_windows": 558,
+         "mae_m": 0.2032814212944559
+        },
+        {
+         "event_id": -2,
+         "n_windows": 96,
+         "mae_m": 0.3000965833974381
+        }
+       ]
+      },
+      "EP-2_peak": {
+       "status": "EVALUATED",
+       "n_windows": 398,
+       "n_units": 13,
+       "coverage": 1.0,
+       "peak_magnitude_error_m": 0.2444998012339385,
+       "peak_timing_error_signed_h": -14.807692307692308,
+       "peak_timing_error_abs_h": 14.807692307692308
+      },
+      "EP-3_all_window": {
+       "status": "EVALUATED",
+       "n_windows": 8601,
+       "mae_m": 0.17622444033622742,
+       "rmse_m": 0.22238974273204803
+      },
+      "EP-4_lead_time": {
+       "EP-0": {
+        "n_windows": 2187,
+        "mae_by_horizon_m": {
+         "6h": 0.17718441784381866,
+         "12h": 0.08421266824007034,
+         "24h": 0.11587335914373398,
+         "48h": 0.16717371344566345,
+         "72h": 0.19041447341442108
+        }
+       },
+       "EP-1A": {
+        "n_windows": 852,
+        "mae_by_horizon_m": {
+         "6h": 0.19947679340839386,
+         "12h": 0.09245489537715912,
+         "24h": 0.12697243690490723,
+         "48h": 0.18385633826255798,
+         "72h": 0.21688531339168549
+        }
+       },
+       "EP-1B": {
+        "n_windows": 6745,
+        "mae_by_horizon_m": {
+         "6h": 0.21345093846321106,
+         "12h": 0.07978207617998123,
+         "24h": 0.10693205893039703,
+         "48h": 0.15399587154388428,
+         "72h": 0.18319711089134216
+        }
+       },
+       "EP-2": {
+        "n_windows": 398,
+        "mae_by_horizon_m": {
+         "6h": 0.1998804211616516,
+         "12h": 0.12967976927757263,
+         "24h": 0.1872023195028305,
+         "48h": 0.22112871706485748,
+         "72h": 0.21623878180980682
+        }
+       }
+      },
+      "EP-5_exceedance_detection": {
+       "status": "EVALUATED",
+       "threshold_train_q95_m": 0.48154354095458984,
+       "definition": "POSITIVE storm-surge residual exceedance (direction-aware); window-level; magnitude-only diagnostics live in EP-3",
+       "n_windows": 8601,
+       "n_observed_exceedance": 4030,
+       "n_predicted_exceedance": 656,
+       "true_positive": 636,
+       "false_positive": 20,
+       "false_negative": 3394,
+       "precision": 0.9695121951219512,
+       "recall": 0.15781637717121588,
+       "false_alarm_ratio": 0.03048780487804878
+      }
+     }
+    },
+    "linear_ridge": {
+     "calibration": {
+      "selected_alpha": 10.0,
+      "selected_val_mae_m": 0.09350080788135529,
+      "grid": [
+       {
+        "alpha": 0.001,
+        "val_all_window_mae_m": 0.09350401163101196
+       },
+       {
+        "alpha": 0.01,
+        "val_all_window_mae_m": 0.09350398927927017
+       },
+       {
+        "alpha": 0.1,
+        "val_all_window_mae_m": 0.09350398927927017
+       },
+       {
+        "alpha": 1.0,
+        "val_all_window_mae_m": 0.09350359439849854
+       },
+       {
+        "alpha": 10.0,
+        "val_all_window_mae_m": 0.09350080788135529
+       },
+       {
+        "alpha": 100.0,
+        "val_all_window_mae_m": 0.09351208060979843
+       }
+      ]
+     },
+     "fit_seconds": 4.1,
+     "test": {
+      "EP-0_event_span_unit_mae": {
+       "status": "EVALUATED",
+       "n_windows": 2187,
+       "n_units": 13,
+       "coverage": 1.0,
+       "unit_mae_m": 0.09240125171999855,
+       "per_unit_mae": [
+        {
+         "event_id": -14,
+         "n_windows": 338,
+         "mae_m": 0.0907580929439096
+        },
+        {
+         "event_id": -13,
+         "n_windows": 27,
+         "mae_m": 0.062271384729279414
+        },
+        {
+         "event_id": -12,
+         "n_windows": 933,
+         "mae_m": 0.10724091975842898
+        },
+        {
+         "event_id": -11,
+         "n_windows": 75,
+         "mae_m": 0.06801137735446294
+        },
+        {
+         "event_id": -10,
+         "n_windows": 3,
+         "mae_m": 0.0928709680835406
+        },
+        {
+         "event_id": -9,
+         "n_windows": 2,
+         "mae_m": 0.050921181216835976
+        },
+        {
+         "event_id": -8,
+         "n_windows": 2,
+         "mae_m": 0.04185015521943569
+        },
+        {
+         "event_id": -7,
+         "n_windows": 126,
+         "mae_m": 0.07317132148004714
+        },
+        {
+         "event_id": -6,
+         "n_windows": 263,
+         "mae_m": 0.10551439160516507
+        },
+        {
+         "event_id": -5,
+         "n_windows": 2,
+         "mae_m": 0.0604998841881752
+        },
+        {
+         "event_id": -4,
+         "n_windows": 64,
+         "mae_m": 0.11019068397581577
+        },
+        {
+         "event_id": -3,
+         "n_windows": 176,
+         "mae_m": 0.13759105716069991
+        },
+        {
+         "event_id": -2,
+         "n_windows": 176,
+         "mae_m": 0.20032485464418476
+        }
+       ]
+      },
+      "EP-1A_pre_onset": {
+       "status": "EVALUATED",
+       "n_windows": 852,
+       "n_units": 12,
+       "coverage": 0.9230769230769231,
+       "unit_mae_m": 0.1316034766220151,
+       "per_unit_mae": [
+        {
+         "event_id": -14,
+         "n_windows": 71,
+         "mae_m": 0.1648390115776532
+        },
+        {
+         "event_id": -13,
+         "n_windows": 71,
+         "mae_m": 0.09320648408062021
+        },
+        {
+         "event_id": -12,
+         "n_windows": 71,
+         "mae_m": 0.18330964372611383
+        },
+        {
+         "event_id": -11,
+         "n_windows": 71,
+         "mae_m": 0.12987891348524833
+        },
+        {
+         "event_id": -10,
+         "n_windows": 71,
+         "mae_m": 0.1618961469388344
+        },
+        {
+         "event_id": -9,
+         "n_windows": 71,
+         "mae_m": 0.1192461511408779
+        },
+        {
+         "event_id": -8,
+         "n_windows": 71,
+         "mae_m": 0.10764111588958283
+        },
+        {
+         "event_id": -7,
+         "n_windows": 71,
+         "mae_m": 0.07574177627832117
+        },
+        {
+         "event_id": -6,
+         "n_windows": 71,
+         "mae_m": 0.13982503661807155
+        },
+        {
+         "event_id": -5,
+         "n_windows": 71,
+         "mae_m": 0.11000125393481322
+        },
+        {
+         "event_id": -4,
+         "n_windows": 71,
+         "mae_m": 0.12263285725469321
+        },
+        {
+         "event_id": -3,
+         "n_windows": 71,
+         "mae_m": 0.17102332853935134
+        }
+       ]
+      },
+      "EP-1B_pre_peak": {
+       "status": "EVALUATED",
+       "n_windows": 6745,
+       "n_units": 13,
+       "coverage": 1.0,
+       "unit_mae_m": 0.10219161675882817,
+       "per_unit_mae": [
+        {
+         "event_id": -14,
+         "n_windows": 607,
+         "mae_m": 0.0923551196075939
+        },
+        {
+         "event_id": -13,
+         "n_windows": 210,
+         "mae_m": 0.09760636777750083
+        },
+        {
+         "event_id": -12,
+         "n_windows": 813,
+         "mae_m": 0.10072664512369466
+        },
+        {
+         "event_id": -11,
+         "n_windows": 371,
+         "mae_m": 0.090889720843648
+        },
+        {
+         "event_id": -10,
+         "n_windows": 222,
+         "mae_m": 0.1054535143178057
+        },
+        {
+         "event_id": -9,
+         "n_windows": 607,
+         "mae_m": 0.06663274465211631
+        },
+        {
+         "event_id": -8,
+         "n_windows": 446,
+         "mae_m": 0.0745731095278076
+        },
+        {
+         "event_id": -7,
+         "n_windows": 409,
+         "mae_m": 0.060719488999262126
+        },
+        {
+         "event_id": -6,
+         "n_windows": 669,
+         "mae_m": 0.08731360597917406
+        },
+        {
+         "event_id": -5,
+         "n_windows": 583,
+         "mae_m": 0.1025010667913825
+        },
+        {
+         "event_id": -4,
+         "n_windows": 1154,
+         "mae_m": 0.09957068985363587
+        },
+        {
+         "event_id": -3,
+         "n_windows": 558,
+         "mae_m": 0.11836457211110327
+        },
+        {
+         "event_id": -2,
+         "n_windows": 96,
+         "mae_m": 0.23178437228004137
+        }
+       ]
+      },
+      "EP-2_peak": {
+       "status": "EVALUATED",
+       "n_windows": 398,
+       "n_units": 13,
+       "coverage": 1.0,
+       "peak_magnitude_error_m": 0.11965917461120748,
+       "peak_timing_error_signed_h": -8.147130647130647,
+       "peak_timing_error_abs_h": 8.97832722832723
+      },
+      "EP-3_all_window": {
+       "status": "EVALUATED",
+       "n_windows": 8601,
+       "mae_m": 0.09486332535743713,
+       "rmse_m": 0.12924592196941376
+      },
+      "EP-4_lead_time": {
+       "EP-0": {
+        "n_windows": 2187,
+        "mae_by_horizon_m": {
+         "6h": 0.06513895839452744,
+         "12h": 0.07554963231086731,
+         "24h": 0.10076621919870377,
+         "48h": 0.12831184267997742,
+         "72h": 0.13864387571811676
+        }
+       },
+       "EP-1A": {
+        "n_windows": 852,
+        "mae_by_horizon_m": {
+         "6h": 0.0621735155582428,
+         "12h": 0.08157051354646683,
+         "24h": 0.11712481826543808,
+         "48h": 0.15819889307022095,
+         "72h": 0.16280588507652283
+        }
+       },
+       "EP-1B": {
+        "n_windows": 6745,
+        "mae_by_horizon_m": {
+         "6h": 0.05521170422434807,
+         "12h": 0.06565965712070465,
+         "24h": 0.0869145542383194,
+         "48h": 0.10880006849765778,
+         "72h": 0.11584027111530304
+        }
+       },
+       "EP-2": {
+        "n_windows": 398,
+        "mae_by_horizon_m": {
+         "6h": 0.09048481285572052,
+         "12h": 0.12319286912679672,
+         "24h": 0.1732640266418457,
+         "48h": 0.191607266664505,
+         "72h": 0.16442269086837769
+        }
+       }
+      },
+      "EP-5_exceedance_detection": {
+       "status": "EVALUATED",
+       "threshold_train_q95_m": 0.48154354095458984,
+       "definition": "POSITIVE storm-surge residual exceedance (direction-aware); window-level; magnitude-only diagnostics live in EP-3",
+       "n_windows": 8601,
+       "n_observed_exceedance": 4030,
+       "n_predicted_exceedance": 1873,
+       "true_positive": 1799,
+       "false_positive": 74,
+       "false_negative": 2231,
+       "precision": 0.9604911906033102,
+       "recall": 0.4464019851116625,
+       "false_alarm_ratio": 0.039508809396689805
+      }
+     }
+    },
+    "lightgbm": {
+     "calibration": {
+      "selected": {
+       "num_leaves": 31,
+       "n_estimators": 800
+      },
+      "selected_val_mae_m": 0.10080548295178429,
+      "grid": [
+       {
+        "num_leaves": 31,
+        "n_estimators": 300,
+        "val_all_window_mae_m": 0.10646318822146317
+       },
+       {
+        "num_leaves": 31,
+        "n_estimators": 800,
+        "val_all_window_mae_m": 0.10080548295178429
+       }
+      ]
+     },
+     "fit_seconds": 119.2,
+     "test": {
+      "EP-0_event_span_unit_mae": {
+       "status": "EVALUATED",
+       "n_windows": 2187,
+       "n_units": 13,
+       "coverage": 1.0,
+       "unit_mae_m": 0.10109361324717721,
+       "per_unit_mae": [
+        {
+         "event_id": -14,
+         "n_windows": 338,
+         "mae_m": 0.10294586594730903
+        },
+        {
+         "event_id": -13,
+         "n_windows": 27,
+         "mae_m": 0.07281100901730218
+        },
+        {
+         "event_id": -12,
+         "n_windows": 933,
+         "mae_m": 0.09892757553023242
+        },
+        {
+         "event_id": -11,
+         "n_windows": 75,
+         "mae_m": 0.0805064537318589
+        },
+        {
+         "event_id": -10,
+         "n_windows": 3,
+         "mae_m": 0.07693266353970935
+        },
+        {
+         "event_id": -9,
+         "n_windows": 2,
+         "mae_m": 0.07823651907785922
+        },
+        {
+         "event_id": -8,
+         "n_windows": 2,
+         "mae_m": 0.06926885369736407
+        },
+        {
+         "event_id": -7,
+         "n_windows": 126,
+         "mae_m": 0.08750658179317237
+        },
+        {
+         "event_id": -6,
+         "n_windows": 263,
+         "mae_m": 0.11281261581125625
+        },
+        {
+         "event_id": -5,
+         "n_windows": 2,
+         "mae_m": 0.07399505210506888
+        },
+        {
+         "event_id": -4,
+         "n_windows": 64,
+         "mae_m": 0.12317155017579494
+        },
+        {
+         "event_id": -3,
+         "n_windows": 176,
+         "mae_m": 0.13791382547927622
+        },
+        {
+         "event_id": -2,
+         "n_windows": 176,
+         "mae_m": 0.19918840630709986
+        }
+       ]
+      },
+      "EP-1A_pre_onset": {
+       "status": "EVALUATED",
+       "n_windows": 852,
+       "n_units": 12,
+       "coverage": 0.9230769230769231,
+       "unit_mae_m": 0.13750579839863464,
+       "per_unit_mae": [
+        {
+         "event_id": -14,
+         "n_windows": 71,
+         "mae_m": 0.1743982367333718
+        },
+        {
+         "event_id": -13,
+         "n_windows": 71,
+         "mae_m": 0.10243908926543172
+        },
+        {
+         "event_id": -12,
+         "n_windows": 71,
+         "mae_m": 0.19329988091000228
+        },
+        {
+         "event_id": -11,
+         "n_windows": 71,
+         "mae_m": 0.14480327719429698
+        },
+        {
+         "event_id": -10,
+         "n_windows": 71,
+         "mae_m": 0.16408759744955323
+        },
+        {
+         "event_id": -9,
+         "n_windows": 71,
+         "mae_m": 0.13160096334099725
+        },
+        {
+         "event_id": -8,
+         "n_windows": 71,
+         "mae_m": 0.11948371942725534
+        },
+        {
+         "event_id": -7,
+         "n_windows": 71,
+         "mae_m": 0.08803946593786868
+        },
+        {
+         "event_id": -6,
+         "n_windows": 71,
+         "mae_m": 0.131625079652429
+        },
+        {
+         "event_id": -5,
+         "n_windows": 71,
+         "mae_m": 0.11239196850049829
+        },
+        {
+         "event_id": -4,
+         "n_windows": 71,
+         "mae_m": 0.1280626983541621
+        },
+        {
+         "event_id": -3,
+         "n_windows": 71,
+         "mae_m": 0.15983760401774882
+        }
+       ]
+      },
+      "EP-1B_pre_peak": {
+       "status": "EVALUATED",
+       "n_windows": 6745,
+       "n_units": 13,
+       "coverage": 1.0,
+       "unit_mae_m": 0.10848688729663626,
+       "per_unit_mae": [
+        {
+         "event_id": -14,
+         "n_windows": 607,
+         "mae_m": 0.10173733412500209
+        },
+        {
+         "event_id": -13,
+         "n_windows": 210,
+         "mae_m": 0.10812244111586461
+        },
+        {
+         "event_id": -12,
+         "n_windows": 813,
+         "mae_m": 0.1025996956897276
+        },
+        {
+         "event_id": -11,
+         "n_windows": 371,
+         "mae_m": 0.09337686108347637
+        },
+        {
+         "event_id": -10,
+         "n_windows": 222,
+         "mae_m": 0.10387732844251538
+        },
+        {
+         "event_id": -9,
+         "n_windows": 607,
+         "mae_m": 0.07424884100439283
+        },
+        {
+         "event_id": -8,
+         "n_windows": 446,
+         "mae_m": 0.08451391386261357
+        },
+        {
+         "event_id": -7,
+         "n_windows": 409,
+         "mae_m": 0.07174019958654645
+        },
+        {
+         "event_id": -6,
+         "n_windows": 669,
+         "mae_m": 0.09114228250396497
+        },
+        {
+         "event_id": -5,
+         "n_windows": 583,
+         "mae_m": 0.11093785154188553
+        },
+        {
+         "event_id": -4,
+         "n_windows": 1154,
+         "mae_m": 0.10630542540670539
+        },
+        {
+         "event_id": -3,
+         "n_windows": 558,
+         "mae_m": 0.12676840202957582
+        },
+        {
+         "event_id": -2,
+         "n_windows": 96,
+         "mae_m": 0.23495895846400097
+        }
+       ]
+      },
+      "EP-2_peak": {
+       "status": "EVALUATED",
+       "n_windows": 398,
+       "n_units": 13,
+       "coverage": 1.0,
+       "peak_magnitude_error_m": 0.19030514467885656,
+       "peak_timing_error_signed_h": -9.285103785103784,
+       "peak_timing_error_abs_h": 9.285103785103784
+      },
+      "EP-3_all_window": {
+       "status": "EVALUATED",
+       "n_windows": 8601,
+       "mae_m": 0.1002872116115394,
+       "rmse_m": 0.1338658851599501
+      },
+      "EP-4_lead_time": {
+       "EP-0": {
+        "n_windows": 2187,
+        "mae_by_horizon_m": {
+         "6h": 0.07377484715593136,
+         "12h": 0.08003235893003625,
+         "24h": 0.10138439415361612,
+         "48h": 0.12561605672264478,
+         "72h": 0.13605604946551692
+        }
+       },
+       "EP-1A": {
+        "n_windows": 852,
+        "mae_by_horizon_m": {
+         "6h": 0.07617096568708265,
+         "12h": 0.08708089295063566,
+         "24h": 0.11726705913206754,
+         "48h": 0.16065486201125262,
+         "72h": 0.1663209038885519
+        }
+       },
+       "EP-1B": {
+        "n_windows": 6745,
+        "mae_by_horizon_m": {
+         "6h": 0.06676337378862232,
+         "12h": 0.07377657393531122,
+         "24h": 0.09086800017865082,
+         "48h": 0.11261103787661743,
+         "72h": 0.11927205687766254
+        }
+       },
+       "EP-2": {
+        "n_windows": 398,
+        "mae_by_horizon_m": {
+         "6h": 0.10393946321666679,
+         "12h": 0.11994838983325962,
+         "24h": 0.16682125589432112,
+         "48h": 0.1870309908972302,
+         "72h": 0.1684753280758244
+        }
+       }
+      },
+      "EP-5_exceedance_detection": {
+       "status": "EVALUATED",
+       "threshold_train_q95_m": 0.48154354095458984,
+       "definition": "POSITIVE storm-surge residual exceedance (direction-aware); window-level; magnitude-only diagnostics live in EP-3",
+       "n_windows": 8601,
+       "n_observed_exceedance": 4030,
+       "n_predicted_exceedance": 1107,
+       "true_positive": 1095,
+       "false_positive": 12,
+       "false_negative": 2935,
+       "precision": 0.989159891598916,
+       "recall": 0.271712158808933,
+       "false_alarm_ratio": 0.01084010840108401
+      }
+     }
+    }
+   },
+   "comparisons_vs_A0": [
+    {
+     "status": "EVALUATED",
+     "endpoint": "EP-0",
+     "n_units": 13,
+     "unit_mae_a_m": 0.22132547628367322,
+     "unit_mae_b_m": 0.11509293228673705,
+     "delta_m": -0.10623254399693624,
+     "relative_pct": -47.998335203299334,
+     "ci95_low_m": -0.16365846277793467,
+     "ci95_high_m": -0.0542330465044639,
+     "leave_one_event_out_delta_m_range": [
+      -0.11732595290275072,
+      -0.09206133469881779
+     ],
+     "bootstrap_B": 2000,
+     "rng_seed": 1362804652,
+     "baseline": "persistence",
+     "region": "south_atlantic_charleston",
+     "note": "A=baseline, B=A0 (gru seed42 anchor); delta_m = A0 - baseline, positive = A0 worse than baseline"
+    },
+    {
+     "status": "EVALUATED",
+     "endpoint": "EP-0",
+     "n_units": 13,
+     "unit_mae_a_m": 0.09240125171999855,
+     "unit_mae_b_m": 0.11509293228673705,
+     "delta_m": 0.022691680566738502,
+     "relative_pct": 24.557763173490976,
+     "ci95_low_m": 0.008048282180944282,
+     "ci95_high_m": 0.0378987286604498,
+     "leave_one_event_out_delta_m_range": [
+      0.018921817801637257,
+      0.025390432003390122
+     ],
+     "bootstrap_B": 2000,
+     "rng_seed": 1362804653,
+     "baseline": "linear_ridge",
+     "region": "south_atlantic_charleston",
+     "note": "A=baseline, B=A0 (gru seed42 anchor); delta_m = A0 - baseline, positive = A0 worse than baseline"
+    },
+    {
+     "status": "EVALUATED",
+     "endpoint": "EP-0",
+     "n_units": 13,
+     "unit_mae_a_m": 0.10109361324717721,
+     "unit_mae_b_m": 0.11509293228673705,
+     "delta_m": 0.01399931903955984,
+     "relative_pct": 13.847876824158064,
+     "ci95_low_m": -0.0032062684385726885,
+     "ci95_high_m": 0.031326615582418754,
+     "leave_one_event_out_delta_m_range": [
+      0.00953199017374173,
+      0.0182585985554406
+     ],
+     "bootstrap_B": 2000,
+     "rng_seed": 1362804654,
+     "baseline": "lightgbm",
+     "region": "south_atlantic_charleston",
+     "note": "A=baseline, B=A0 (gru seed42 anchor); delta_m = A0 - baseline, positive = A0 worse than baseline"
+    }
+   ]
+  },
+  "thames_north_sea": {
+   "baselines": {
+    "persistence": {
+     "val_all_window_mae_m": 0.6479281187057495,
+     "test": {
+      "EP-0_event_span_unit_mae": {
+       "status": "EVALUATED",
+       "n_windows": 4422,
+       "n_units": 8,
+       "coverage": 1.0,
+       "unit_mae_m": 0.7241259988506439,
+       "per_unit_mae": [
+        {
+         "event_id": -11,
+         "n_windows": 164,
+         "mae_m": 0.8358926064357525
+        },
+        {
+         "event_id": -10,
+         "n_windows": 585,
+         "mae_m": 0.7354265978703132
+        },
+        {
+         "event_id": -9,
+         "n_windows": 1573,
+         "mae_m": 0.6013191681679692
+        },
+        {
+         "event_id": -8,
+         "n_windows": 2,
+         "mae_m": 0.7185875475406647
+        },
+        {
+         "event_id": -6,
+         "n_windows": 196,
+         "mae_m": 0.5742355971312036
+        },
+        {
+         "event_id": -5,
+         "n_windows": 1,
+         "mae_m": 0.8948001861572266
+        },
+        {
+         "event_id": -4,
+         "n_windows": 1065,
+         "mae_m": 0.6842726924050022
+        },
+        {
+         "event_id": -3,
+         "n_windows": 836,
+         "mae_m": 0.7484735950970194
+        }
+       ]
+      },
+      "EP-1A_pre_onset": {
+       "status": "EVALUATED",
+       "n_windows": 462,
+       "n_units": 7,
+       "coverage": 0.875,
+       "unit_mae_m": 0.6062660130103535,
+       "per_unit_mae": [
+        {
+         "event_id": -11,
+         "n_windows": 71,
+         "mae_m": 0.6503799490525689
+        },
+        {
+         "event_id": -10,
+         "n_windows": 71,
+         "mae_m": 0.5373369446942504
+        },
+        {
+         "event_id": -9,
+         "n_windows": 36,
+         "mae_m": 0.656145465042856
+        },
+        {
+         "event_id": -8,
+         "n_windows": 71,
+         "mae_m": 0.510983946037964
+        },
+        {
+         "event_id": -6,
+         "n_windows": 71,
+         "mae_m": 0.5196442923075716
+        },
+        {
+         "event_id": -5,
+         "n_windows": 71,
+         "mae_m": 0.6111115141653679
+        },
+        {
+         "event_id": -4,
+         "n_windows": 71,
+         "mae_m": 0.7582599797718962
+        }
+       ]
+      },
+      "EP-1B_pre_peak": {
+       "status": "EVALUATED",
+       "n_windows": 4339,
+       "n_units": 9,
+       "coverage": 1.125,
+       "unit_mae_m": 0.6226717654582377,
+       "per_unit_mae": [
+        {
+         "event_id": -11,
+         "n_windows": 271,
+         "mae_m": 0.6898821117253321
+        },
+        {
+         "event_id": -10,
+         "n_windows": 793,
+         "mae_m": 0.6781164923727437
+        },
+        {
+         "event_id": -9,
+         "n_windows": 193,
+         "mae_m": 0.5943718046104353
+        },
+        {
+         "event_id": -8,
+         "n_windows": 156,
+         "mae_m": 0.49881070871383715
+        },
+        {
+         "event_id": -7,
+         "n_windows": 214,
+         "mae_m": 0.5272102931114001
+        },
+        {
+         "event_id": -6,
+         "n_windows": 1054,
+         "mae_m": 0.5816684668102572
+        },
+        {
+         "event_id": -5,
+         "n_windows": 184,
+         "mae_m": 0.5767169461950011
+        },
+        {
+         "event_id": -4,
+         "n_windows": 775,
+         "mae_m": 0.6916726082371127
+        },
+        {
+         "event_id": -3,
+         "n_windows": 699,
+         "mae_m": 0.76559645734802
+        }
+       ]
+      },
+      "EP-2_peak": {
+       "status": "EVALUATED",
+       "n_windows": 210,
+       "n_units": 5,
+       "coverage": 0.625,
+       "peak_magnitude_error_m": 0.9677084298360915,
+       "peak_timing_error_signed_h": -20.5,
+       "peak_timing_error_abs_h": 20.5
+      },
+      "EP-3_all_window": {
+       "status": "EVALUATED",
+       "n_windows": 6968,
+       "mae_m": 0.6412630081176758,
+       "rmse_m": 0.7978745102882385
+      },
+      "EP-4_lead_time": {
+       "EP-0": {
+        "n_windows": 4422,
+        "mae_by_horizon_m": {
+         "6h": 0.9357964396476746,
+         "12h": 0.2746240198612213,
+         "24h": 0.34964698553085327,
+         "48h": 0.46986454725265503,
+         "72h": 0.601807177066803
+        }
+       },
+       "EP-1A": {
+        "n_windows": 462,
+        "mae_by_horizon_m": {
+         "6h": 0.8615483641624451,
+         "12h": 0.17957982420921326,
+         "24h": 0.22309519350528717,
+         "48h": 0.36275821924209595,
+         "72h": 0.5113329887390137
+        }
+       },
+       "EP-1B": {
+        "n_windows": 4339,
+        "mae_by_horizon_m": {
+         "6h": 0.9192939400672913,
+         "12h": 0.2377604991197586,
+         "24h": 0.31097057461738586,
+         "48h": 0.4472563862800598,
+         "72h": 0.5909551978111267
+        }
+       },
+       "EP-2": {
+        "n_windows": 210,
+        "mae_by_horizon_m": {
+         "6h": 0.9837052226066589,
+         "12h": 0.3694755434989929,
+         "24h": 0.5311843156814575,
+         "48h": 0.5386720299720764,
+         "72h": 0.6666668057441711
+        }
+       }
+      },
+      "EP-5_exceedance_detection": {
+       "status": "EVALUATED",
+       "threshold_train_q95_m": 3.9016201496124268,
+       "definition": "POSITIVE storm-surge residual exceedance (direction-aware); window-level; magnitude-only diagnostics live in EP-3",
+       "n_windows": 6968,
+       "n_observed_exceedance": 5660,
+       "n_predicted_exceedance": 585,
+       "true_positive": 566,
+       "false_positive": 19,
+       "false_negative": 5094,
+       "precision": 0.9675213675213675,
+       "recall": 0.1,
+       "false_alarm_ratio": 0.03247863247863248
+      }
+     }
+    },
+    "linear_ridge": {
+     "calibration": {
+      "selected_alpha": 0.001,
+      "selected_val_mae_m": 0.21299418807029724,
+      "grid": [
+       {
+        "alpha": 0.001,
+        "val_all_window_mae_m": 0.21299418807029724
+       },
+       {
+        "alpha": 0.01,
+        "val_all_window_mae_m": 0.2129943072795868
+       },
+       {
+        "alpha": 0.1,
+        "val_all_window_mae_m": 0.21299508213996887
+       },
+       {
+        "alpha": 1.0,
+        "val_all_window_mae_m": 0.21300289034843445
+       },
+       {
+        "alpha": 10.0,
+        "val_all_window_mae_m": 0.21307994425296783
+       },
+       {
+        "alpha": 100.0,
+        "val_all_window_mae_m": 0.21371595561504364
+       }
+      ]
+     },
+     "fit_seconds": 0.8,
+     "test": {
+      "EP-0_event_span_unit_mae": {
+       "status": "EVALUATED",
+       "n_windows": 4422,
+       "n_units": 8,
+       "coverage": 1.0,
+       "unit_mae_m": 0.2270649771688038,
+       "per_unit_mae": [
+        {
+         "event_id": -11,
+         "n_windows": 164,
+         "mae_m": 0.4172807284971563
+        },
+        {
+         "event_id": -10,
+         "n_windows": 585,
+         "mae_m": 0.31193145123811866
+        },
+        {
+         "event_id": -9,
+         "n_windows": 1573,
+         "mae_m": 0.21013408334237788
+        },
+        {
+         "event_id": -8,
+         "n_windows": 2,
+         "mae_m": 0.13175198435783386
+        },
+        {
+         "event_id": -6,
+         "n_windows": 196,
+         "mae_m": 0.12041161540059411
+        },
+        {
+         "event_id": -5,
+         "n_windows": 1,
+         "mae_m": 0.08406950533390045
+        },
+        {
+         "event_id": -4,
+         "n_windows": 1065,
+         "mae_m": 0.22771740488603082
+        },
+        {
+         "event_id": -3,
+         "n_windows": 836,
+         "mae_m": 0.31322304429441833
+        }
+       ]
+      },
+      "EP-1A_pre_onset": {
+       "status": "EVALUATED",
+       "n_windows": 462,
+       "n_units": 7,
+       "coverage": 0.875,
+       "unit_mae_m": 0.14276262794648562,
+       "per_unit_mae": [
+        {
+         "event_id": -11,
+         "n_windows": 71,
+         "mae_m": 0.16136704364293059
+        },
+        {
+         "event_id": -10,
+         "n_windows": 71,
+         "mae_m": 0.1656211343869357
+        },
+        {
+         "event_id": -9,
+         "n_windows": 36,
+         "mae_m": 0.17210603919294146
+        },
+        {
+         "event_id": -8,
+         "n_windows": 71,
+         "mae_m": 0.12849884595669492
+        },
+        {
+         "event_id": -6,
+         "n_windows": 71,
+         "mae_m": 0.12412852489612472
+        },
+        {
+         "event_id": -5,
+         "n_windows": 71,
+         "mae_m": 0.09784399592120882
+        },
+        {
+         "event_id": -4,
+         "n_windows": 71,
+         "mae_m": 0.1497728116285633
+        }
+       ]
+      },
+      "EP-1B_pre_peak": {
+       "status": "EVALUATED",
+       "n_windows": 4339,
+       "n_units": 9,
+       "coverage": 1.125,
+       "unit_mae_m": 0.19170237128486187,
+       "per_unit_mae": [
+        {
+         "event_id": -11,
+         "n_windows": 271,
+         "mae_m": 0.23432548784021962
+        },
+        {
+         "event_id": -10,
+         "n_windows": 793,
+         "mae_m": 0.2564735306053414
+        },
+        {
+         "event_id": -9,
+         "n_windows": 193,
+         "mae_m": 0.154471574785487
+        },
+        {
+         "event_id": -8,
+         "n_windows": 156,
+         "mae_m": 0.1553526811588269
+        },
+        {
+         "event_id": -7,
+         "n_windows": 214,
+         "mae_m": 0.1281087951403912
+        },
+        {
+         "event_id": -6,
+         "n_windows": 1054,
+         "mae_m": 0.12535203037610315
+        },
+        {
+         "event_id": -5,
+         "n_windows": 184,
+         "mae_m": 0.1277755287516376
+        },
+        {
+         "event_id": -4,
+         "n_windows": 775,
+         "mae_m": 0.23054619618961888
+        },
+        {
+         "event_id": -3,
+         "n_windows": 699,
+         "mae_m": 0.312915516716131
+        }
+       ]
+      },
+      "EP-2_peak": {
+       "status": "EVALUATED",
+       "n_windows": 210,
+       "n_units": 5,
+       "coverage": 0.625,
+       "peak_magnitude_error_m": 0.5011708139427125,
+       "peak_timing_error_signed_h": -11.480952380952381,
+       "peak_timing_error_abs_h": 11.480952380952381
+      },
+      "EP-3_all_window": {
+       "status": "EVALUATED",
+       "n_windows": 6968,
+       "mae_m": 0.21275712549686432,
+       "rmse_m": 0.2956582009792328
+      },
+      "EP-4_lead_time": {
+       "EP-0": {
+        "n_windows": 4422,
+        "mae_by_horizon_m": {
+         "6h": 0.18667326867580414,
+         "12h": 0.19999442994594574,
+         "24h": 0.23168395459651947,
+         "48h": 0.2704382538795471,
+         "72h": 0.3211665451526642
+        }
+       },
+       "EP-1A": {
+        "n_windows": 462,
+        "mae_by_horizon_m": {
+         "6h": 0.10348271578550339,
+         "12h": 0.10353431850671768,
+         "24h": 0.10953500121831894,
+         "48h": 0.14990049600601196,
+         "72h": 0.19947317242622375
+        }
+       },
+       "EP-1B": {
+        "n_windows": 4339,
+        "mae_by_horizon_m": {
+         "6h": 0.1530185341835022,
+         "12h": 0.16075588762760162,
+         "24h": 0.1870107501745224,
+         "48h": 0.2234606146812439,
+         "72h": 0.2704859673976898
+        }
+       },
+       "EP-2": {
+        "n_windows": 210,
+        "mae_by_horizon_m": {
+         "6h": 0.2627938687801361,
+         "12h": 0.2990938425064087,
+         "24h": 0.35971584916114807,
+         "48h": 0.3603918254375458,
+         "72h": 0.342176228761673
+        }
+       }
+      },
+      "EP-5_exceedance_detection": {
+       "status": "EVALUATED",
+       "threshold_train_q95_m": 3.9016201496124268,
+       "definition": "POSITIVE storm-surge residual exceedance (direction-aware); window-level; magnitude-only diagnostics live in EP-3",
+       "n_windows": 6968,
+       "n_observed_exceedance": 5660,
+       "n_predicted_exceedance": 2854,
+       "true_positive": 2706,
+       "false_positive": 148,
+       "false_negative": 2954,
+       "precision": 0.9481429572529783,
+       "recall": 0.47809187279151943,
+       "false_alarm_ratio": 0.05185704274702172
+      }
+     }
+    },
+    "lightgbm": {
+     "calibration": {
+      "selected": {
+       "num_leaves": 31,
+       "n_estimators": 800
+      },
+      "selected_val_mae_m": 0.25838985067001,
+      "grid": [
+       {
+        "num_leaves": 31,
+        "n_estimators": 300,
+        "val_all_window_mae_m": 0.29886357577756056
+       },
+       {
+        "num_leaves": 31,
+        "n_estimators": 800,
+        "val_all_window_mae_m": 0.25838985067001
+       }
+      ]
+     },
+     "fit_seconds": 91.7,
+     "test": {
+      "EP-0_event_span_unit_mae": {
+       "status": "EVALUATED",
+       "n_windows": 4422,
+       "n_units": 8,
+       "coverage": 1.0,
+       "unit_mae_m": 0.2648100159806247,
+       "per_unit_mae": [
+        {
+         "event_id": -11,
+         "n_windows": 164,
+         "mae_m": 0.4044548861211964
+        },
+        {
+         "event_id": -10,
+         "n_windows": 585,
+         "mae_m": 0.33520795959673505
+        },
+        {
+         "event_id": -9,
+         "n_windows": 1573,
+         "mae_m": 0.2565027276640353
+        },
+        {
+         "event_id": -8,
+         "n_windows": 2,
+         "mae_m": 0.1812868428021778
+        },
+        {
+         "event_id": -6,
+         "n_windows": 196,
+         "mae_m": 0.18176827227912626
+        },
+        {
+         "event_id": -5,
+         "n_windows": 1,
+         "mae_m": 0.13404144009917351
+        },
+        {
+         "event_id": -4,
+         "n_windows": 1065,
+         "mae_m": 0.2668119035581341
+        },
+        {
+         "event_id": -3,
+         "n_windows": 836,
+         "mae_m": 0.3584060957244191
+        }
+       ]
+      },
+      "EP-1A_pre_onset": {
+       "status": "EVALUATED",
+       "n_windows": 462,
+       "n_units": 7,
+       "coverage": 0.875,
+       "unit_mae_m": 0.2097573799174214,
+       "per_unit_mae": [
+        {
+         "event_id": -11,
+         "n_windows": 71,
+         "mae_m": 0.21065478201667973
+        },
+        {
+         "event_id": -10,
+         "n_windows": 71,
+         "mae_m": 0.21501848816382288
+        },
+        {
+         "event_id": -9,
+         "n_windows": 36,
+         "mae_m": 0.18273877108701633
+        },
+        {
+         "event_id": -8,
+         "n_windows": 71,
+         "mae_m": 0.18267272787603686
+        },
+        {
+         "event_id": -6,
+         "n_windows": 71,
+         "mae_m": 0.19795511389129683
+        },
+        {
+         "event_id": -5,
+         "n_windows": 71,
+         "mae_m": 0.1998915863015671
+        },
+        {
+         "event_id": -4,
+         "n_windows": 71,
+         "mae_m": 0.2793701900855301
+        }
+       ]
+      },
+      "EP-1B_pre_peak": {
+       "status": "EVALUATED",
+       "n_windows": 4339,
+       "n_units": 9,
+       "coverage": 1.125,
+       "unit_mae_m": 0.24247563527296206,
+       "per_unit_mae": [
+        {
+         "event_id": -11,
+         "n_windows": 271,
+         "mae_m": 0.27289529759922676
+        },
+        {
+         "event_id": -10,
+         "n_windows": 793,
+         "mae_m": 0.2855317896333664
+        },
+        {
+         "event_id": -9,
+         "n_windows": 193,
+         "mae_m": 0.20776358761136918
+        },
+        {
+         "event_id": -8,
+         "n_windows": 156,
+         "mae_m": 0.21215383573762403
+        },
+        {
+         "event_id": -7,
+         "n_windows": 214,
+         "mae_m": 0.18451479182568212
+        },
+        {
+         "event_id": -6,
+         "n_windows": 1054,
+         "mae_m": 0.18443030433396812
+        },
+        {
+         "event_id": -5,
+         "n_windows": 184,
+         "mae_m": 0.20532946947214323
+        },
+        {
+         "event_id": -4,
+         "n_windows": 775,
+         "mae_m": 0.27513403211897747
+        },
+        {
+         "event_id": -3,
+         "n_windows": 699,
+         "mae_m": 0.35452760912430126
+        }
+       ]
+      },
+      "EP-2_peak": {
+       "status": "EVALUATED",
+       "n_windows": 210,
+       "n_units": 5,
+       "coverage": 0.625,
+       "peak_magnitude_error_m": 0.6536051683368537,
+       "peak_timing_error_signed_h": -12.95,
+       "peak_timing_error_abs_h": 12.95
+      },
+      "EP-3_all_window": {
+       "status": "EVALUATED",
+       "n_windows": 6968,
+       "mae_m": 0.2577725871299661,
+       "rmse_m": 0.3406160351655469
+      },
+      "EP-4_lead_time": {
+       "EP-0": {
+        "n_windows": 4422,
+        "mae_by_horizon_m": {
+         "6h": 0.21977215422094085,
+         "12h": 0.23080434820900153,
+         "24h": 0.2719082092740497,
+         "48h": 0.31093663884800343,
+         "72h": 0.34760381656471623
+        }
+       },
+       "EP-1A": {
+        "n_windows": 462,
+        "mae_by_horizon_m": {
+         "6h": 0.14921513780328138,
+         "12h": 0.15311653911030082,
+         "24h": 0.1717116324836404,
+         "48h": 0.21250881422180945,
+         "72h": 0.24501495276629365
+        }
+       },
+       "EP-1B": {
+        "n_windows": 4339,
+        "mae_by_horizon_m": {
+         "6h": 0.18873131282942984,
+         "12h": 0.19743004404154965,
+         "24h": 0.23231119254382918,
+         "48h": 0.2696278619158722,
+         "72h": 0.29407097049999875
+        }
+       },
+       "EP-2": {
+        "n_windows": 210,
+        "mae_by_horizon_m": {
+         "6h": 0.30240618256106155,
+         "12h": 0.31510974179229334,
+         "24h": 0.3893037761388216,
+         "48h": 0.3929291714500389,
+         "72h": 0.37776976432887766
+        }
+       }
+      },
+      "EP-5_exceedance_detection": {
+       "status": "EVALUATED",
+       "threshold_train_q95_m": 3.9016201496124268,
+       "definition": "POSITIVE storm-surge residual exceedance (direction-aware); window-level; magnitude-only diagnostics live in EP-3",
+       "n_windows": 6968,
+       "n_observed_exceedance": 5660,
+       "n_predicted_exceedance": 1038,
+       "true_positive": 1001,
+       "false_positive": 37,
+       "false_negative": 4659,
+       "precision": 0.964354527938343,
+       "recall": 0.17685512367491166,
+       "false_alarm_ratio": 0.03564547206165703
+      }
+     }
+    }
+   },
+   "comparisons_vs_A0": [
+    {
+     "status": "EVALUATED",
+     "endpoint": "EP-0",
+     "n_units": 8,
+     "unit_mae_a_m": 0.7241259988506439,
+     "unit_mae_b_m": 0.20117915830414984,
+     "delta_m": -0.5229468405464941,
+     "relative_pct": -72.21765844294117,
+     "ci95_low_m": -0.6134261819957142,
+     "ci95_high_m": -0.45720735355279585,
+     "leave_one_event_out_delta_m_range": [
+      -0.5354486781941414,
+      -0.4841839228606966
+     ],
+     "bootstrap_B": 2000,
+     "rng_seed": 744120447,
+     "baseline": "persistence",
+     "region": "thames_north_sea",
+     "note": "A=baseline, B=A0 (gru seed42 anchor); delta_m = A0 - baseline, positive = A0 worse than baseline"
+    },
+    {
+     "status": "EVALUATED",
+     "endpoint": "EP-0",
+     "n_units": 8,
+     "unit_mae_a_m": 0.2270649771688038,
+     "unit_mae_b_m": 0.20117915830414984,
+     "delta_m": -0.02588581886465397,
+     "relative_pct": -11.400181211305886,
+     "ci95_low_m": -0.03866117990213173,
+     "ci95_high_m": -0.01147791754310743,
+     "leave_one_event_out_delta_m_range": [
+      -0.031932852484783066,
+      -0.023107067840972145
+     ],
+     "bootstrap_B": 2000,
+     "rng_seed": 744120448,
+     "baseline": "linear_ridge",
+     "region": "thames_north_sea",
+     "note": "A=baseline, B=A0 (gru seed42 anchor); delta_m = A0 - baseline, positive = A0 worse than baseline"
+    },
+    {
+     "status": "EVALUATED",
+     "endpoint": "EP-0",
+     "n_units": 8,
+     "unit_mae_a_m": 0.2648100159806247,
+     "unit_mae_b_m": 0.20117915830414984,
+     "delta_m": -0.06363085767647486,
+     "relative_pct": -24.028871204452678,
+     "ci95_low_m": -0.07807969339613324,
+     "ci95_high_m": -0.04825157822489379,
+     "leave_one_event_out_delta_m_range": [
+      -0.06846750581908333,
+      -0.0597756178432529
+     ],
+     "bootstrap_B": 2000,
+     "rng_seed": 744120449,
+     "baseline": "lightgbm",
+     "region": "thames_north_sea",
+     "note": "A=baseline, B=A0 (gru seed42 anchor); delta_m = A0 - baseline, positive = A0 worse than baseline"
+    }
+   ]
+  }
+ }
+}

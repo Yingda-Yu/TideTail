@@ -1,0 +1,189 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Augmentation effects are conditional, not universal}
+\label{subsec:disc-region}
+
+The central result is not that generative augmentation improves coastal
+forecasting on average, but that its effect differs materially across the
+five evaluated regions and between forecasting architectures. Under the
+primary within-region event-unit analysis, augmentation improves all four
+evaluated cells in Southeast Australia and worsens all four in
+Thames/North Sea. The US Gulf Coast and Charleston results further show
+that the response can differ between GRU and TCN forecasters. A single
+pooled average would conceal this sign structure. Descriptively, the
+primary 2022--2024 basis gives net harm on all four arms under both
+unit weighting (+0.87 to +1.96~mm) and equal-region weighting, whereas
+the smaller 2024 matched basis gives net benefit at every dose ($-4.35\%$
+to $-9.21\%$); the bases differ in years, units and seeds, so no single
+net-effect claim is warranted (full values in Supplementary Section~S9).
+
+The regional contrast invites physical interpretation, but the design does
+not identify a cause. Tidal regime, missingness, storm climatology, gauge
+characteristics, tide-model error and event counts co-vary across five
+regions; the earlier claim of a shorter record for Southeast Australia
+was unsupported and is withdrawn (all archives span the same decade). The sign pattern also orders with demeaned target SD:
+0.096~m in Southeast Australia through 0.193--0.215~m in the US regions to
+0.549~m in Thames (descriptive Spearman $\rho=0.90$ for standard TCN,
+0.70 for the other arms; $n=5$, uncorrected). Target difficulty is thus a
+stronger, more parsimonious rival to a tidal-regime explanation, but the
+SD comes from the retired 80\% audit split and five points cannot separate
+it from correlated physical or measurement factors. We report it as a
+hypothesis for future stratified designs, not a mechanism finding;
+node--anchor distances up to 461~km mean ``region'' also includes
+measurement-system differences.
+
+Where severity gradients are detectable, the magnitude of augmentation
+effects tends to attenuate for the most severe events. This observation
+qualifies the motivation for tail-targeted augmentation: increasing the
+representation of high-magnitude windows does not, by itself, establish
+that a forecaster will improve on the rarest events. The post-hoc
+tail-calibration analysis did not consistently remove the Thames
+degradation (Supplementary Section~S5). Because event-level extreme
+strata contain few independent events, these findings should be read as
+evidence about the evaluated sample, not as a calibrated estimate of
+performance over the full population of extreme storms.
+
+\subsection{Fidelity metrics do not substitute for task evaluation}
+\label{subsec:disc-fidelity-utility}
+
+The corrected generator benchmark separates numerical compatibility from
+scientific fidelity. Sixty-seven of 70 checkpoints can be reconstructed
+with numerically valid state; this is an implementation check, not a
+finding that their samples are realistic. Under the corrected stratified
+gate, Flow Matching and tail-aware Flow Matching are not uniformly
+accepted: each has three rejected extreme-stratum cells, while the
+remaining extreme cells are inconclusive. Both are never REJECTED in the moderate-tail stratum
+(all ten region--seed cells INCONCLUSIVE), but non-rejection is not
+evidence of distributional equivalence. At event level the historical gate
+records four REJECTED and six INCONCLUSIVE cells per family (New York Bight
+and Southeast Australia rejected), while the declared small-$n$ rule
+classifies all ten cells per family as INCONCLUSIVE\_SMALL\_N at 2--3
+events. The defensible summary is therefore ``no event-level acceptance,
+several explicit gate failures, and no power for distributional
+conclusions'', not blanket inconclusiveness.
+
+The matched fidelity--utility analysis likewise does not support using
+those metrics as a policy-ranking rule: of 60
+assessments, 27 are sign-inconsistent across regions, 27 inconclusive and
+six weakly sign-consistent but differing in direction. This is partly an
+absence of evidence: 24 pairs per region carry only two distinct fidelity
+vectors, and approximate 80\% minimum detectable $|\rho|$ values are 0.61
+at nominal $\alpha=0.05$ and 0.91 over 60 Bonferroni comparisons. It is
+not proof of independence or that no fidelity measure can work. Marginal
+summaries may miss conditional timing and persistence, but our experiments
+do not isolate that mechanism; they show why sample diagnostics should be
+complemented by task evaluation. The supplementary seven-family pilot's
+cross-family gate-status signal is a separate, coarse contrast and is not
+contradicted by the within-FM null rank map.
+
+\subsection{Dose-dependent amplification: an exploratory, complete report}
+\label{subsec:disc-dose}
+
+The matched artifact contains ratios 0.10/0.25/0.50 for every region and
+architecture (120 pairs; all series in Supplementary Fig.~S11 and values
+in the derived JSON). Equal-weight run means show signed-effect
+amplification in \textbf{8 of 10 series}: both Charleston and Gulf
+architectures, both Thames series, NY Bight TCN and SE Australia TCN; the
+exceptions are GRU in NY Bight and SE Australia, both non-monotone between
+25\% and 50\%. Region-pooled, Charleston changes from $-7.38\%$ through
+$-15.31\%$ to $-18.71\%$ and Thames from $+1.45\%$ through $+5.69\%$ to
+$+10.41\%$; all five regions are tabulated in Supplementary Section~S9.
+
+We label this dose-dependent utility amplification as a hypothesis, not
+a law. Three levels, four correlated runs per cell and no independent
+dose randomisation support no trend test or causal claim, and the pattern
+is also compatible with training-volume/regularisation. Non-generative
+controls exist only at 25\%, so whether the FM-specific increment grows
+with dose is untestable here. The analysis is retrospective and
+exploratory, conducted after the main results; it shows only that the sign
+structure is not unique to the frozen 25\% operating point and that Thames
+harm strengthens at 50\%.
+
+\subsection{Validation-based selection is useful but fallible}
+\label{subsec:disc-selection}
+
+Validation selection has mean oracle regret 2.07\,mm versus 9.10\,mm for
+expected random choice, 9.61\,mm for always real-only and 3.63\,mm for
+always FM; nine of ten cells are within 2.5\,mm (eight within 2.4\,mm),
+with the 16.97\,mm Gulf seed-42 failure. The earlier ``near-oracle''
+framing needs two qualifications: under a uniform-random null conditional
+on observed test errors, mean regret at or below 2.07\,mm occurs in 14.0\%
+of draws, while the count of at least nine cells within 2.5\,mm is
+marginal ($P=0.047$); and the Gulf regret is below that region's 33.2\,mm
+real-only seed spread. Selection is informative but fallible, not a
+validated guarantee. The test oracle is in-sample optimistic, and no
+alternative validation criterion was available or tuned.
+
+The validation objective is all-window MAE, whereas the headline
+retrospective endpoint is event-span MAE. Their mismatch is one plausible
+reason that a validation preference need not transfer to event-level
+performance; the present analysis does not establish this as the unique
+cause of the Gulf failure. The test-set oracle is used only as a
+retrospective regret diagnostic. It is not a deployable policy and must
+not be confused with the validation-selected decision.
+
+Corrected seed-robustness experiments provide additional evidence in
+Charleston and Thames/North Sea only. Under the matched 25\% augmentation
+budget, the direction of the Flow Matching effect is consistent across
+the tested generator seeds in these two regions. This limited replication
+does not establish seed robustness in the other three regions or for
+other generator families. The historical unmatched-budget result is
+withdrawn; the corrected experiment is the only basis for the current
+seed interpretation.
+
+\subsection{Implications for scientific machine learning}
+\label{subsec:implications}
+
+The practical implication is procedural. Synthetic data should not be
+adopted solely because a generator passes a set of marginal fidelity
+checks. The augmentation policy should be evaluated against the
+downstream scientific endpoint, under a matched training budget and
+with uncertainty calculated at an appropriate event unit. Validation
+data can inform this decision, but the selected policy must still be
+reported with its failure cases and tested on data not used for selection.
+
+This recommendation is deliberately narrower than a new generative
+learning algorithm. We do not propose a new generator or prove a general
+theory of fidelity and utility. We provide a multi-region empirical
+evaluation, a matched comparison of augmentation strategies, and a
+validation-driven selection analysis that exposes both useful behaviour
+and a concrete failure mode. The 2022--2024 test period is retrospective
+and has informed earlier exploratory work; the evidence is not a
+prospective confirmation.
+
+\subsection{Limitations and open questions}
+\label{subsec:limitations}
+
+\begin{itemize}
+    \item \textbf{Retrospective, dependent units.} 2022--2024 partially
+    informed earlier exploration; results are not confirmatory. Event
+    units are declustered within region, not globally independent storms;
+    168\,h merging is nearly vacuous and 336\,h inference is
+    granularity-fragile (8/20 survivors; Thames resolution floor).
+    \item \textbf{Scope.} Seed robustness covers standard FM in
+    Charleston and Thames only; dose evidence is FM-only and exploratory,
+    with non-generative controls at 25\% only; the five regions are not a
+    random sample of coasts. The physical-prior ablation uses ERA5
+    conditioning and statistical regularisation, not governing-equation
+    constraints.
+    \item \textbf{Selection and endpoints.} Validation optimises
+    all-window MAE while the headline is event-span EP-0, a per-span mean
+    error that contains the peak in only 6--29\% of targets. The Gulf
+    failure shows the mismatch can matter; the oracle is in-sample
+    optimistic.
+    \item \textbf{Fidelity evidence.} Event-level strata contain 2--3
+    events: no acceptance, four historical rejections per FM family and
+    no distributional power. The rank map uses legacy marginal metrics,
+    one FM lineage and two distinct fidelity vectors per region; its
+    approximate 80\% MDE is $|\rho|\approx0.61$ nominal and 0.91 after
+    Bonferroni over 60. Conditional event-tail metrics remain open.
+    Percentile bootstrap CIs at $n\le20$ may undercover.
+    \item \textbf{Target physics.} FES2022 is uncalibrated and node-based
+    (0.4--461~km from anchors); the residual contains tide-model error,
+    and paired contrasts do not remove its time variation. Residual
+    extremes are not flood risk without surge--tide phase; no phase
+    covariate, skew-surge analysis or storm-duration/rise-decay score is
+    included. Tide-phase ablations and skew-surge diagnostics are future
+    work.
+\end{itemize}

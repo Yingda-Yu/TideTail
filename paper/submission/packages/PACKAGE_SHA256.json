@@ -1,0 +1,18 @@
+{
+  "EDITOR_ONLY_PACKAGE.zip": {
+    "bytes": 124362347,
+    "sha256": "33b70829a8150f1da9e68d704b4e7d4f0d8840cf01a04c857f0750f211acf797"
+  },
+  "ANONYMOUS_REVIEW_PACKAGE.zip": {
+    "bytes": 13303220,
+    "sha256": "a00e2641c79012c443165ebfcea5e0ef64fdd2c41a9666f6e051cd5946065c82"
+  },
+  "ANONYMOUS_REPRODUCIBILITY_PACKAGE.zip": {
+    "bytes": 113101499,
+    "sha256": "429a64581c88586bc6e0acd3cbf4dbd4872a91031ee96414de5aa8071ef43c88"
+  },
+  "MLST_SUPPLEMENTARY_BUNDLE.zip": {
+    "bytes": 7665345,
+    "sha256": "f2df757839096258111b0c77b05fe8382fe5168d98c5ee270b1be2174839bc39"
+  }
+}

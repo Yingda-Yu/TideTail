@@ -1,0 +1,338 @@
+{
+  "date": "2026-12-13",
+  "policy": "double-anonymous review preparation; no publication action",
+  "pdfs": {
+    "main_identified": {
+      "file": "main_identified.pdf",
+      "pages": 34,
+      "metadata": {
+        "format": "PDF 1.5",
+        "title": "Beyond Generative Fidelity: When Synthetic Data Helps Extreme-Event Forecasting in Scientific Machine Learning",
+        "author": "Yingda Yu, Tong Mengxue and Rong Jia",
+        "subject": "MLST submission; identified author copy",
+        "keywords": "",
+        "creator": "LaTeX with hyperref",
+        "producer": "pdfTeX-1.40.22",
+        "creationDate": "D:20261213053257+08'00'",
+        "modDate": "D:20261213053257+08'00'",
+        "trapped": "",
+        "encryption": null
+      },
+      "text_and_link_hits": [
+        {
+          "kind": "author_yingda",
+          "where": "page 1",
+          "line": 5,
+          "match": "Yingda Yu",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "author_mengxue",
+          "where": "page 1",
+          "line": 6,
+          "match": "Tong Mengxue",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "author_rongjia",
+          "where": "page 1",
+          "line": 7,
+          "match": "Rong Jia",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "author_yingda",
+          "where": "page 29",
+          "line": 7,
+          "match": "Yingda",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "author_yingda",
+          "where": "page 29",
+          "line": 27,
+          "match": "Yingda",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "repo_owner",
+          "where": "page 29",
+          "line": 7,
+          "match": "github.com/Yingda",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "repo_owner",
+          "where": "page 29",
+          "line": 27,
+          "match": "Yingda-Yu",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "author_yingda",
+          "where": "page 29 link",
+          "match": "https://github.com/Yingda-Yu/TideTail",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "repo_owner",
+          "where": "page 29 link",
+          "match": "https://github.com/Yingda-Yu/TideTail",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "author_yingda",
+          "where": "page 29 link",
+          "match": "https://github.com/Yingda-Yu/TideTail",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "repo_owner",
+          "where": "page 29 link",
+          "match": "https://github.com/Yingda-Yu/TideTail",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "author_yingda",
+          "where": "page 29 link",
+          "match": "https://github.com/Yingda-Yu/TideTail",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "repo_owner",
+          "where": "page 29 link",
+          "match": "https://github.com/Yingda-Yu/TideTail",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "author_yingda",
+          "where": "page 30",
+          "line": 6,
+          "match": "Yingda Yu",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "author_mengxue",
+          "where": "page 30",
+          "line": 6,
+          "match": "Tong Mengxue",
+          "file": "main_identified.pdf"
+        },
+        {
+          "kind": "author_rongjia",
+          "where": "page 30",
+          "line": 6,
+          "match": "Rong Jia",
+          "file": "main_identified.pdf"
+        }
+      ],
+      "metadata_hits": [
+        {
+          "kind": "author_yingda",
+          "field": "author",
+          "value": "Yingda Yu, Tong Mengxue and Rong Jia"
+        },
+        {
+          "kind": "author_mengxue",
+          "field": "author",
+          "value": "Yingda Yu, Tong Mengxue and Rong Jia"
+        },
+        {
+          "kind": "author_rongjia",
+          "field": "author",
+          "value": "Yingda Yu, Tong Mengxue and Rong Jia"
+        }
+      ],
+      "toc": [
+        [
+          1,
+          "Introduction",
+          2
+        ],
+        [
+          1,
+          "Related Work",
+          3
+        ],
+        [
+          2,
+          "Scientific machine learning under rare-event data scarcity",
+          3
+        ]
+      ]
+    },
+    "main_anonymous": {
+      "file": "main_anonymous.pdf",
+      "pages": 34,
+      "metadata": {
+        "format": "PDF 1.5",
+        "title": "Beyond Generative Fidelity: When Synthetic Data Helps Extreme-Event Forecasting in Scientific Machine Learning",
+        "author": "Anonymous review manuscript",
+        "subject": "MLST submission; double-anonymous review copy",
+        "keywords": "",
+        "creator": "LaTeX with hyperref",
+        "producer": "pdfTeX-1.40.22",
+        "creationDate": "D:20261213053258+08'00'",
+        "modDate": "D:20261213053258+08'00'",
+        "trapped": "",
+        "encryption": null
+      },
+      "text_and_link_hits": [],
+      "metadata_hits": [],
+      "toc": [
+        [
+          1,
+          "Introduction",
+          2
+        ],
+        [
+          1,
+          "Related Work",
+          3
+        ],
+        [
+          2,
+          "Scientific machine learning under rare-event data scarcity",
+          3
+        ]
+      ]
+    },
+    "supplementary_identified": {
+      "file": "supplementary_identified.pdf",
+      "pages": 23,
+      "metadata": {
+        "format": "PDF 1.5",
+        "title": "Supplementary Information \u2014 Beyond Generative Fidelity",
+        "author": "Yingda Yu, Tong Mengxue and Rong Jia",
+        "subject": "",
+        "keywords": "",
+        "creator": "LaTeX with hyperref",
+        "producer": "pdfTeX-1.40.22",
+        "creationDate": "D:20261213053259+08'00'",
+        "modDate": "D:20261213053259+08'00'",
+        "trapped": "",
+        "encryption": null
+      },
+      "text_and_link_hits": [
+        {
+          "kind": "author_yingda",
+          "where": "page 1",
+          "line": 4,
+          "match": "Yingda Yu",
+          "file": "supplementary_identified.pdf"
+        },
+        {
+          "kind": "author_mengxue",
+          "where": "page 1",
+          "line": 5,
+          "match": "Tong Mengxue",
+          "file": "supplementary_identified.pdf"
+        },
+        {
+          "kind": "author_rongjia",
+          "where": "page 1",
+          "line": 6,
+          "match": "Rong Jia",
+          "file": "supplementary_identified.pdf"
+        }
+      ],
+      "metadata_hits": [
+        {
+          "kind": "author_yingda",
+          "field": "author",
+          "value": "Yingda Yu, Tong Mengxue and Rong Jia"
+        },
+        {
+          "kind": "author_mengxue",
+          "field": "author",
+          "value": "Yingda Yu, Tong Mengxue and Rong Jia"
+        },
+        {
+          "kind": "author_rongjia",
+          "field": "author",
+          "value": "Yingda Yu, Tong Mengxue and Rong Jia"
+        }
+      ],
+      "toc": [
+        [
+          1,
+          "Historical audit evidence table",
+          2
+        ],
+        [
+          2,
+          "Repository state",
+          2
+        ],
+        [
+          2,
+          "Evidence table",
+          2
+        ]
+      ]
+    },
+    "supplementary_anonymous": {
+      "file": "supplementary_anonymous.pdf",
+      "pages": 23,
+      "metadata": {
+        "format": "PDF 1.5",
+        "title": "Supplementary Information \u2014 Beyond Generative Fidelity",
+        "author": "Anonymous review manuscript",
+        "subject": "",
+        "keywords": "",
+        "creator": "LaTeX with hyperref",
+        "producer": "pdfTeX-1.40.22",
+        "creationDate": "D:20261213053300+08'00'",
+        "modDate": "D:20261213053300+08'00'",
+        "trapped": "",
+        "encryption": null
+      },
+      "text_and_link_hits": [],
+      "metadata_hits": [],
+      "toc": [
+        [
+          1,
+          "Historical audit evidence table",
+          2
+        ],
+        [
+          2,
+          "Repository state",
+          2
+        ],
+        [
+          2,
+          "Evidence table",
+          2
+        ]
+      ]
+    }
+  },
+  "anonymous_pdf_identity_hits": [],
+  "anonymous_repro_tree_identity_hits": [],
+  "anonymous_repro_tree_all_email_hits_excluding_allowlist": [],
+  "scientific_content": {
+    "shared_section_files": {
+      "1-introduction.tex": "af0e036ab512cce7fd72114926fbc2736a7bd5f5dd22cb2a517c795a43a9d54b",
+      "10-conclusion.tex": "d2db082746709870a42697a59305ae7613a14b230c6e29eb52c7f5a7425831f9",
+      "2-related-work.tex": "f66e1ba9e0538ad7cc011b8044d9229926ecbd9e163b99c78228553e29fde7ba",
+      "3-protocol.tex": "0d718d2d65bb412718cbafd6d7a82b8d8c4581bcafef7bc33befb4505c006a52",
+      "4-method.tex": "cc78bfb955ec493c065ddb57df0b922904e8f033b605b13bc9875a7b4ab5277d",
+      "5-fidelity.tex": "6a0e5886499e644c0fe10091445f644cb571efe3fde6b4de3398c3dbd3df9672",
+      "6-regional-effects.tex": "36bfbe6fb9c52c1304d697fbcb2c9350016f43215cc65d948b1982c1a201387c",
+      "7-matched-controls.tex": "1ef23d61e55765b447f9c6a71213c84b70d2af15fab4f68778761dfa860a0c39",
+      "8-selection-seed.tex": "6e43a4303066fa4e8525077f3dcbb8114cf037685c67448a60c977578be33e47",
+      "9-discussion.tex": "fdc866fad1c7bdd13f10ed09c8ee01037189ae4ed9c7a6937f17c4d4e018575d"
+    },
+    "main_entries_input_same_shared_source": true,
+    "supp_entries_input_same_shared_source": true,
+    "section_count": 10,
+    "note": "All scientific sections, tables, equations and figures are unconditional shared inputs; only main.tex availability/declaration blocks and title/author metadata differ."
+  },
+  "verdict": "PASS",
+  "nested_zip_scan": {
+    "ANONYMOUS_REVIEW_PACKAGE.zip": "0 hits across member names and text files",
+    "ANONYMOUS_REPRODUCIBILITY_PACKAGE.zip": "0 hits",
+    "MLST_SUPPLEMENTARY_BUNDLE.zip": "0 hits after full text sanitisation; 173/173 assertions pass inside unpacked bundle"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-13",
+  "main_pages": [
+    34,
+    34
+  ],
+  "si_pages": [
+    23,
+    23
+  ],
+  "main_core_identical": true,
+  "main_core_chars": 75841,
+  "si_diff_opcodes": 1,
+  "si_only_author_line": true,
+  "method": "PyMuPDF extracted text, whitespace normalised; main core Abstract to Data availability; SI full text"
+}
