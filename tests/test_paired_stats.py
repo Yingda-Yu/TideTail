@@ -50,10 +50,9 @@ def test_identical_predictions_have_no_tail_evidence():
 
 
 def test_resampling_rejects_invalid_units():
-    import pytest
     for fn in (paired_bootstrap, paired_randomization):
         for values in ([], [[1, 2]], [0, np.nan], [0, np.inf], [0, -np.inf]):
-            with pytest.raises(ValueError):
+            with np.testing.assert_raises(ValueError):
                 fn(np.array(values), 100, 42)
 
 
@@ -66,12 +65,20 @@ def test_bootstrap_zero_mass_counts_in_both_tails():
 
 
 def test_resampling_guards():
-    import pytest
     for fn in (paired_bootstrap, paired_randomization):
         for draws in (0, -1, True, 2.5):
-            with pytest.raises(ValueError):
+            with np.testing.assert_raises(ValueError):
                 fn(np.zeros(3), draws, 42)
-        with pytest.raises(ValueError):
+        with np.testing.assert_raises(ValueError):
             fn(np.ma.array([1., 2.], mask=[True, False]), 10, 42)
-        with np.errstate(over="ignore"), pytest.raises(FloatingPointError):
+        with np.errstate(over="ignore"), np.testing.assert_raises(FloatingPointError):
             fn(np.full(3, np.finfo(float).max), 10, 42)
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Direct checks require enabled assertions")
+    checks = [fn for name, fn in globals().items() if name.startswith("test_") and callable(fn)]
+    for check in checks:
+        check()
+    print(f"{len(checks)} paired-statistics checks passed")
